@@ -1,0 +1,15 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'investment', name: 'Investment', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 1 },
+  text: 'Lose 50% of your cash. For the next 4 turns, gain 50% of the amount lost every turn.',
+  effects: [
+    {
+      op: 'schedule', in: 1, every: 1, times: 4, label: 'Investment return',
+      with: { amount: 'floor(floor(self.cash * 0.5) * 0.5)' },
+      effects: [{ op: 'add', target: 'self.cash', value: 'event.amount' }],
+    },
+    { op: 'sub', target: 'self.cash', value: 'floor(self.cash * 0.5)' },
+  ],
+}

@@ -1,0 +1,8 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'mimic', name: 'Mimic', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 2 },
+  text: 'Copy the active enemy (with all its current stats) into a single-use character in your back row. It leaves after its first attack, skill or ultimate.',
+  effects: [{ op: 'summon', copy: 'enemy.active', row: 'back', singleUse: true }],
+}

@@ -1,0 +1,45 @@
+// Character card designed by the user (Ideaboard 0.9).
+{
+  id: 'the-angel-aurora', name: 'The Angel Aurora', kind: 'unit', role: 'main',
+  concept: 'other', rarity: 'common', unlock: 'start', tags: ['Tropical', 'Freelance'],
+  stats: { hp: 10, def: 1 },
+  passive: {
+    name: 'Nonangelic Angel',
+    text: 'After every attack without a critical hit, crit chance +20%. An attack with a critical hit resets it.',
+  },
+  triggers: [{
+    on: 'afterAttack',
+    effects: [{
+      op: 'if', cond: 'event.crits > 0',
+      then: [{ op: 'sub', target: 'this.crit', value: 'this.angel' }, { op: 'set', target: 'this.angel', value: 0 }],
+      else: [{ op: 'add', target: 'this.crit', value: 20 }, { op: 'add', target: 'this.angel', value: 20 }],
+    }],
+  }],
+  normal: {
+    name: 'Angelic Raycast', text: 'Attacks every enemy: each has a 50% chance to take 1 damage.',
+    effects: [{
+      op: 'each', from: 'enemy.units',
+      effects: [{ op: 'roll', p: 0.5, label: 'Angelic Raycast', then: [{ op: 'damage', target: 'target', amount: 1 }] }],
+    }],
+  },
+  abilities: [{
+    name: 'Illusion of Lights', cost: { cash: 0 }, cooldown: 2,
+    text: 'Doubles your current cash. At the end of your next turn, that much cash is taken away again (cash can go below 0). Cooldown: 2 turns.',
+    effects: [
+      {
+        op: 'schedule', in: 1, at: 'end', clock: 'own', label: 'Illusion of Lights fades',
+        with: { gained: 'max(0, self.cash)' },
+        effects: [{ op: 'sub', target: 'self.cash', value: 'event.gained', round: 'none' }],
+      },
+      { op: 'add', target: 'self.cash', value: 'max(0, self.cash)', round: 'none' },
+    ],
+  }],
+  ultimate: {
+    name: 'Blinding Flash', text: "Deals 2 damage to the active enemy and blocks it from acting during its owner's next turn (Blinded).",
+    cost: { energy: 3 },
+    effects: [
+      { op: 'damage', amount: 2 },
+      { op: 'status', target: 'enemy.active', status: 'blinded', turns: 1 },
+    ],
+  },
+}

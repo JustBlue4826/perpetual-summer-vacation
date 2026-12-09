@@ -1,0 +1,23 @@
+// Character card designed by the user (Ideaboard 0.8).
+{
+  id: 'red-dragon-descendant', name: 'Red Dragon Descendant', kind: 'unit', role: 'main',
+  concept: 'other', rarity: 'common', unlock: 'start', tags: ['Uncharted', 'Syndicate'],
+  stats: { hp: 12, def: 0 },
+  passive: {
+    name: 'Draw the Environment',
+    text: 'While ♥HP is below 30% of ♥MAX, recover 50% of all the damage this character deals in an attack.',
+  },
+  triggers: [{
+    on: 'afterAttack', if: 'this.hp < 0.3 * this.maxHp',
+    effects: [{ op: 'heal', target: 'source', value: 'round(event.dealt * 0.5)' }],
+  }],
+  normal: { name: 'Regulus', text: 'Deals [Base ATK] damage.', effects: [{ op: 'damage' }] },
+  abilities: [{
+    name: 'Break the Weakness', text: "Reduces the active enemy's DEF by 1, then deals 1 damage.", cost: { cash: 200 },
+    effects: [{ op: 'add', target: 'enemy.active.def', value: -1 }, { op: 'damage', amount: 1 }],
+  }],
+  ultimate: {
+    name: 'Red Dragon Beam', text: 'Deals (12 − ♥HP) / 2 damage + 3 special damage.', cost: { energy: 5 },
+    effects: [{ op: 'damage', amount: '(12 - source.hp) / 2', special: 3 }],
+  },
+}

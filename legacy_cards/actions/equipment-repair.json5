@@ -1,0 +1,9 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'equipment-repair', name: 'Equipment Repair', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 1 },
+  text: 'Recover 2 durability on an equipped item (up to its full durability).',
+  target: 'ally.equipment',
+  effects: [{ op: 'repair', value: 2 }],
+}

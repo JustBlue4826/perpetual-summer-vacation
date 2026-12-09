@@ -1,0 +1,8 @@
+// Enemy card designed by the user (Ideaboard 0.9): no ultimate, skills or passive. HP and DEF are the
+// user's answer. Players can't own it (unlock: 'never'). An enemy card, #Main (Ideaboard 0.10).
+{
+  id: 'street-gangster', name: 'Street Gangster', kind: 'unit', role: 'main',
+  concept: 'other', rarity: 'common', unlock: 'never', enemy: true, tags: ['Street'],
+  stats: { hp: 5, def: 0 },
+  normal: { name: 'Tactical Assault', text: 'Deals 1 damage to the active enemy.', effects: [{ op: 'damage', amount: 1 }] },
+}

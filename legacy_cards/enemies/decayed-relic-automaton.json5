@@ -1,0 +1,26 @@
+// Enemy card designed by the user (Ideaboard 0.10). Unstable Self (the user's answer): for every 3 damage
+// it has taken in total, it deals 1 damage to a random enemy. `this.wear` keeps the damage not yet spent.
+{
+  id: 'decayed-relic-automaton', name: 'Decayed Relic Automaton', kind: 'unit', role: 'main',
+  concept: 'other', rarity: 'common', unlock: 'never', enemy: true, tags: ['Relic'],
+  flavor: "\"Shouldn't've woken it.\"",
+  stats: { hp: 6, def: 0 },
+  passive: { name: 'Unstable Self', text: 'For every 3 damage it takes (in total), deals 1 damage to a random enemy.' },
+  triggers: [{
+    on: 'damaged',
+    effects: [
+      { op: 'add', target: 'this.wear', value: 'event.amount' },
+      { op: 'repeat', while: 'this.wear >= 3', effects: [
+        { op: 'sub', target: 'this.wear', value: 3 },
+        { op: 'random', from: 'enemy.mains', effects: [{ op: 'damage', target: 'target', amount: 1 }] },
+      ] },
+    ],
+  }],
+  normal: {
+    name: 'Melee Attack', text: 'Deals 1 damage, with a 50% chance to deal 1 more.',
+    effects: [
+      { op: 'damage', amount: 1 },
+      { op: 'roll', p: 0.5, label: 'Another hit', then: [{ op: 'damage', amount: 1 }] },
+    ],
+  },
+}

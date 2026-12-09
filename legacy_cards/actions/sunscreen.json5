@@ -1,0 +1,12 @@
+// Action card designed by the user (Ideaboard 0.9).
+{
+  id: 'sunscreen', name: 'Sunscreen', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 3 },
+  text: 'Gives a main ally 2 barrier. If it is #Uncharted, it also gets +1 Ultimate ATK.',
+  target: 'ally.mains',
+  effects: [
+    { op: 'add', target: 'target.barrier', value: 2 },
+    { op: 'if', cond: 'tag(target, "Uncharted")', then: [{ op: 'add', target: 'target.ultAtk', value: 1 }] },
+  ],
+}

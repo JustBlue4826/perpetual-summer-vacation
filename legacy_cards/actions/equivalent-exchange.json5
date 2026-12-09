@@ -1,0 +1,11 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'equivalent-exchange', name: 'Equivalent Exchange', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 1 },
+  text: 'Draw 2 cards, then discard 2 cards you choose.',
+  effects: [
+    { op: 'draw', count: 2 },
+    { op: 'choose', from: 'hand', count: 2, prompt: 'Discard a card', effects: [{ op: 'discard', card: 'target' }] },
+  ],
+}

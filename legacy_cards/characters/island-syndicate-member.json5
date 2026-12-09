@@ -1,0 +1,26 @@
+// Character card designed by the user (Ideaboard 0.8). Syndicate Support summons it too.
+{
+  id: 'island-syndicate-member', name: 'Island Syndicate Member', kind: 'unit', role: 'main',
+  concept: 'other', rarity: 'common', unlock: 'start', tags: ['Uncharted', 'Syndicate'],
+  stats: { hp: 7, def: 0 },
+  passive: {
+    name: 'Gang Power',
+    text: 'Every 4 turns: for every 2 #Syndicate allies on the board, recover 1 ♥HP and gain +1 Base ATK.',
+  },
+  triggers: [{
+    on: 'turnStart', who: 'any', every: 4, if: 'allies("Syndicate") >= 2',
+    effects: [
+      { op: 'heal', target: 'source', value: 'floor(allies("Syndicate") / 2)' },
+      { op: 'add', target: 'this.atk', value: 'floor(allies("Syndicate") / 2)' },
+    ],
+  }],
+  normal: { name: 'Attack!', text: 'Deals [Base ATK] damage.', effects: [{ op: 'damage' }] },
+  abilities: [{
+    name: 'Counter', text: 'Gain Counter I.', cost: { cash: 150 },
+    effects: [{ op: 'status', target: 'source', status: 'counter', level: 1 }],
+  }],
+  ultimate: {
+    name: "Don't Mess with Us!", text: 'Deals 3 damage to the active enemy.', cost: { energy: 3 },
+    effects: [{ op: 'damage', amount: 3 }],
+  },
+}

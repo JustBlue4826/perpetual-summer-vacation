@@ -1,0 +1,8 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'syndicate-comms', name: 'Syndicate Comms', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start', tags: ['Syndicate'],
+  cost: { energy: 1 },
+  text: 'Add a random card tagged #Syndicate to your hand.',
+  effects: [{ op: 'create', tag: 'Syndicate' }],
+}

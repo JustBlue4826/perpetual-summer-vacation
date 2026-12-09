@@ -1,0 +1,8 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'quickdraw', name: 'Quickdraw', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 1 },
+  text: 'Draw 1 equipment card.',
+  effects: [{ op: 'draw', count: 1, kind: 'equipment' }],
+}

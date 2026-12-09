@@ -1,0 +1,13 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'a-hot-day', name: 'A Hot Day', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 1 },
+  text: 'Deal 1–2 damage to the active enemy (50% each).',
+  effects: [{
+    op: 'chance', branches: [
+      { p: 0.5, label: '1 damage', effects: [{ op: 'damage', amount: 1 }] },
+      { p: 0.5, label: '2 damage', effects: [{ op: 'damage', amount: 2 }] },
+    ],
+  }],
+}

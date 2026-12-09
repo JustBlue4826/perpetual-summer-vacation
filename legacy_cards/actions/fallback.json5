@@ -1,0 +1,9 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'fallback', name: 'Fallback', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 2 },
+  text: 'Your active character recovers 2 ♥HP and swaps with an ally you choose.',
+  target: 'ally.bench',
+  effects: [{ op: 'heal', target: 'self.active', value: 2 }, { op: 'activate', target: 'target' }],
+}

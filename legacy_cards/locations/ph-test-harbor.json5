@@ -1,0 +1,10 @@
+// PLACEHOLDER: test location for the engine (the user hasn't designed a location yet). Replace with real designs.
+{
+  id: 'ph-test-harbor', name: 'Test Harbor', kind: 'location',
+  concept: 'other', rarity: 'common', unlock: 'start', placeholder: true,
+  cost: { energy: 1 },
+  text: 'Location: stays in play until you play another location. Your supports have +1 DEF. At the start of each of your turns, your active character gains 1 barrier.',
+  flavor: 'A quiet dock for testing.',
+  aura: [{ target: 'self.supports', stat: 'def', value: 1 }],
+  triggers: [{ on: 'turnStart', effects: [{ op: 'add', target: 'self.active.barrier', value: 1 }] }],
+}

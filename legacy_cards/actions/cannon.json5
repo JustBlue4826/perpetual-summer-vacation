@@ -1,0 +1,9 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'cannon', name: 'Cannon', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 3 },
+  text: 'Draw 2 Cannonball cards.',
+  flavor: "Good ol' cannon does the trick.",
+  effects: [{ op: 'create', card: 'cannonball', count: 2 }],
+}

@@ -1,0 +1,8 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'self-lifesteal', name: 'Self-Lifesteal', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 1 },
+  text: 'Your active character loses 2 ♥HP and gets +2 Ultimate ATK.',
+  effects: [{ op: 'sub', target: 'self.active.hp', value: 2 }, { op: 'add', target: 'self.active.ultAtk', value: 2 }],
+}

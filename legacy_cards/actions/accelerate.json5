@@ -1,0 +1,12 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'accelerate', name: 'Accelerate', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 1 },
+  text: 'Gain 3 energy. Global energy regen goes up by 1 per turn (for both players).',
+  effects: [
+    { op: 'add', target: 'self.energy', value: 3 },
+    { op: 'add', target: 'self.regen', value: 1 },
+    { op: 'add', target: 'enemy.regen', value: 1 },
+  ],
+}

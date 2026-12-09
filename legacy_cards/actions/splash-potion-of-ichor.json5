@@ -1,0 +1,15 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'splash-potion-of-ichor', name: 'Splash Potion of Ichor', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 10 },
+  text: 'All allies recover 5 ♥HP. While this is in your hand: at the start of each of your turns, a 20% chance to heal a random hurt ally by 2 ♥HP.',
+  effects: [{ op: 'each', from: 'ally.units', effects: [{ op: 'heal', target: 'target', value: 5 }] }],
+  triggers: [{
+    on: 'turnStart', where: 'hand',
+    effects: [{
+      op: 'roll', p: 0.2, label: 'Splash Potion of Ichor',
+      then: [{ op: 'random', from: 'ally.units', where: 'target.hp < target.maxHp', effects: [{ op: 'heal', target: 'target', value: 2 }] }],
+    }],
+  }],
+}

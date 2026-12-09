@@ -1,0 +1,13 @@
+// Location card designed by the user (Ideaboard 0.9). Location cards carry the #Zone kind tag.
+// "Ultimate cost reduction resets after use": the reduction builds up turn after turn until that
+// character's ultimate fires.
+{
+  id: 'uncharted-reefs', name: 'Uncharted Reefs', kind: 'location',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 3 },
+  text: "At the start of each of your turns, your characters' ultimates cost 1 less. The reduction adds up, and resets when that ultimate is used.",
+  triggers: [{
+    on: 'turnStart',
+    effects: [{ op: 'each', from: 'ally.units', effects: [{ op: 'add', target: 'target.ultDiscount', value: 1 }] }],
+  }],
+}

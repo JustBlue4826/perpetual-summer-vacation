@@ -1,0 +1,8 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'syndicate-support', name: 'Syndicate Support', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start', tags: ['Syndicate'],
+  cost: { energy: 6 },
+  text: 'Summon 2 Island Syndicate Members. Characters beyond the main row go to the back row and still fight.',
+  effects: [{ op: 'summon', card: 'island-syndicate-member', count: 2 }],
+}

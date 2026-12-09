@@ -1,0 +1,9 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'excellent-supplier', name: 'Excellent Supplier', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 1 },
+  text: 'Set the cost of an equipment card you choose from your hand to 0.',
+  target: 'hand.equipment',
+  effects: [{ op: 'cost', cards: 'target', set: 0 }],
+}

@@ -1,0 +1,8 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'energy-drink', name: 'Energy Drink', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 0 },
+  text: 'Gain 1 energy.',
+  effects: [{ op: 'add', target: 'self.energy', value: 1 }],
+}

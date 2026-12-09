@@ -1,0 +1,10 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'railgun', name: 'Railgun', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 5 },
+  text: 'Deals 2 damage to a random enemy. Every card you play while this is in your hand adds 1 damage (each Railgun counts on its own, and starts over when it leaves your hand).',
+  badge: { label: 'DMG', value: '2 + this.stacks' },
+  effects: [{ op: 'random', from: 'enemy.units', effects: [{ op: 'damage', target: 'target', amount: '2 + this.stacks' }] }],
+  triggers: [{ on: 'cardPlayed', where: 'hand', effects: [{ op: 'add', target: 'this.stacks', value: 1 }] }],
+}

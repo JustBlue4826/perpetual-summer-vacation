@@ -1,0 +1,49 @@
+// Character card designed by the user (Ideaboard 0.9). "Unobtainable, no normal and skill initially."
+// Players can't own it (unlock: 'never'); it appears in the Sandbox and as a Tower boss.
+// Materialize's cost (4) is the user's answer; the card listed none.
+{
+  id: 'red-cloud-sparrow', name: 'Red Cloud Sparrow', kind: 'unit', role: 'main',
+  concept: 'other', rarity: 'common', unlock: 'never', tags: ['Council', 'GeneralAdmin'],
+  stats: { hp: 7, def: -1 },
+  freeSwitch: true,
+  normal: null,
+  passive: {
+    name: 'To Mimic the Devil',
+    text: '(Active only) Takes half damage, and deals ⌊damage / 4⌋ + (damage mod 3) back to the attacker. (Always) Every 2 of your turns, copies the Normal attack and skills of a character on the board. Switching with an ally costs no energy. Losing Active resets the 2-turn count.',
+  },
+  // Half damage while Active.
+  aura: [{ target: 'this', stat: 'taken', value: 'status(this, "active") > 0 ? -50 : 0' }],
+  triggers: [
+    {
+      on: 'damaged', if: 'status(this, "active") > 0 && event.attacked > 0 && floor(event.incoming / 4) + event.incoming % 3 > 0',
+      effects: [{ op: 'damage', target: 'attacker', amount: 0, special: 'floor(event.incoming / 4) + event.incoming % 3' }],
+    },
+    { on: 'turnStart', effects: [{ op: 'add', target: 'this.copyTurns', value: 1 }] },
+    {
+      on: 'turnStart', if: 'this.copyTurns >= 2',
+      effects: [
+        { op: 'set', target: 'this.copyTurns', value: 0 },
+        {
+          op: 'choose', from: ['ally.mains', 'enemy.mains'], where: '!same(target, this)', prompt: 'Copy a Normal attack and skill',
+          effects: [{ op: 'learn', target: 'target' }],
+        },
+      ],
+    },
+  ],
+  ultimate: {
+    name: 'Materialize', cost: { energy: 4 },
+    text: 'Gains Active for 3 of your turns. ♥MAX and ♥HP +3, Base ATK and Ultimate ATK +1. Copies a Normal attack and skill right away.',
+    effects: [
+      { op: 'status', target: 'source', status: 'active', turns: 3 },
+      { op: 'add', target: 'this.maxHp', value: 3 },
+      { op: 'add', target: 'this.hp', value: 3 },
+      { op: 'add', target: 'this.atk', value: 1 },
+      { op: 'add', target: 'this.ultAtk', value: 1 },
+      { op: 'set', target: 'this.copyTurns', value: 0 },
+      {
+        op: 'choose', from: ['ally.mains', 'enemy.mains'], where: '!same(target, this)', prompt: 'Copy a Normal attack and skill',
+        effects: [{ op: 'learn', target: 'target' }],
+      },
+    ],
+  },
+}

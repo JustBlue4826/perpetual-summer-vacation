@@ -1,0 +1,8 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'far-from-trouble', name: 'Far from Trouble', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 3 },
+  text: "Reset all your supports' cooldowns: their ultimates are ready now and their passives act at the start of the next turn.",
+  effects: [{ op: 'each', from: 'ally.supports', effects: [{ op: 'refresh', target: 'target' }] }],
+}

@@ -1,0 +1,32 @@
+// Enemy card designed by the user (Ideaboard 0.10). Each Strike rolls its crit chance anew, 15-30%:
+// the base 15% plus one of 0-15, equally likely. Group Strikes is special damage on every hit.
+{
+  id: 'mountain-ape', name: 'Mountain Ape', kind: 'unit', role: 'main',
+  concept: 'other', rarity: 'common', unlock: 'never', enemy: true, tags: ['Wild'],
+  flavor: '"Just a regular wild ape."',
+  stats: { hp: 10, def: -1, crit: 15 },
+  passive: { name: 'Group Strikes', text: 'With more than 2 #Wild characters on its side (itself included), its attacks deal 1 extra damage.' },
+  normal: {
+    name: 'Strike', text: 'Deals 1 damage, with a critical chance of 15-30%.',
+    effects: [{
+      op: 'chance', branches: [
+        { p: 0.0625, label: 'crit 15%', effects: [{ op: 'damage', amount: 1, crit: 0, special: 'allies("Wild") > 2 ? 1 : 0' }] },
+        { p: 0.0625, label: 'crit 16%', effects: [{ op: 'damage', amount: 1, crit: 1, special: 'allies("Wild") > 2 ? 1 : 0' }] },
+        { p: 0.0625, label: 'crit 17%', effects: [{ op: 'damage', amount: 1, crit: 2, special: 'allies("Wild") > 2 ? 1 : 0' }] },
+        { p: 0.0625, label: 'crit 18%', effects: [{ op: 'damage', amount: 1, crit: 3, special: 'allies("Wild") > 2 ? 1 : 0' }] },
+        { p: 0.0625, label: 'crit 19%', effects: [{ op: 'damage', amount: 1, crit: 4, special: 'allies("Wild") > 2 ? 1 : 0' }] },
+        { p: 0.0625, label: 'crit 20%', effects: [{ op: 'damage', amount: 1, crit: 5, special: 'allies("Wild") > 2 ? 1 : 0' }] },
+        { p: 0.0625, label: 'crit 21%', effects: [{ op: 'damage', amount: 1, crit: 6, special: 'allies("Wild") > 2 ? 1 : 0' }] },
+        { p: 0.0625, label: 'crit 22%', effects: [{ op: 'damage', amount: 1, crit: 7, special: 'allies("Wild") > 2 ? 1 : 0' }] },
+        { p: 0.0625, label: 'crit 23%', effects: [{ op: 'damage', amount: 1, crit: 8, special: 'allies("Wild") > 2 ? 1 : 0' }] },
+        { p: 0.0625, label: 'crit 24%', effects: [{ op: 'damage', amount: 1, crit: 9, special: 'allies("Wild") > 2 ? 1 : 0' }] },
+        { p: 0.0625, label: 'crit 25%', effects: [{ op: 'damage', amount: 1, crit: 10, special: 'allies("Wild") > 2 ? 1 : 0' }] },
+        { p: 0.0625, label: 'crit 26%', effects: [{ op: 'damage', amount: 1, crit: 11, special: 'allies("Wild") > 2 ? 1 : 0' }] },
+        { p: 0.0625, label: 'crit 27%', effects: [{ op: 'damage', amount: 1, crit: 12, special: 'allies("Wild") > 2 ? 1 : 0' }] },
+        { p: 0.0625, label: 'crit 28%', effects: [{ op: 'damage', amount: 1, crit: 13, special: 'allies("Wild") > 2 ? 1 : 0' }] },
+        { p: 0.0625, label: 'crit 29%', effects: [{ op: 'damage', amount: 1, crit: 14, special: 'allies("Wild") > 2 ? 1 : 0' }] },
+        { p: 0.0625, label: 'crit 30%', effects: [{ op: 'damage', amount: 1, crit: 15, special: 'allies("Wild") > 2 ? 1 : 0' }] },
+      ],
+    }],
+  },
+}
