@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
 <meta name="theme-color" content="#1aa0f5">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -38,6 +38,21 @@ img{-webkit-user-drag:none;-webkit-touch-callout:none}
 #rot .ph::after{content:"";position:absolute;left:50%;bottom:6px;width:18px;height:4px;margin-left:-9px;border-radius:2px;background:#1d4a62}
 @keyframes rotph{0%,20%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
 @media (orientation:portrait) and (pointer:coarse){#rot{display:flex}}
+/* tutorial button + coach */
+.tbt.tut{background:linear-gradient(180deg,#5fe0b6,#21a982);color:#fff;text-shadow:0 1px 0 rgba(0,60,40,.35)}
+.tbt.tut small{display:block;font-size:11px;font-weight:800;opacity:.9;margin-top:-2px}
+#coach{position:fixed;inset:0;z-index:9000;pointer-events:none}
+#coach .cring{position:fixed;border-radius:12px;box-shadow:0 0 0 3px #ffd84a,0 0 0 9999px rgba(10,30,45,.28);animation:cring 1.2s ease-in-out infinite;transition:left .2s,top .2s,width .2s,height .2s}
+@keyframes cring{50%{box-shadow:0 0 0 6px #ffd84a,0 0 0 9999px rgba(10,30,45,.28)}}
+#coach .cbub{position:fixed;pointer-events:auto;background:#fff;border-radius:14px;padding:12px 14px 10px;box-shadow:0 0 0 3px rgba(255,255,255,.6),0 12px 30px rgba(0,25,45,.35);
+ font:700 14px/1.45 Nunito,sans-serif;color:#244456;transition:left .2s,top .2s}
+#coach .cbub b{color:#14627e}
+#coach .cstep{font:900 11px Nunito,sans-serif;letter-spacing:.04em;color:#2f8cb0;text-transform:uppercase;margin-bottom:2px}
+#coach .cbub p{margin:0 0 8px}
+#coach .cbtns{display:flex;justify-content:space-between;gap:8px}
+#coach button{font:800 13px Nunito,sans-serif;border:0;border-radius:9px;padding:7px 14px;min-height:34px;cursor:pointer}
+#coach .cnext{background:#ffd84a;color:#3b2c00}
+#coach .cskip{background:#e8f0f4;color:#4f6b7a}
 /* touch screens: no keyboard hints */
 @media (pointer:coarse){.kbd{display:none!important}}
 </style></head><body>
@@ -421,7 +436,7 @@ img{-webkit-user-drag:none;-webkit-touch-callout:none}
 .mrc .ic{font-size:18px;transform:scaleX(-1)}.mrc.l .ic{transform:none}
 .mdh{position:absolute;left:50%;top:600px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:3px 12px;border-radius:12px;background:rgba(255,255,255,.7);color:#4b6574;font:800 12px Nunito;pointer-events:none;white-space:nowrap}
 .mdh .ic{font-size:14px}
-#app.mapv{touch-action:none}#app.mapv .stage{cursor:grab}#app.mapv.dragging .stage,#app.mapv.dragging .mn{cursor:grabbing}
+#app.mapv{touch-action:pinch-zoom}#app.mapv .stage{cursor:grab}#app.mapv.dragging .stage,#app.mapv.dragging .mn{cursor:grabbing}
 .mleg{position:absolute;left:300px;top:662px;display:flex;gap:26px;font:800 15px Nunito;color:#bfe4ec;white-space:nowrap}
 .mleg span{display:flex;align-items:center;gap:7px}
 .mleg i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:17px;color:#fff;background:var(--ic);box-shadow:0 0 0 2px rgba(255,255,255,.35);--hole:var(--ic)}
@@ -484,7 +499,7 @@ img{-webkit-user-drag:none;-webkit-touch-callout:none}
 .logl{cursor:pointer}
 .drgh{filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
 .drgo::before{content:"";position:absolute;inset:-8px;border-radius:12px;border:4px solid #ffe14d;box-shadow:0 0 18px rgba(255,214,60,.9);pointer-events:none;z-index:5}
-.hand .hc{touch-action:none}
+.hand .hc{touch-action:pinch-zoom}
 .sttab{position:absolute;left:16px;top:12px;display:flex;gap:6px}
 .sttab button{position:relative;height:40px;padding:0 18px;border:0;border-radius:8px;background:#5d6979;color:#cfe0e8;font:800 16px Nunito;cursor:pointer}
 .sttab button.on{background:#dfe4e8;color:#23435a}
@@ -1645,11 +1660,15 @@ const ENC={
  1:{first:{n:'Unexpected Uninvited Guest',u:[{id:'hips',hp:3,p:1}]},
     battle:[{n:'Suspicious People',u:['auto2','auto1']},{n:'Helmet Gang',u:['helmet','helmet','helmetx']},{n:'Beach Sukeban',u:['skrough','skhost','skform']},{n:'Shabby Visitors',u:['hips','hiph','hipt']},{n:'Rabu and Friends',u:['helmet','rabu'],sp:['spturret']}],
     boss:[{n:'Tall Palm Tree',u:['palm']},{n:'Bunny Girl Guards',u:['bunw','bund','buns']}]},
- 2:{battle:[{n:'Hot Spring Development Club Demolition Team',u:['hsv','hsr','pile']},{n:'Tall Palm Tree',u:['palm']},{n:'Corrupt President',u:['president','auto1','auto2']},{n:'Kronos School of Journalism',u:['shinon','mai']},{n:'Sukeban Crew',u:['skvic','skstub','skrough'],fx:['motiv']},{n:'Ein, Sof and Ohr',u:['ein','sof','ohr']}],
+ 2:{battle:[{n:'Hot Spring Development Club Demolition Team',u:['hsv','hsr','pile']},{n:'Corrupt President',u:['president','auto1','auto2']},{n:'Kronos School of Journalism',u:['shinon','mai']},{n:'Sukeban Crew',u:['skvic','skstub','skrough'],fx:['motiv']},{n:'Ein, Sof and Ohr',u:['ein','sof','ohr']}],
     boss:[{n:'Gourmet Research Society (Hungry)',u:['izumi','junko','akari','haruna']},{n:'Returned Infinite Sushi Squad Kaitenger',u:['kfx','kred','kgreen','kpink','kyellow','kblack'],fx:['justice'],slots:6},{n:'Perorozilla',u:['pzl','pzs','pzs'],fx:['oxygen'],slots:5}]},
- 3:{battle:[{n:'Marine Debris',u:['statue','drum','drum'],fx:['dignity']},{n:'Noisy Guests',u:['skrough','skhost','skform'],sp:['spturret']},{n:'Tall Palm Tree',u:['palm','hips'],fx:['humid']},{n:'Helmet Gang Elite',u:['helmetx','rabu','helmet'],fx:['dehyd']},{n:'Bunny Girl Guards',u:['bunw','bund','buns']}],
+ 3:{battle:[{n:'Noisy Guests',u:['skrough','skhost','skform'],sp:['spturret']},{n:'Helmet Gang Elite',u:['helmetx','rabu','helmet'],fx:['dehyd']},
+     {n:'Sukeban Crew',u:['skvic','skstub','skrough'],fx:['humid']},{n:'Corrupt President',u:['president','auto1','auto2'],fx:['dehyd']},{n:'Kronos School of Journalism',u:['shinon','mai'],fx:['humid']}],
     boss:[{n:'Hot Spring Development Club Finishing Team',u:['hsv','hsr','megu'],sp:['spkasumi']},{n:'Noisy Guests and Akemi',u:['skvic','skstub','skform','akemi'],sp:['spturret']},{n:"Great Chairman's Statue",u:['statue','drum','drum','drum'],fx:['gdignity']},{n:"Malkuth, Pilgrim of the Kingdom at World's End",u:['malkuth','ein','sof','ohr']}]},
 };
+/* boss groups and normal groups never mix (Dec 14): by group, so minions can still back up a boss */
+const BOSS_NAMES=new Set(Object.values(ENC).flatMap(e=>e.boss.map(b=>b.n)));
+const normalPool=e=>{const L=e.battle.filter(b=>!BOSS_NAMES.has(b.n));return L.length?L:e.battle};
 const NODE={battle:'Normal Battle',boss:'Boss Battle',event:'Event',rest:'Rest'};
 const RECRUIT_S=['hasumi','nagisa','mika','seia','azusa','hanako','tsurugi','iori','hina','hasumi','mika','nagisa','tsurugi','hina','tpnew','tpvet','jcm'];
 const RECRUIT_P=['hifumi','koharu','mashiro','shizuko','izuna'];
@@ -1832,7 +1851,7 @@ async function playCard(i,t){
  if(!window.__FAST){const S=me(),c=S.hand[i];if(!c)return;if(cc(S,c)>S.cost)return toast('Not enough cost');B.busy=true;SEL=null;TGT=null;render();await animPlay(i,t);B.busy=false}
  playCardNow(i,t)}
 function playCardNow(i,t){
- const S=me(),c=S.hand[i];if(!c)return;const d=CD[c.k];const cost=cc(S,c);
+ const S=me(),c=S.hand[i];if(!c)return;if(TUT&&B.sides[0]===S)TUT.played=1;const d=CD[c.k];const cost=cc(S,c);
  if(cost>S.cost)return toast('Not enough cost');
  S.cost-=cost;S.hand.splice(i,1);S.mull=false;log(`Played ${d.n}.`);
  S.hand.forEach(h=>{if(h.k==='rocket')h.bonus++;if(h.k==='story'&&d.club==='TeaParty')h.pm--});
@@ -1850,7 +1869,7 @@ function battleStats(win){if(!B||B.statsDone||!B.sides||B.sb)return;B.statsDone=
  B.sides.forEach((X,i)=>{if(!X.human)return;const ids=new Set([...(B.team0&&B.team0[i]||[])]);ids.forEach(id=>{const c=META.cs[id]||(META.cs[id]={used:0,wins:0,ex:0,dmg:0});const b=(B.cs||{})[i+':'+id]||{ex:0,dmg:0};
   c.used++;if(win===i)c.wins++;c.ex+=b.ex;c.dmg+=b.dmg})});saveMeta()}
 function runEx(S,u,t){const d=uDef(u);u.nxLive=u.nx||0;u.nx=0;u.exRed=0;if(u.bld>0)return;if(S.human&&B&&B.sides)csOf(S,u.id).ex++;const pc=CUR;CUR={S,id:u.id,u};try{d.exf(S,u,t)}finally{CUR=pc}u.nxLive=0;emit(S,'afterEx',u)}
-async function useEx(t){
+async function useEx(t){if(TUT)TUT.ex=1;
  const S=me(),u=S.units[0];if(!u)return;const d=uDef(u);const cost=exCost(S,u);
  if(cost>S.cost)return toast('Not enough cost');
  if(S.noEx)return toast('Closed for Inspection: no EX Skills this phase');
@@ -1870,7 +1889,7 @@ async function useSp(uid,t){
  if(S.human)csOf(S,s.id).ex++;CUR={S,id:s.id};try{d.exf(S,s,t)}finally{CUR=null}s.cd=d.cd;emit(S,'afterSp',s);exUsed(S,s,true);
  if(!await seqHits(G,f0))await spShoot(G);await spLand(G);B.busy=false;afterAction();
 }
-function endPhase(){
+function endPhase(){if(TUT)TUT.ended=1;
  if(!B||B.over)return;const S=me();endPhaseCleanup(S);SEL=null;TGT=null;
  if(checkEnd())return render();
  if(B.mode==='run')enemyPhase();
@@ -1915,7 +1934,7 @@ function newRun(){MAPPAN=null;MAPBUSY=false;MAPX=null;RUN={st:[{id:'ichika',hp:s
  if(perk('buddy')){const k=pick(RECRUIT_S.filter(x=>x!=='ichika'&&!['tpnew','tpvet','jcm'].includes(x)));RUN.st.push({id:k,hp:stuMax(k),max:stuMax(k)})}
  save();SCREEN='map';render()}
 function goNode(type){
- if(type==='battle'||type==='boss'){const e=ENC[RUN.fl];const enc=type==='boss'?pick(e.boss):(e.first&&RUN.node===0?e.first:pick(e.battle));RUN.pre=JSON.stringify(RUN.st);RUN.fight={type,enc};save();beginRunBattle()}
+ if(type==='battle'||type==='boss'){const e=ENC[RUN.fl];const enc=type==='boss'?pick(e.boss):(e.first&&RUN.node===0?e.first:pick(normalPool(e)));RUN.pre=JSON.stringify(RUN.st);RUN.fight={type,enc};save();beginRunBattle()}
  else if(type==='event'){save();eventScreen()}else{save();restScreen()}}
 function beginRunBattle(){const{type,enc}=RUN.fight;
  const P=mkSide('You',true,[],RUN.sp,RUN.deck);B={sides:[P]};
@@ -1928,7 +1947,7 @@ function writeBack(){const P=B.sides[0];const alive=P.units.filter(u=>!u.sup);
 function winBattle(){if(RUN&&RUN.sb)return sbOver('You win!');battleStats(0);{const pre=JSON.parse(RUN.pre||'[]').filter(t=>t.hp>0).map(t=>t.id);writeBack();if(B.kind==='boss'&&pre.length&&pre.every(id=>{const t=RUN.st.find(x=>x.id===id);return t&&t.hp>0}))stat('flawless')}const type=B.kind;delete RUN.fight;delete RUN.pre;stat('wins');
  if(RUN.tw){if(type==='boss')towerFloorPaid()}else{RUN.pam+=type==='boss'?40:10;if(type==='boss')stat('r'+RUN.fl)}save();
  if(type==='boss'&&RUN.fl===3&&!RUN.tw)return endRun(true);
- const mx=rrMaxNow();RUN.rw={tot:type==='boss'?1:3,left:type==='boss'?1:3,rr:mx,rrMax:mx,sel:null,opts:rewardOpts(type)};save();rewardScreen()}
+ const mx=rrMaxNow();RUN.rw={tot:type==='boss'?1:3,left:type==='boss'?1:3,rr:mx,rrMax:mx,sel:null,type,opts:rewardOpts(type)};save();rewardScreen()}
 function loseBattle(){if(RUN&&RUN.sb)return sbOver('Everyone retreated');battleStats(null);stat('losses');if(RUN&&RUN.tw)return towerOver(true);modal(`<div class="ttl">Everyone retreated…</div><p>You can restart this battle and try again, or settle up and end the run.</p><div class="row2">${bt('Restart battle','retry','','y')}${bt('Settle up','settle','','r')}</div>`)}
 function endRun(won){OV=null;const p=RUN?RUN.pam:0;if(won){stat('clears');META.best=Math.max(META.best||0,p);const c=RUN.ch;
   if(c){if(!c.rest)stat('cNoRest');if((c.maxSt||1)<=1)stat('cLone');if(c.perkOff)stat('cNoPerk');if(RUN.deck.length<=15)stat('cLight')}}
@@ -1939,15 +1958,21 @@ function advance(){if(RUN.tw&&RUN.tw.stage==='buff2'){OV=null;return towerNextFl
  if(RUN.node>=RUN.map.cols.length){RUN.fl++;RUN.node=0;RUN.map=genFloor(RUN.fl);RUN.path=[];MAPNEW=null;toast(`Exploration Round ${RUN.fl}!`)}
  save();closeModal();SCREEN='map';render()}
 function partyTags(){const t=new Set();RUN.st.forEach(s=>UN[s.id].tags.forEach(x=>t.add(x)));RUN.sp.forEach(s=>UN[s].tags.forEach(x=>t.add(x)));return t}
-function rewardOpts(type){const tg=partyTags();const pool=Object.keys(CD).filter(k=>CD[k].t!=='supply'&&k!=='rapid'&&(!CD[k].club||tg.has(CD[k].club)));return shuffle([...pool]).slice(0,3).map(k=>Math.random()<.15?k+'+':k)}
+function rewardOpts(type){const tg=partyTags();const pool=Object.keys(CD).filter(k=>CD[k].t!=='supply'&&k!=='rapid'&&(!CD[k].club||tg.has(CD[k].club)));
+ if(type!=='boss')return shuffle([...pool]).slice(0,3).map(k=>Math.random()<.15?k+'+':k);
+ /* boss (Dec 14): every card is an upgraded one; 20% of the time a student is offered in the last slot */
+ const out=shuffle(pool.filter(k=>upOk(k)&&CD[k+'+'])).slice(0,3).map(k=>k+'+');
+ if(Math.random()<.2){const u=pickRecruit();if(u)out[Math.min(2,out.length)]='u:'+u}return out}
+const rwIsU=k=>String(k).startsWith('u:');
 function rewardScreen(){OV={t:'reward'};render()}
-function nextReward(){const r=RUN.rw;r.left--;r.sel=null;if(r.left<=0){delete RUN.rw;OV=null;advance();return}r.opts=rewardOpts('battle');save();if(OV)OV.an=1;render()}
+function nextReward(){const r=RUN.rw;r.left--;r.sel=null;if(r.left<=0){delete RUN.rw;OV=null;advance();return}r.opts=rewardOpts(r.type||'battle');save();if(OV)OV.an=1;render()}
 /* event: a student offers to join, with 2 cards (club cards first). Confirm takes the cards, then you place the student */
 function eventCards(k){const tg=new Set((UN[k]&&UN[k].tags)||[]);const ok=x=>CD[x].t!=='supply'&&x!=='rapid';
  const club=shuffle(Object.keys(CD).filter(x=>ok(x)&&CD[x].club&&tg.has(CD[x].club)));const rest=shuffle(Object.keys(CD).filter(x=>ok(x)&&!CD[x].club));return[...club,...rest].slice(0,2).map(k=>Math.random()<.2?k+'+':k)}
-function eventScreen(){const isSp=RUN.sp.length<2&&Math.random()<.3;const fresh=k=>isSp?!RUN.sp.includes(k):!RUN.st.some(s=>s.id===k);
+function pickRecruit(){const isSp=RUN.sp.length<2&&Math.random()<.3;const fresh=k=>isSp?!RUN.sp.includes(k):!RUN.st.some(s=>s.id===k);
  const orig=(isSp?RECRUIT_P:RECRUIT_S).filter(fresh),nw=(isSp?NEW_P:NEW_S).filter(fresh);const pool=(Math.random()<.5?orig:nw).length?(Math.random()<.5?orig:nw):(orig.length?orig:nw);
- const k=pick(pool)||null;RUN.ev={k,cards:eventCards(k),st:'offer'};save();OV={t:'event',sel:k?null:'c'};render()}
+ return pick(pool)||null}
+function eventScreen(){const k=pickRecruit();RUN.ev={k,cards:eventCards(k),st:'offer'};save();OV={t:'event',sel:k?null:'c'};render()}
 function restScreen(){RUN.rest=RUN.rest||{who:(pick(RUN.st.filter(s=>s.hp>0))||RUN.st[0]).id};save();OV={t:'rest'};render()}
 const hurtN=()=>RUN.st.filter(s=>s.hp>0&&s.hp<s.max).length,deadN=()=>RUN.st.filter(s=>s.hp<=0).length;
 function restDone(){delete RUN.rest;OV=null;advance()}
@@ -2047,7 +2072,57 @@ function sbStart(){const S=SB||sbInit();const me=S.me,en=S.en;if(!me.st.length)r
  if(en.kind==='team')b=mkSide('Enemy',true,en.team.st.map(i=>mkU(i)),en.team.sp,en.team.cards);
  else{const e=SBENC[en.i].e;b=mkSide(e.n,true,e.u.map(x=>{if(typeof x==='string')return mkU(x);const u=mkU(x.id,{hp:x.hp,max:x.hp});if(x.p!=null)u.pow=x.p;return u}),e.sp||[],[],{fx:e.fx,slots:e.slots||4})}
  B={sides:[]};startBattle('duel',a,b,{sb:1});PASS=false;render()}
-function sbOver(t){const S=B&&B.sides;modal(`<div class="ttl">${esc(t)}</div><p>Sandbox battle over. Nothing was recorded.</p><div style="display:grid;gap:10px;margin-top:10px">${bt('Play again','sbgo','','y')}${bt('Change the setup','sbsetup','','b')}${bt('Back to title','title')}</div>`)}
+
+/* ===== Tutorial (Dec 14): a guided practice battle. Runs as a throwaway sandbox RUN (RUN.sb + RUN.tut, never saved).
+   A coach bubble + a pulsing ring point at what to tap; each step ends when the player does the thing (or taps Next). ===== */
+let TUT=null;
+const TUT_STEPS=[
+ {t:"Welcome to the practice battle! Your students are on the bottom row, the enemies are on top. The student in the front slot uses EX Skills and takes most of the hits.",next:1},
+ {t:"This is your starting hand. If you don't like it you can Draw Again once. Tap <b>Start Game</b>.",el:()=>q('.ohb.go'),done:()=>!B.opening},
+ {t:"Pick who stands in front: tap <b>Ichika</b>, then <b>Select</b>.",el:()=>B.pfPick?q('.pbtn.y'):myBu(0),done:()=>!B.pickFront},
+ {t:"This bar is your <b>Cost</b>. It refills every phase and grows by 1 each phase (up to 10). Cards and EX Skills spend it.",el:()=>q('.cbar'),next:1},
+ {t:"Play a card: tap one in your hand, then <b>Use Card</b> (or tap it again). The number in its corner is its Cost. Scorching Heat costs 1.",el:()=>(SEL&&SEL.t==='card')||TGT?q('.pbtn'):[...document.querySelectorAll('#app .stage .hand .hc')],done:()=>TUT.played,need:1},
+ {t:"Now tap your front student and tap <b>Use EX</b>. Ichika's Red Dragon hits the front enemy. Using an EX Skill also <b>ends your phase</b>, so play your cards first.",el:()=>(SEL&&SEL.t==='unit')||TGT?q('.pbtn'):myBu(0),done:()=>TUT.ex||TUT.ended,need:2},
+ {t:"Not enough Cost for an EX? Tap <b>End Phase</b>. Then the enemies take their turn.",el:()=>q('.pbtn'),done:()=>TUT.ended},
+ {t:"The enemies attack on their phase. Keep going until every enemy retreats! Tip: tap any card or student to read what it does.",next:1,last:1}];
+const q=sel=>document.querySelector('#app .stage '+sel);
+const myBu=i=>{const S=B&&B.sides[0],u=S&&S.units[i];return u?document.querySelector(`#app .bu[data-act="unit"][data-arg="${u.uid}"]`):null};
+function tutStart(){closeModal&&closeModal();const mk=id=>({id,hp:stuMax(id),max:stuMax(id)});
+ RUN={sb:true,tut:true,st:[mk('ichika'),mk('hasumi')],sp:[],deck:['heat','heat','heat','heat','heat','dart','dart','fsa','fsa','heat'],fl:1,node:1,path:[],pam:0,perkOn:false,
+  fight:{type:'battle',enc:{n:'Practice: Helmet Gang',u:['helmet','helmet']}}};
+ RUN.pre=JSON.stringify(RUN.st);TUT={i:0,ex:0,played:0,ended:0};tutCoach();beginRunBattle()}
+function tutCoach(){let c=document.getElementById('coach');
+ if(!c){c=document.createElement('div');c.id='coach';c.innerHTML='<div class="cring"></div><div class="cbub" role="dialog" aria-live="polite"><div class="cstep"></div><p></p><div class="cbtns"><button class="cskip" type="button">Leave tutorial</button><button class="cnext" type="button">Next</button></div></div>';
+  document.body.appendChild(c);
+  c.querySelector('.cnext').addEventListener('click',()=>{if(!TUT)return;const st=TUT_STEPS[TUT.i];if(st&&st.last){TUT.free=1}TUT.i++;tutSync()});
+  c.querySelector('.cskip').addEventListener('click',()=>{tutEnd();A.title()})}
+ if(!TUT.iv)TUT.iv=setInterval(tutSync,200);tutSync()}
+function tutEnd(){if(TUT&&TUT.iv)clearInterval(TUT.iv);TUT=null;const c=document.getElementById('coach');if(c)c.remove()}
+function tutSync(){const c=document.getElementById('coach');if(!TUT||!c)return;
+ if(!RUN||!RUN.tut){tutEnd();return}
+ const st=TUT_STEPS[TUT.i];const wait=!B||B.dealing||B.busy||B.over||document.querySelector('.vsov');
+ if(!st||TUT.free||wait){c.style.display='none';return}
+ /* steps that need your phase: skip forward if they can't be done any more (e.g. not enough Cost left) */
+ /* the player got ahead of the bubble: jump past every step they've already done */
+ for(let j=TUT_STEPS.length-1;j>TUT.i;j--){const sj=TUT_STEPS[j];if(sj.done&&sj.done()){TUT.i=j+1;return tutSync()}}
+ if(st.done&&st.done()){TUT.i++;return tutSync()}
+ if(st.need&&B.sides[0].cost<st.need&&!st.done()){TUT.i++;return tutSync()}
+ c.style.display='';const bub=c.querySelector('.cbub'),ring=c.querySelector('.cring');
+ bub.querySelector('p').innerHTML=st.t;bub.querySelector('.cstep').textContent=`Tutorial ${TUT.i+1}/${TUT_STEPS.length}`;
+ const nx=bub.querySelector('.cnext');nx.style.display=st.next?'':'none';nx.textContent=st.last?'Got it':'Next';
+ let el=st.el&&st.el();const vw=innerWidth,vh=innerHeight;if(Array.isArray(el)&&!el.length)el=null;
+ if(el){/* one element, or the box around several (the hand) */
+  const rs=(Array.isArray(el)?el:[el]).map(e=>e.getBoundingClientRect());
+  const r={left:Math.min(...rs.map(x=>x.left)),top:Math.min(...rs.map(x=>x.top)),right:Math.max(...rs.map(x=>x.right)),bottom:Math.max(...rs.map(x=>x.bottom))};r.width=r.right-r.left;r.height=r.bottom-r.top;ring.style.display='';const pd=6;
+  Object.assign(ring.style,{left:r.left-pd+'px',top:r.top-pd+'px',width:r.width+pd*2+'px',height:r.height+pd*2+'px'});
+  const bw=Math.min(340,vw-20),bh=bub.offsetHeight||120;bub.style.width=bw+'px';
+  let x=Math.max(10,Math.min(vw-bw-10,r.left+r.width/2-bw/2));let y=r.top+r.height/2>vh/2?r.top-bh-16:r.bottom+16;
+  if(y<6)y=Math.max(6,r.bottom+16);if(y+bh>vh-6)y=Math.max(6,vh-bh-6);
+  bub.style.left=x+'px';bub.style.top=y+'px'}
+ else{ring.style.display='none';const bw=Math.min(380,vw-20);bub.style.width=bw+'px';bub.style.left=(vw-bw)/2+'px';bub.style.top=Math.max(10,vh*.22)+'px'}}
+function tutOver(t){const win=/win/i.test(t);tutEnd();if(win){META.tutDone=1;saveMeta()}
+ modal(`<div class="ttl">${win?'Tutorial complete!':'Practice over'}</div><p>${win?'You know the basics now. Start a <b>New</b> run, or build your own team in the <b>Deck Builder</b>.':'Everyone retreated, but that is fine: it was just practice. Try again any time.'}</p><div style="display:grid;gap:10px;margin-top:10px">${bt('Play the tutorial again','tutorial','','b')}${bt('Back to title','title','','y')}</div>`)}
+function sbOver(t){if(RUN&&RUN.tut)return tutOver(t);const S=B&&B.sides;modal(`<div class="ttl">${esc(t)}</div><p>Sandbox battle over. Nothing was recorded.</p><div style="display:grid;gap:10px;margin-top:10px">${bt('Play again','sbgo','','y')}${bt('Change the setup','sbsetup','','b')}${bt('Back to title','title')}</div>`)}
 function sbTools(){if(!B||!B.sb)return;const C=SB.cheat;
  modal(`<div class="ttl">Sandbox tools</div><div style="display:grid;gap:10px;margin-top:10px">
   ${bt(`Infinite cost: ${C.cost?'ON':'OFF'}`,'sbcost','',C.cost?'y':'')}${bt(`God mode: ${C.god?'ON':'OFF'}`,'sbgod','',C.god?'y':'')}
@@ -2115,8 +2190,47 @@ function dkPoolList(){const t=DK.tab,f=DK.ft;if(t==='st')return DUEL_ROSTER.filt
 /* ================= rendering ================= */
 const app=$('#app');
 /* the battle board is a 1280x720 stage scaled to fit the screen */
+/* fill the whole screen (Dec 14): the 1280x720 layout is scaled to fit, then pieces that hug an edge are pushed out to the
+   real screen edge and full-width / full-height layers are stretched, so there are no empty bars on wide phones or 4:3 iPads.
+   EX/EY = how many stage px the screen extends past the 1280x720 box on each side. */
+let EX=0,EY=0;
 function fitStage(){const r=document.getElementById('safe').getBoundingClientRect();const w=r.width||innerWidth,h=r.height||innerHeight;
- document.documentElement.style.setProperty('--k',Math.min(w/1280,h/720).toFixed(4))}
+ const k=Math.min(w/1280,h/720);document.documentElement.style.setProperty('--k',k.toFixed(4));
+ EX=Math.max(0,Math.round((w/k-1280)/2));EY=Math.max(0,Math.round((h/k-720)/2));
+ document.documentElement.style.setProperty('--ex',EX+'px');document.documentElement.style.setProperty('--ey',EY+'px');anchorAll()}
+const ANC_SKIP=/^(SCRIPT|STYLE|svg)$/i;
+/* pieces that belong to something in the middle (title buttons under the logo, the album's tray) keep their height */
+const ANC_NOY='.tbar,.tbtc,.tlinks,.tfoot';
+function anchorEl(el,sr,k){if(ANC_SKIP.test(el.tagName)||el.classList.contains('noanc'))return;
+ /* measure in stage px without our own offset */
+ const P=['translate','marginLeft','marginTop','left','width','top','height','right','bottom','boxSizing','borderLeft','borderRight','borderTop','borderBottom','backgroundOrigin'];
+ if(el.__anc)P.forEach(q=>el.style[q]=el.__anc[q]);else{el.__anc={};P.forEach(q=>el.__anc[q]=el.style[q])}
+ const cs=getComputedStyle(el);if(cs.position!=='absolute'&&cs.position!=='fixed')return;if(!EX&&!EY)return;
+ const r=el.getBoundingClientRect();const x=(r.left-sr.left)/k,y=(r.top-sr.top)/k,w=r.width/k,h=r.height/k;if(!w&&!h)return;
+ let dx=0,dy=0;
+ const fullW=x<=12&&x+w>=1268,fullH=y<=12&&y+h>=708;
+ /* full-width/height layers grow by a transparent border: the background paints under it, but the layer's own content
+    (and anything positioned inside it) stays exactly where it was */
+ const bw=['Left','Right','Top','Bottom'].map(d=>parseFloat(cs['border'+d+'Width'])||0),pad=['Left','Right','Top','Bottom'].map(d=>parseFloat(cs['padding'+d])||0);
+ const grow=(fullW&&EX)||(fullH&&EY);
+ if(grow&&!bw.some(Boolean)){const gx=fullW?EX:0,gy=fullH?EY:0;
+  el.style.boxSizing='content-box';el.style.backgroundOrigin='border-box';
+  el.style.left=(x-gx)+'px';el.style.right='auto';el.style.width=(w-pad[0]-pad[1])+'px';
+  el.style.top=(y-gy)+'px';el.style.bottom='auto';el.style.height=(h-pad[2]-pad[3])+'px';
+  if(gx){el.style.borderLeft=el.style.borderRight=gx+'px solid transparent'}
+  if(gy){el.style.borderTop=el.style.borderBottom=gy+'px solid transparent'}}
+ if(fullW&&EX&&bw.some(Boolean)){el.style.left=(x-EX)+'px';el.style.right='auto';el.style.width=(w+2*EX)+'px'}
+ else if(EX){if(x<120&&x+w<900)dx=-EX;else if(x+w>1160&&x>380)dx=EX}
+ if(fullH&&EY){if(bw.some(Boolean)){el.style.top=(y-EY)+'px';el.style.bottom='auto';el.style.height=(h+2*EY)+'px'}}
+ else if(EY&&!el.matches(ANC_NOY)){if(y<100&&y+h<520)dy=-EY;else if(y+h>620&&y>200)dy=EY}
+ if(dx||dy){const t=cs.translate;
+  if(!t||t==='none')el.style.translate=`${dx}px ${dy}px`;
+  else{el.style.marginLeft=(parseFloat(cs.marginLeft)||0)+dx+'px';el.style.marginTop=(parseFloat(cs.marginTop)||0)+dy+'px'}}}
+function anchorAll(){const k=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--k'))||1;
+ document.querySelectorAll('#app .stage').forEach(st=>{const sr=st.getBoundingClientRect();for(const el of st.children)anchorEl(el,sr,k)})}
+/* re-anchor when a screen or a top-level piece of one is added (not on every FX node) */
+let ANC_RAF=0;new MutationObserver(ms=>{if(ANC_RAF)return;if(!ms.some(m=>m.target.id==='app'||(m.target.classList&&m.target.classList.contains('stage'))))return;
+ ANC_RAF=requestAnimationFrame(()=>{ANC_RAF=0;anchorAll()})}).observe(document.getElementById('app'),{childList:true,subtree:true});
 addEventListener('resize',fitStage);addEventListener('orientationchange',()=>setTimeout(fitStage,250));
 if(window.visualViewport)visualViewport.addEventListener('resize',fitStage);fitStage();
 function phHTML(id){const d=UN[id];const c=d.ai?'#566':CL[(d.tags||[])[1]]||CL[(d.tags||[])[0]]||'#1aa0f5';return`<div class="ph" style="--c:${c}">${d.ai?'':'<span class="halo"></span>'}<b>${esc((d.s||d.n)[0])}</b></div>`}
@@ -2176,7 +2290,8 @@ function renderTitle(){const has=!!loadSave();const L=albumList();const pages=Ma
  <div class="tlogo"><small>The Justice Task Force's</small><b>Perpetual</b><b class="b2">Summer Vacation</b><span class="jp">正義実現委員会の終わらない夏休み</span></div>
  <div class="tbtc"><button class="tbt new" data-act="newRun">New</button>
  <button class="tbt cont" data-act="cont" ${has?'':'disabled'}>Continue</button>
- <button class="tbt twr2" data-act="tower"><span>Infinite Tower</span><small>${loadTower()?`Climbing · Floor ${loadTower().tw.floor}`:(META.tower&&META.tower.best)?`Best: Floor ${META.tower.best}`:'New mode'}</small></button>
+ <button class="tbt twr2" data-act="tower"><span>Infinite Tower</span><small>${loadTower()?`Climbing · Floor ${loadTower().tw.floor}`:(META.tower&&META.tower.best)?`Best: Floor ${META.tower.best}`:''}</small></button>
+ <button class="tbt tut" data-act="tutorial"><span>Tutorial</span>${META.tutDone?'':'<small>Start here if you are new</small>'}</button>
  <button class="tbt dkb" data-act="dkopen">Deck Builder</button>
  <button class="tbt swp" data-act="sweep" ${swOk?'':'disabled'} title="${(META.best||0)>0?(swOk?'Collect your best clear again':'Already swept today'):'Clear a run first'}">Sweep</button></div>
  <div class="tlinks"><button data-act="sbopen">Sandbox</button><button data-act="duel">Duel (2 players)</button><button data-act="art">Card Art</button></div>
@@ -2345,10 +2460,10 @@ const myCardsBtn=()=>`<div class="mcard"></div><button class="mbb" style="left:6
 function ovHTML(){if(!OV||!RUN)return'';const t=OV.t;let h='';
  if(t==='reward'){const r=RUN.rw;if(!r)return'';const mx=r.rrMax||3;
   h=`<div class="ovdim"></div><div class="ovband"></div>${ovPill(`Select Reward (${r.tot-r.left+1}/${r.tot})`,138)}
-  <div class="rwr">${r.opts.map((k,i)=>`<div class="rwc ${r.sel===i?'sel':''}" data-act="rwsel" data-arg="${i}" tabindex="0" style="--i:${i}" aria-label="${esc(CD[k].n)}, cost ${CD[k].c}">${cardFace(null,{k})}</div>`).join('')}</div>
+  <div class="rwr">${r.opts.map((k,i)=>rwIsU(k)?`<div class="rwc ${r.sel===i?'sel':''}" data-act="rwsel" data-arg="${i}" tabindex="0" style="--i:${i}" aria-label="${esc(UN[k.slice(2)].n)} joins your team">${unitFace(k.slice(2),UN[k.slice(2)].sp?null:stuMax(k.slice(2)))}</div>`:`<div class="rwc ${r.sel===i?'sel':''}" data-act="rwsel" data-arg="${i}" tabindex="0" style="--i:${i}" aria-label="${esc(CD[k].n)}, cost ${CD[k].c}">${cardFace(null,{k})}</div>`).join('')}</div>
   <button class="rrb" data-act="reroll" ${r.rr<1?'disabled':''}>${ico('refresh')}Roll Again (${r.rr}/${mx})</button>
   ${myCardsBtn()}${ovBtn('&raquo; Skip','skipCard',448)}${ovBtn(`${ico('check')}Confirm`,'rwok',648,'y',r.sel==null)}<div class="kbd" style="left:712px;top:704px">Space</div>
-  ${r.sel!=null?cardPanel(r.opts[r.sel]):''}`}
+  ${r.sel!=null?(rwIsU(r.opts[r.sel])?unitPanel(r.opts[r.sel].slice(2)):cardPanel(r.opts[r.sel])):''}`}
  else if(t==='tbuff'){const T=RUN.tw;if(!T||!T.buffs)return'';
   h=`<div class="ovdim"></div><div class="ovband" style="top:186px;height:392px"></div>${ovPill(`Floor ${T.floor} cleared! Choose a Tower buff`,138)}
   <div class="twr">${T.buffs.map((b,i)=>{const d=twBuffInfo(b);return`<div class="twc ${OV.sel===i?'sel':''}" data-act="twbsel" data-arg="${i}" tabindex="0" style="--i:${i}" aria-label="${esc(d.n)}"><i class="twi ${d.c}">${ico(d.ic)}</i><b>${esc(d.n)}</b><span>${esc(d.x)}</span>${d.tag?`<em>${esc(d.tag)}</em>`:''}</div>`}).join('')}</div>
@@ -2703,7 +2818,7 @@ function primaryOf(){const S=me(),act=canAct();
  return{l:'End Phase',a:'end',ic:'refresh',dis:!act}}
 function renderBattle(){
  const S=me(),O=opp(),isRun=B.mode==='run',act=canAct();
- const tag=B.sb?(isRun?'Sandbox · vs AI':`Sandbox · ${B.act?'Enemy side':'Your side'}`):isRun?(RUN.tw?`Tower Floor ${RUN.tw.floor} · Stage ${RUN.node+1}`:`Round ${RUN.fl} Stage ${RUN.node+1}`):`Duel · Player ${B.act+1}`;
+ const tag=B.sb?(isRun?(RUN.tut?'Tutorial · Practice battle':'Sandbox · vs AI'):`Sandbox · ${B.act?'Enemy side':'Your side'}`):isRun?(RUN.tw?`Tower Floor ${RUN.tw.floor} · Stage ${RUN.node+1}`:`Round ${RUN.fl} Stage ${RUN.node+1}`):`Duel · Player ${B.act+1}`;
  let prev={};const fu=S.units[0];
  if(act&&fu&&!TGT&&SEL&&SEL.t==='unit'&&SEL.uid===fu.uid)prev=exPreview(S,fu);
  let pill='';
@@ -2871,7 +2986,7 @@ fileIn.addEventListener('change',async()=>{const files=[...fileIn.files];fileIn.
 
 function needTarget(need){const M=me(),O=opp();const any=[...M.units,...O.units].some(u=>{TGT={need};const v=validTarget(u);TGT=null;return v});return any}
 const A={
- title:()=>{closeModal();DUEL=null;DK=null;MAPPAN=null;MAPBUSY=false;MAPX=null;OV=null;SCREEN='title';B=null;render()},
+ title:()=>{if(TUT)tutEnd();closeModal();DUEL=null;DK=null;MAPPAN=null;MAPBUSY=false;MAPX=null;OV=null;SCREEN='title';B=null;render()},
  album:d=>{ALBUM+=+d;render()},
  albdet:i=>{const all=albumList(),x=all[+i];if(!x)return;const L=all.filter(y=>META.col[y.key]||y===x);openDV(L.map(y=>y.u?{u:y.u}:{k:y.k}),Math.max(0,L.findIndex(y=>y.key===x.key)))},
  tasks:()=>tasksModal(),
@@ -2898,6 +3013,7 @@ const A={
  achtab:k=>{ACHT=k;render()},sttab:k=>{STT=k;render()},
  achcl:k=>{const a=ACH.find(x=>x.k===k);META.ach=META.ach||{};if(!a||!a.p||!achDone(a)||META.ach[k])return;META.ach[k]=1;META.pam=(META.pam||0)+a.p;saveMeta();toast(`${a.n}: +${a.p} pamphlets`);render()},
  achall:()=>{META.ach=META.ach||{};let t=0;ACH.forEach(a=>{if(a.p&&achDone(a)&&!META.ach[a.k]){META.ach[a.k]=1;t+=a.p}});if(!t)return;META.pam=(META.pam||0)+t;saveMeta();toast(`+${t} pamphlets`);render()},
+ tutorial:()=>{tutStart()},
  tower:()=>{const t=loadTower();if(!t)return towerStart();
   modal(`<div class="ttl">Infinite Tower</div><p>You're on Floor ${t.tw.floor}${t.tw.best?` (${t.tw.best} cleared)`:''}. Best ever: Floor ${(META.tower&&META.tower.best)||0}.</p><div style="display:grid;gap:10px;margin-top:10px">${bt('Continue the climb','twcont','','y')}${bt('Start a new climb','twnewAsk','','b')}${bt('Cancel','close')}</div>`)},
  twnewAsk:()=>modal(`<div class="ttl">Start a new climb?</div><p>Your climb on Floor ${loadTower().tw.floor} ends. Its record is already saved.</p><div class="row2">${bt('New climb','twnewGo','','r')}${bt('Cancel','close','','y')}</div>`),
@@ -2996,9 +3112,12 @@ const A={
  ovx:()=>{if(!OV)return;if(OV.t==='reward'&&RUN.rw)RUN.rw.sel=null;else if(OV.t==='remove')OV.info=null;else if(OV.t==='place')OV.info=0;else OV.sel=null;render()},
  /* reward */
  rwsel:i=>{const r=RUN&&RUN.rw;if(!r)return;i=+i;r.sel=r.sel===i?null:i;render()},
- rwok:()=>{const r=RUN&&RUN.rw;if(!r||r.sel==null)return;const k=r.opts[r.sel];RUN.deck.push(k);twGot(k);toast(CD[k].n+' added');nextReward()},
+ rwok:()=>{const r=RUN&&RUN.rw;if(!r||r.sel==null)return;const k=r.opts[r.sel];
+  /* a student from a boss reward: straight to placement (no cards) */
+  if(rwIsU(k)){delete RUN.rw;RUN.ev={k:k.slice(2),cards:[],st:'place'};save();OV={t:'place',sel:null};render();return}
+  RUN.deck.push(k);twGot(k);toast(CD[k].n+' added');nextReward()},
  skipCard:()=>{if(RUN&&RUN.rw)nextReward()},
- reroll:()=>{const r=RUN&&RUN.rw;if(!r||r.rr<1)return;r.rr--;r.sel=null;r.opts=rewardOpts('battle');save();if(OV)OV.an=1;render()},
+ reroll:()=>{const r=RUN&&RUN.rw;if(!r||r.rr<1)return;r.rr--;r.sel=null;r.opts=rewardOpts(r.type||'battle');save();if(OV)OV.an=1;render()},
  /* event */
  evsel:i=>{const E=RUN&&RUN.ev;if(!OV||!E)return;i=+i;const g=(E.k&&i===0)?'u':'c';if(OV.sel===g&&OV.info===i){OV.sel=null;OV.info=null}else{OV.sel=g;OV.info=i}render()},
  /* event: either the student joins (no cards), or you take both cards (no student) */
@@ -3118,8 +3237,7 @@ document.addEventListener('pointercancel',()=>{if(DRG){if(DRG.g)DRG.g.remove();H
 document.addEventListener('click',e=>{if(DRGCLICK){DRGCLICK=false;e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const f=A[el.dataset.act];if(f)f(el.dataset.arg)});
 /* ===== touch helpers (mobile build) ===== */
-/* iOS: no pinch / double-tap zoom on the game */
-['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+/* pinch zoom is allowed (Dec 14 playtest: small text); double-tap zoom stays off (touch-action:manipulation) */
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 /* fat-finger help: on a touch screen the stage is scaled down a lot, so a tap that lands just outside a
    button/card (within ~14 real px) counts as a tap on the nearest one */
@@ -3161,7 +3279,7 @@ document.addEventListener('keydown',e=>{
  if(e.key===' '||e.code==='Space'){e.preventDefault();if(e.repeat)return;if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
   if(PASS)A.pass();else if(B.opening)A.ohStart();else if(B.pickFront){if(B.pfPick)A.pickfront(B.pfPick)}else A.primary();return}
  if(e.key==='Escape'&&(SEL||TGT))A.cancel()});
-window.__T={eng:{mkSide,mkU,startBattle,runEx,startPhase,endPhaseCleanup,useSp,playCardNow,summon,exCost,foe,uDef,stChips},get SCREEN(){return SCREEN},get DK(){return DK},get DUEL(){return DUEL},get OV(){return OV},rewardScreen,eventScreen,restScreen,rewardOpts,mapInfo,genFloor,fixRun,A,ENC,beginRunBattle,setRun:r=>{RUN=r},get B(){return B},get RUN(){return RUN},UN,CD,render,storeArt,ART,SLOTS,PERKS,get META(){return META},openDV:(...a)=>openDV(...a),openMC:(...a)=>openMC(...a)};
+window.__T={eng:{mkSide,mkU,startBattle,runEx,startPhase,endPhaseCleanup,useSp,playCardNow,summon,exCost,foe,uDef,stChips},get SCREEN(){return SCREEN},get DK(){return DK},get DUEL(){return DUEL},get OV(){return OV},rewardScreen,rewardOptsT:rewardOpts,eventScreen,restScreen,rewardOpts,mapInfo,genFloor,fixRun,A,ENC,beginRunBattle,setRun:r=>{RUN=r},get B(){return B},get RUN(){return RUN},UN,CD,render,storeArt,ART,SLOTS,PERKS,get META(){return META},openDV:(...a)=>openDV(...a),openMC:(...a)=>openMC(...a)};
 render();
 idbOpen().then(idbLoad).then(()=>{render();if(META.pkRefund){const r=META.pkRefund;delete META.pkRefund;saveMeta();setTimeout(()=>toast(`Perk tree rebuilt: ${r} pamphlets refunded`),400)}});
 }
