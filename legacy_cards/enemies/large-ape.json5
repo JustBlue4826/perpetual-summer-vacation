@@ -1,0 +1,20 @@
+// Enemy card designed by the user (Ideaboard 0.10). Rush has no cost in the Ideaboard: 3 energy is a default.
+{
+  id: 'large-ape', name: 'Large Ape', kind: 'unit', role: 'main',
+  concept: 'other', rarity: 'common', unlock: 'never', enemy: true, tags: ['Wild', 'Boss'],
+  flavor: '"This is a problem..."',
+  stats: { hp: 20, def: -1 },
+  passive: { name: 'Group Strikes', text: 'With more than 2 #Wild characters on its side (itself included), its attacks deal 1 extra damage.' },
+  ultimate: {
+    name: 'Rush', text: 'Deals 3 damage to the active enemy, then swaps it out for a random other enemy main.',
+    cost: { energy: 3 },
+    effects: [
+      { op: 'damage', amount: 3, special: 'allies("Wild") > 2 ? 1 : 0' },
+      { op: 'random', from: 'enemy.bench', effects: [{ op: 'activate', target: 'target' }] },
+    ],
+  },
+  normal: {
+    name: 'Powerful Strikes', text: 'Deals 2 damage. This cannot crit.',
+    effects: [{ op: 'damage', amount: 2, crit: -100, special: 'allies("Wild") > 2 ? 1 : 0' }],
+  },
+}

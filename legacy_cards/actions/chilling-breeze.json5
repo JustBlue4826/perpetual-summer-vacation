@@ -1,0 +1,9 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'chilling-breeze', name: 'Chilling Breeze', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 2 },
+  text: "Reduce a chosen ally's ultimate cooldown by 1 turn.",
+  target: 'ally.units',
+  effects: [{ op: 'sub', target: 'target.ultCd', value: 1 }],
+}

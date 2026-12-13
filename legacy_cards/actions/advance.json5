@@ -1,0 +1,8 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'advance', name: 'Advance', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 2 },
+  text: 'Draw 2 cards.',
+  effects: [{ op: 'draw', count: 2 }],
+}

@@ -1,0 +1,11 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'sweltering-heat', name: 'Sweltering Heat', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 7 },
+  text: 'For 4 turns, every character on the board takes 1 damage each turn, and all damage dealt is reduced by 50%.',
+  effects: [{
+    op: 'each', from: ['ally.units', 'enemy.units'],
+    effects: [{ op: 'status', target: 'target', status: 'sweltering-heat', turns: 4 }],
+  }],
+}

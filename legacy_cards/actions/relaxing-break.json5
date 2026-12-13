@@ -1,0 +1,8 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'relaxing-break', name: 'Relaxing Break', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 1 },
+  text: 'Restore 2 ♥HP to your active character.',
+  effects: [{ op: 'heal', target: 'self.active', value: 2 }],
+}

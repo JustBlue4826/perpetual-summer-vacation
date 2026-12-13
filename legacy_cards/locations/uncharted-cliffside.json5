@@ -1,0 +1,11 @@
+// Location card designed by the user (Ideaboard 0.9). Location cards carry the #Zone kind tag.
+{
+  id: 'uncharted-cliffside', name: 'Uncharted Cliffside', kind: 'location',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 2 },
+  text: "At the start of each of your turns, all your characters' ultimate cooldowns go down by 1.",
+  triggers: [{
+    on: 'turnStart',
+    effects: [{ op: 'each', from: 'ally.units', where: 'target.ultCd > 0', effects: [{ op: 'sub', target: 'target.ultCd', value: 1 }] }],
+  }],
+}

@@ -1,0 +1,16 @@
+// Character card designed by the user (Ideaboard 0.8). A support: no HP, Base ATK or DEF (Ideaboard 0.10).
+{
+  id: 'island-sharpshooter', name: 'Island Sharpshooter', kind: 'unit', role: 'support',
+  concept: 'other', rarity: 'common', unlock: 'start', tags: ['Uncharted', 'Syndicate'],
+  stats: {},
+  passive: { name: 'Field Offense', text: 'Every 4 turns: deals 1 damage to the active enemy.' },
+  triggers: [{ on: 'turnStart', who: 'any', every: 4, effects: [{ op: 'damage', amount: 1 }] }],
+  ultimate: {
+    name: 'Spreadshot', text: 'Deals 2 damage to the active enemy and 1 damage each to the characters left and right of it.',
+    cost: { energy: 4 },
+    effects: [
+      { op: 'damage', amount: 2 },
+      { op: 'each', from: 'enemy.neighbors', effects: [{ op: 'damage', amount: 1 }] },
+    ],
+  },
+}

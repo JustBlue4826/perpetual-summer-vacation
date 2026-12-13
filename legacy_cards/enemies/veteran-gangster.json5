@@ -1,0 +1,13 @@
+// Enemy card designed by the user (Ideaboard 0.9): no ultimate or skills; the passive has no name yet.
+// HP and DEF are the user's answer. Players can't own it (unlock: 'never'). An enemy card, #Main (Ideaboard 0.10).
+{
+  id: 'veteran-gangster', name: 'Veteran Gangster', kind: 'unit', role: 'main',
+  concept: 'other', rarity: 'common', unlock: 'never', enemy: true, tags: ['Street'],
+  stats: { hp: 7, def: 0 },
+  passive: { text: 'After every attack by a #Street ally (itself included): deals 1 damage to a random enemy.' },
+  triggers: [{
+    on: 'anyAttack', who: 'self', if: 'tag(attacker, "Street")',
+    effects: [{ op: 'random', from: 'enemy.units', effects: [{ op: 'damage', target: 'target', amount: 1 }] }],
+  }],
+  normal: { name: 'Proficient Strike', text: 'Deals 2 damage to the active enemy.', effects: [{ op: 'damage', amount: 2 }] },
+}

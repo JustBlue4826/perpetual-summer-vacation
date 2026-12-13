@@ -1,0 +1,13 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'unpredictable-advance', name: 'Unpredictable Advance', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 1 },
+  text: 'Draw 1–2 action cards (50% each).',
+  effects: [{
+    op: 'chance', branches: [
+      { p: 0.5, label: 'Draw 1', effects: [{ op: 'draw', count: 1, kind: 'action' }] },
+      { p: 0.5, label: 'Draw 2', effects: [{ op: 'draw', count: 2, kind: 'action' }] },
+    ],
+  }],
+}

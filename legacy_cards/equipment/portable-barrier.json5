@@ -1,0 +1,9 @@
+// Equipment card designed by the user (Ideaboard 0.8): Name(cost, durability).
+{
+  id: 'portable-barrier', name: 'Portable Barrier', kind: 'equipment',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 2 },
+  text: 'Equip on an ally. Every turn: the wearer gains 2 barrier. Durability 3.',
+  durability: 3,
+  triggers: [{ on: 'turnStart', who: 'any', effects: [{ op: 'add', target: 'holder.barrier', value: 2 }] }],
+}

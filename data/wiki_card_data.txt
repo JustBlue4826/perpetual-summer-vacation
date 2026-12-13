@@ -1,0 +1,1665 @@
+• Revive fallen Striker student to half HP.
+• Remove up to 2 cards from your deck (4 with Perks).
+The Boss Battles are at the end of every floor.
+Battle
+At the start of combat you pull 4 cards of your deck and put them in your hand. You can reroll this
+once.
+Both sides choose one Striker student to be their Front Row student. You can only use the EX
+Skill of your current Front Row student.
+Swapping your current Front Row striker with another student takes 1 Cost.
+You gain 3 Cost at the start of your turn that increases by 1 every subsequent turn, for a
+maximum of 10 per turn.
+Your turn ends after using a student's EX skill or by manually ending your turn.
+The side that brings the opposing side's Striker cards to 0 wins the battle.
+Tips
+• You can restart any floor or battle. If you're about to lose in battle, make sure to restart before
+you get hit!
+• Remove filler cards in your deck at a rest area. A smaller deck means a higher chance to pull
+the cards you need!
+•
+100-percent Smile is a very good card. Cards that give Cost for free are always very good in
+Card games.
+• Remember to upgrade your Perks after every run.
+Cards
+Striker Characters
+8
+Ichika (Swimsuit)
+レッドドラゴン • Red Dragon
+Cost: 2
+Deals damage to the enemy in the front row.
+A girl who just happened to be here. Respected by
+both her seniors and juniors.
+正義実現委員会の模範 • Model of the
+Justice Committee
+At the start of your phase: If HP is ConditionNum
+or less, recover BasePower HP.
+#Striker #Trinity #Justice
+11
+Hasumi (Swimsuit)
+インペイルメント • Impalement
+Cost: 4
+Deals damage to the enemy in the front row.
+The vice-chair of the Justice Actualization
+Committee, handling most administrative on behalf
+of the chairperson. She is stricter with herself than
+anyone else.
+準備万端 • Thorough Preparation
+After playing an equipment card: Your skill power
+increases by 1 this phase.
+#Striker #Trinity #Justice
+9
+Nagisa (Swimsuit)
+ホストの権威 • Host's Authority
+Cost: 7
+Deals damage to all enemies in the back row. Then switches
+with a random allied Striker.
+The host of the Tea Party, the pinnacle of Trinity
+shrouded in mystery, is in fact a very overworked
+young girl.
+火力支援 • Firepower Support
+After another #TeaParty Striker's EX Skill
+activation: Deals BasePower damage to a random
+enemy. (Repeats for the number of allied
+#TeaParty students, including self)
+If Mika (Swimsuit) or Seia (Swimsuit) are allies,
+damage increases by BonusNum per character.
+#Striker #Trinity #TeaParty
+10
+Mika (Swimsuit)
+燃える流星 • Burning Meteor
+Cost: 5
+Deals damage to the enemy in the front row.
+A pure-hearted princess that attends Trinity General
+Academy. Because of her purity, she is easily hurt
+and prone to hurting others more than anyone else.
+生来の気高さ • Innate Nobility
+When switching to the front row: Deals
+BasePower damage to a random enemy in the
+back row.
+#Striker #Trinity #TeaParty
+11
+Seia (Swimsuit)
+シックスセンス • Sixth Sense
+Cost: 1
+Increases another allied Striker's EX Skill power by 1 and
+switches with that Striker.
+A being who seems to embody the word 'freedom.'
+It's hard to imagine her as the Tea Party host.
+コマンド • Commando
+After another #TeaParty Striker's EX Skill
+activation: Increases the EX Skill power of allied
+front-row Strikers by 1.
+#Striker #Trinity #TeaParty
+10
+Azusa (Swimsuit)
+ゲリラ • Guerrilla
+Cost: 2
+Deals damage to the enemy in the front row. Then draws
+DrawCardNum cards.
+"Is that child getting along with friends? Smiling
+often? ...That's good." - Anonymous Black Market
+Mercenary
+協同戦術のスペシャリスト • Specialist
+in Cooperative Tactics
+After another #MakeUpWork student's EX Skill or
+SP Skill activation: Draw DrawCardNum cards.
+#Striker #Trinity #MakeUpWork
+11
+Hanako (Swimsuit)
+■■■■ • ■■■■
+Cost: 3
+Deals damage to the enemy in the front row.
+A girl who chose to be nothing, precisely because
+she could be anything.
+淫らな策士 • Lewd Tactician
+At the start of your phase: The cost of CardNum
+random cards in your hand is reduced by 1.
+#Striker #Trinity #MakeUpWork
+9
+Tsurugi (Swimsuit)
+ブラッド＆ガンパウダー • Blood &
+Gunpowder
+Cost: 3
+Deals damage to the enemy in the front row.
+Anyone who thinks they can beat Tsurugi is a fool.
+Anyone who thinks they can escape her is an even
+bigger fool.
+血染めの青春 • Bloodstained Youth
+When in the front row, after an enemy takes
+damage and retreats: Recover BasePower HP.
+#Striker #Trinity #Justice
+11
+Iori (Swimsuit)
+走る狙撃手 • Running Sniper
+Cost: 4
+Deals damage to the enemy in the front row. Then deals
+BonusAttackPower fixed damage to a random
+enemy. (
+AttackCount times)
+The ace sniper of the Prefect Team. She complains,
+but always takes charge, and her drive makes her
+the closest thing to a committee chairman.
+気骨の精神 • Indomitable Spirit
+After taking damage: EX Skill power increases by
+1.
+#Striker #Gehenna #PrefectTeam
+10
+Hina (Swimsuit)
+無慈悲な風紀指導 • Merciless
+Discipline
+Cost: 6
+Deals damage to all enemies. ( AttackCount times)
+Just as it's hard to imagine Gehenna without Hina,
+it's hard to imagine Hina outside Gehenna.
+恐怖の破壊者 • The Fearsome
+Destroyer
+When in the front row, after an enemy takes
+damage and retreats: Deals BasePower damage
+to all enemies.
+#Striker #Gehenna #PrefectTeam
+7
+Inexperienced Tea Party Officer
+誠実な対応 • Sincere Response
+Cost: 2
+Recovers HP of a random allied Striker.
+At Trinity, someone always causes trouble and
+someone else cleans up. I'm usually the latter.
+やる気満々 • Overflowing Motivation
+After another allied Striker's EX Skill activation:
+Deals BasePower damage to a random enemy in
+the back row.
+#Striker #Trinity #TeaParty
+7
+Veteran Tea Party Officer
+役割交替 • Role Switch
+Cost: 0
+Switches with a random allied Striker. Then deals SubPower
+fixed damage to the enemy with the highest HP.
+After being told she looks scary, she practices
+smiling in the mirror every night.
+手慣れたサポート • Seasoned Support
+At the start of your phase: Recovers BasePower
+HP of a random allied Striker.
+#Striker #Trinity #TeaParty
+5
+Justice Committee Member
+リトルジャスティス • Little Justice
+Cost: 3
+Deals damage to a random enemy.
+A girl who goes on patrol diligently, even when she
+wants to rest or play.
+勤勉努力 • Diligence
+After an enemy takes damage and retreats:
+Recovers BasePower HP of an allied front-row
+Striker.
+#Striker #Trinity #Justice
+1
+Ninpero Doll
+ニンペロです！ニンニン！ • It's
+Ninpero! Nin-nin!
+Cost: 0
+A moment of crisis! Ninpero appears!
+なんか腹立つ顔…… • Somehow an
+Annoying Face
+Some say this is addictive...
+#Striker #Hyakkiyako
+7
+Inexperienced Tea Party Officer (Support)
+誠実な対応 • Sincere Response
+Cost: 2
+Recovers HP of a random allied Striker.
+At Trinity, someone always causes trouble and
+someone else cleans up. I'm usually the latter.
+やる気満々 • Overflowing Motivation
+After another allied Striker's EX Skill activation:
+Deals BasePower damage to a random enemy in
+the back row.
+#Striker #Trinity #TeaParty #Summoned
+7
+Veteran Tea Party Officer (Support)
+役割交替 • Role Switch
+Cost: 0
+Switches with a random allied Striker. Then deals SubPower
+fixed damage to the enemy with the highest HP.
+After being told she looks scary, she practices
+smiling in the mirror every night.
+手慣れたサポート • Seasoned Support
+At the start of your phase: Recovers BasePower
+HP of a random allied Striker.
+#Striker #Trinity #TeaParty #Summoned
+5
+Justice Committee Member (Support)
+リトルジャスティス • Little Justice
+Cost: 3
+Deals damage to a random enemy.
+A girl who goes on patrol diligently, even when she
+wants to rest or play.
+勤勉努力 • Diligence
+After an enemy takes damage and retreats:
+Recovers BasePower HP of an allied front-row
+Striker.
+#Striker #Trinity #Justice #Summoned
+1
+Ninpero Doll (Support)
+ニンペロです！ニンニン！ • It's
+Ninpero! Nin-nin!
+Cost: 0
+A moment of crisis! Ninpero appears!
+なんか腹立つ顔…… • Somehow an
+Annoying Face
+Some say this is addictive...
+#Striker #Hyakkiyako #Summoned
+Special Characters
+0
+Hifumi (Swimsuit)
+クルセイダーエース • Crusader Ace
+Cost: 2
+Cooldown: 3 turns
+Deals damage to the enemy in the front row. Then
+increases SP Skill power by
+1.
+A girl who decided to never stop running so she
+could catch up with everyone else.
+平凡な生徒 • Ordinary Student
+After another allied #Trinity student's EX Skill or
+SP Skill activation: Cooldown decreases by
+CoolDownNum.
+#Special #Trinity #MakeUpWork
+0
+Koharu (Swimsuit)
+ジャスティス・ブラック • Justice
+Black
+Cost: 3
+Cooldown: 3 turns
+Recovers HP of allied front row Striker.
+"That child is much more amazing than she thinks."
+- Hanekawa Hasumi, Justice Committee Vice-chair
+正義実現委員会のエリート（自称） •
+Self-Proclaimed Elite of the Justice
+Committee
+After another allied Special's SP Skill activation:
+Cooldown decreases by CoolDownNum.
+#Special #Trinity #MakeUpWork
+0
+Mashiro (Swimsuit)
+正義の顕現 • Manifestation of Justice
+Cost: 2
+Cooldown: 3 turns
+Increases EX Skill power of allied front row Striker
+by 1. If that Striker is #Justice, increases by
+2.
+A genius sniper who joined the Justice Committee
+as top recruit. Known for her strict personality, she
+now struggles to reconcile ideals and reality.
+正義実現委員会の一流スナイパー • Top
+Sniper of the Justice Committee
+After another allied Striker's EX Skill activation:
+Deals BasePower damage to a random enemy.
+#Special #Trinity #Justice
+0
+Shizuko (Swimsuit)
+ビジネスの鬼才 • Business Genius
+Cost: 3
+Cooldown: 2 turns
+Copies SpawnCardNum random cards from your
+hand as disposable cards with cost
+0. At the end of your phase, those cards are discarded.
+The owner of Momoyodou, with clumsy acting but
+outstanding business sense. Her reach extends
+beyond Hyakkiyako to all of Kivotos.
+観光地価格 • Beachside Premium
+At the start of your phase: Reduces the cost of
+CardNum random cards in your hand by 1. At the
+end of your phase, those cards are discarded.
+#Special #Hyakkiyako #FestivalOperations
+0
+Izuna (Swimsuit)
+イズナ流忍法！ペンペンの術！ • Izuna
+Style Ninpo! Penpen Technique!
+Cost: 3
+Cooldown: 2 turns
+Deals damage to a random enemy. (Repeat equal
+to the number of allied
+#Hyakkiyako students and Ninpero Doll cards, including
+self)
+A ninja girl who dreams big. Sometimes she
+performs feats that look like ninjutsu, but it's all due
+to her physical abilities.
+忍法！緊急分身の術！ • Ninpo!
+Emergency Clone Technique!
+At the start of your phase: If only one allied Striker
+remains, summon Ninpero Doll (Support) cards to
+match the number of enemies. (Once per game)
+※If all allied Strikers retreat and only support
+Strikers remain, you lose the battle.
+#Special #Hyakkiyako #NinjutsuResearch
+Enemy Striker Characters
+5
+Helmet Gang Member
+突撃戦術 • Assault Tactics
+Deals damage to the enemy in the front row.
+No matter how hot it gets, she never takes off her
+helmet! She's a little proud of that.
+戦況調査 • Battle Situation
+Investigation
+Wait for your turn and observe the battle situation.
+#Striker #Helmet
+7
+Helmet Gang Executive
+ヘルメット団の戦術 • Helmet Squad
+Tactics
+Deals damage to the enemy in the front row.
+Secretly puts a cold pack in her helmet. That's the
+trick of a squad leader.
+集団戦術 • Group Tactics
+After another allied Striker's EX Skill activation:
+Deals BasePower damage to a random enemy.
+#Striker #Helmet
+11
+Rabu
+先頭に立つリーダー • Leading Leader
+Deals damage to the enemy in the front row. Then grants
+ShieldPower shield to all allies in the back row.
+"I see... I'll leave the rest to the Justice Committee." Sorasaki Hina, Prefect Team Leader of Gehenna
+ジャブジャブヘルメット団のリーダー •
+Splash Helmet Squad Leader
+At the start of your phase: If you are left alone, a
+new Helmet Gang Member joins.
+#Striker #Helmet
+8
+Corrupt President
+働かざる者食うべからず！ • No work,
+no reward!
+Summon
+SpawnNum random Automata with 1 HP in empty
+Striker spaces and grant them
+SubPower shield. Then switch with another allied Striker.
+"Kids these days lack hunger. They should be
+grateful for the chance to work. Back in my day, I
+arrived an hour early to water the flowerbeds..."
+手当込みの最低賃金 • Minimum wage
+including allowances
+At the end of your phase: Deals BasePower
+damage to all other allied Strikers.
+#Striker
+6
+Automata 001
+意欲に満ちた射撃 • Motivated
+Shooting
+Deals damage to a random enemy.
+A rookie mercenary who started out ambitious, but
+is now disillusioned by the harsh realities of society.
+覇気に満ちた対応 • Confident
+Response
+After taking damage: Deals BasePower damage
+to a random enemy.
+#Striker
+7
+Automata 00S
+手慣れた射撃 • Skilled Shooting
+Deals damage to the enemy in the front row.
+A veteran mercenary who, after many hardships,
+has finally found a place to settle down.
+プロフェッショナルな対応 •
+Professional Response
+After taking damage: Grants BasePower shield to
+Corrupt President.
+#Striker
+10
+KAITEN FX Mk.0
+インフィニット寿司ストームトルネード
+• Infinite Sushi Storm Tornado
+In the end, justice always wins! must be activated to use EX
+Skill.
+Deals damage to all enemies.
+The ever-turning rails will eventually lead to the
+future of justice!
+最後は正義が勝つ！ • In the end,
+justice always wins!
+At the start of the game: This Striker cannot use
+EX Skills. If left alone, can use EX Skills.
+#Striker #Kaitenger
+8
+Kaiten Black
+カイテンポーズ！冷徹なブラック！ •
+Kaiten Pose! Cool-headed Black!
+Recovers HP of all other allies and increases their EX Skill
+power by 3. Then retreats.
+Despite the reputation of being a quiet, mysterious
+team anchor, she actually talks quite a lot.
+戦況調査 • Battle Situation
+Investigation
+Wait for your turn and observe the battle situation.
+#Striker #Kaitenger
+5
+Kaiten Green
+勤怠調整のため早退します • Leaving
+early due to work hour adjustment
+Recovers HP of all other allies and increases their EX Skill
+power by 3. Then retreats.
+(If any issues occur, please notify me and I'll check
+the next day.)
+戦況調査 • Battle Situation
+Investigation
+Wait for your turn and observe the battle situation.
+#Striker #Kaitenger
+6
+Kaiten Pink
+カイテンポーズ！純情のピンク！ •
+Kaiten Pose! Pure-hearted Pink!
+Recovers HP of all other allies and increases their EX Skill
+power by 3. Then retreats.
+She can't leave her friends behind, but feels she's
+the only one taking things seriously.
+戦況調査 • Battle Situation
+Investigation
+Wait for your turn and observe the battle situation.
+#Striker #Kaitenger
+4
+Kaiten Red
+カイテンポーズ！熱血のレッド！ •
+Kaiten Pose! Hot-blooded Red!
+Recovers HP of all other allies and increases their EX Skill
+power by 3. Then retreats.
+Claims to fight evil for Kivotos' justice every day!
+...as a wanted criminal. Her intentions are probably
+genuine.
+戦況調査 • Battle Situation
+Investigation
+Wait for your turn and observe the battle situation.
+#Striker #Kaitenger
+7
+Kaiten Yellow
+カイテンポーズ！気合のイエロー！ •
+Kaiten Pose! Passionate Yellow!
+Recovers HP of all other allies and increases their EX Skill
+power by 3. Then retreats.
+Enjoys her leisure time. Surprisingly, she's usually a
+diligent honor student.
+戦況調査 • Battle Situation
+Investigation
+Wait for your turn and observe the battle situation.
+#Striker #Kaitenger
+5
+Mysterious Drum
+ガラガラ！ • Empty!
+There's nothing inside.
+ドンドン！ • Thump thump!
+At the start of your phase: If all allies except
+Mysterious Drum have retreated, you retreat as
+well.
+#Striker
+5
+Great Chairman's Statue
+威風堂々たる姿 • Majestic Appearance
+Deals damage to self. Then gains shield equal to HP lost.
+Idiot.
+迷惑です • It's a nuisance
+At the end of your phase: Deals damage to the
+enemy front row equal to HP lost.
+#Striker
+10
+Pile of Explosives
+ドカン！！ • Boom!!
+Deals damage to all enemies. Retreats.
+"There's no such thing as 'too much' when it comes
+to dynamite!" - Kinugawa Kasumi, Head of the Hot
+Spring Development Department
+燃え盛る綱 • Burning Rope
+At the start of your phase: EX Skill power
+increases by 1.
+When you retreat due to damage: Deals damage
+to other allied Strikers equal to EX Skill power.
+#Striker
+5
+Rough Sukeban (Swimsuit)
+私が出るしか • I have no choice but to
+step up
+Deals damage to the enemy in the front row.
+"What? Those guys look weak!"
+なんとなくいい感じ • Somehow a good
+vibe
+At the end of your phase: Recovers BasePower
+HP of allied front row.
+#Striker #Sukeban
+6
+Hostile Sukeban (Swimsuit)
+やるのなら私が • If someone has to do
+it, I'll do it
+Deals damage to the enemy in the front row.
+"It's fine if I just take care of them, right?"
+なんかいけそうな感じ • Feels like it'll
+work out
+At the start of your phase: Allied front row EX Skill
+power increases by 1 this phase.
+#Striker #Sukeban
+5
+Formidable Sukeban (Swimsuit)
+私が活躍する番だ • Is it my time to
+shine?
+Deals damage to the enemy in the front row.
+"Ah~ I didn't want to show off here!"
+タイミング完璧のサポート • Perfectly
+timed support
+At the end of your phase: Grants BasePower
+shield to another random allied Striker.
+#Striker #Sukeban
+5
+Vicious Sukeban
+内緒で持ってきたヘビーマシンガン •
+Heavy machine gun brought secretly
+from my sister
+Deals damage to the enemy in the front row.
+"Some delinquents call themselves Sukeban! I don't
+really know the difference myself..." - Nakatsukasa
+Kirino , Valkyrie Police Academy, Public Safety
+Bureau
+協力すれば生還できる • Survive
+Together
+At the start of your phase: If all allied Striker
+spaces are full, recover BasePower HP.
+#Striker #Sukeban
+5
+Stubborn Sukeban
+奮発して買ったサブマシンガン •
+Splurged on a Submachine Gun
+Deals damage to the enemy in the front row.
+"Huh? Isn't that the kid who did traffic volunteer
+work last time? Everyone's so diligent." - Nemugaki
+Fubuki, Valkyrie Police Academy, Public Safety
+Bureau
+数の優位 • Strength in Numbers
+At the end of your phase: If all allied Striker
+spaces are full, grant yourself BasePower shield.
+#Striker #Sukeban
+12
+Akemi
+出番ですわ、エリザベス • It's Your
+Turn, Elizabeth
+Deals damage to all Strikers.
+The legend of the Sukeban delinquents spreads
+across Kivotos. The tales of sacrifice for their
+juniors bring tears to any Sukeban.
+生ける伝説 • Living Legend
+At the start of the game: Other #Sukeban Strikers'
+EX Skill power and HP increase by 2.
+At the start of your phase: If you are alone, your
+EX Skill power and HP increase by 5. (Once per
+game)
+#Striker #Sukeban
+10
+Megu (Swimsuit)
+バーンアウト！ • Burnout!
+Deals damage to all enemies in the back row and applies
+Cannot Switch.
+A kind and gentle student at heart. Hopefully
+discipline won't hurt her, but if anything happens,
+that kid will protect her. - Prefect Team Leader's
+Memo
+頼もしい作業班長 • Reliable Foreman
+At the end of your phase: Recovers BasePower
+HP of the allied Striker with the lowest HP.
+#Striker #Gehenna #HotSprings
+6
+Hot Spring Development Club Vanguard
+炭酸泉、発破！ • Carbonated Spring,
+Blast!
+Deals damage to the enemy in the front row. Then summons
+1
+Pile of Explosives card.
+The first motto of the Hot Spring Development Club
+is 'Safety First.'
+安全施工 • Safe Construction
+At the end of your phase: Grants BasePower
+shield to allied Pile of Explosives card.
+#Striker #Gehenna #HotSprings
+5
+Hot Spring Development Club Rearguard
+硫酸泉、発破！ • Sulfur Spring, Blast!
+Deals damage to enemies in the back row. Then summons
+1
+Pile of Explosives card.
+The second motto of the Hot Spring Development
+Club is 'Explosion solves everything.'
+爆破解体 • Demolition Blast
+At the end of your phase: Deals BasePower
+damage to all Pile of Explosives, ignoring shield.
+Then increases EX Skill power of all Pile of
+Explosives cards by 1.
+#Striker #Gehenna #HotSprings
+10
+Haruna
+容赦なき食レポ • Merciless Food
+Review
+Deals Min}~{param;Max damage to a random enemy.
+An unpredictable person who accepts any sacrifice
+in the course of action. - Prefect Team Leader's
+Memo
+EAT OR DIE • EAT OR DIE
+At the start of your phase: Deals Min}
+~{param;Max damage to self and recovers Min}
+~{param;Max HP. If HP decreased, deals that
+amount of damage to all other Strikers. If HP
+increased, recovers that amount for all other
+Strikers.
+#Striker #Gehenna #GourmetResearch
+10
+Izumi
+独特な食のセンス • A Painful Appetite
+Even to Watch
+Deals damage to the enemy in the front row.
+The road to hell is paved with good intentions.
+デラックスチョコハンバーガー！（塩辛
+入り） • Deluxe Choco Hamburger
+(with salted shrimp)
+At the start of your phase: If your HP is
+ConditionNum or less, recover BasePower HP.
+#Striker #Gehenna #GourmetResearch
+9
+Akari
+パクッと食べちゃいましょうか★ •
+Shall I just eat it up☆
+Deals damage to all enemies.
+A student who never loses composure. Some say
+she is even more dangerous than Haruna...
+大食いの美食家 • Big Eater and
+Gourmet
+At the start of your phase: If your HP is not full, EX
+Skill power increases by 1.
+#Striker #Gehenna #GourmetResearch
+8
+Junko
+美食は分け合えば尚良し！ • Gourmet
+is Better Shared!
+Deals damage to the enemy in the front row. Then recovers
+SubPower HP for self and the ally with the lowest HP.
+Whatever the case, she's quite the oddball, always
+with the Gourmet Research Club.
+また私だけ食べられないの！？ • I'm
+not the only one who can't eat again,
+right?!
+At the start of your phase: If your HP is the lowest,
+move to the front row. Then, if your HP is
+ConditionNum or less, grant BasePower shield.
+#Striker #Gehenna #GourmetResearch
+12
+Shinon
+肖像権は言論弾圧です！ • Portrait
+rights are media suppression!
+Deals damage to the enemy in the front row. Then deals
+SubPower fixed damage to all enemies in the back row.
+"Every student has the right to know the truth!" A
+passionate journalist chasing truth with conviction
+and pride. Whether it's true or not is another matter.
+パパラッチじゃなくてジャーナリズムで
+す！ • It's journalism, not paparazzi!
+At the start of your phase: Calls the enemy Striker
+with the lowest HP to the front row. Then, if you
+are in the back row, move to the front row.
+#Striker #Kronos
+10
+Mai
+現場にいるアナウンサー、応答してくだ
+さい！ • Announcer on the scene,
+please respond!
+Deals damage to the enemy in the front row. Then switches
+with a random allied Striker.
+"Mass media is entertainment!" A busy journalist
+providing fun for Kivotos students. Whether it's true
+or not is another matter.
+レディ、アクション！ • Ready, Action!
+At the start of your phase: EX Skill power of front
+row Strikers increases by 2 this phase.
+#Striker #Kronos
+6
+Washed-up Bunny Girl Guard
+スプリット • Split
+Deals damage to enemies in the back row.
+The troublemakers of Odyssey Marine Academy,
+students of the Golden Fleece.
+タイトプレイヤー • Tight Player
+After another allied Striker takes damage: If
+attacked in the back row, recover BasePower HP
+of the attacked Striker.
+#Striker #Odyssey
+7
+Dragged-in Bunny Girl Guard
+ヒット • Hit
+Deals damage to all enemies.
+Soaked all over as if she fell into the sea.
+オールイン • All In
+At the start of your phase: If this card is the only
+one left on the field, EX Skill power increases by 3.
+(Once per game)
+#Striker #Odyssey
+5
+Stranded Bunny Girl Guard
+レッド・オア・ブラック • Red or Black
+Deals damage to a random enemy. If the target is in the back
+row, deals Multiply times the damage.
+Pretends not to mind, but is actually embarrassed
+by the bunny girl outfit.
+スピン • Spin
+At the end of your phase: Increases max HP of
+another #Odyssey Striker by 1.
+#Striker #Odyssey
+7
+Shabby Hippie
+富の再分配 • Redistribution of Wealth
+Deals damage to the enemy in the front row. Recovers HP
+equal to damage dealt.
+"Isn't this situation a bit unfavorable for me?"
+戦況調査 • Battle Situation
+Investigation
+Wait for your turn and observe the battle situation.
+#Striker #Pursuer
+6
+Tattered Hippie
+富裕税徴収 • Wealth Tax Collection
+Grants shield to all allied Strikers equal to the cost of
+CardNum cards in the opponent's hand. Then,
+those cards' cost becomes
+0.
+"Greed only hurts everyone! So just give it all to me!"
+戦況調査 • Battle Situation
+Investigation
+Wait for your turn and observe the battle situation.
+#Striker #Pursuer
+5
+Hungry Hippie
+目覚めよ、ブルジョア • Awaken,
+Bourgeois
+Deals damage to the enemy in the front row.
+"I heard there was free cake, so I haven't eaten since
+yesterday!"
+コンビニ廃棄弁当回収のコツ •
+Convenience Store Bento Disposal Tips
+At the end of your phase: Increases your EX Skill
+power by the cost of CardNum cards in the
+opponent's hand. Then, those cards' cost
+becomes 0.
+#Striker #Pursuer
+99
+Palm Tree
+厚い皮 • Thick Shell
+Grants shield to self.
+"Earlier, some people in bunny girl outfits were
+shaking the palm trees and shouting 'It's alive!'...
+What kind of event is this?" - Kirifuji Nagisa, Palm
+Tree Owner
+フルーツ落とし • Fruit Drop
+At the start of the game: Grants ShieldPower
+shield to all allied Strikers.
+At the start of your phase: If your HP is not full,
+summon 3 Coconut cards and retreat. If your HP
+is full, deal BasePower damage to all enemy
+Strikers.
+#Striker
+99
+Coconut
+厚い皮 • Thick Shell
+Grants shield to all allies.
+*Picking fruit from private property is illegal.
+皮剥き • Shell Cracking
+At the start of your phase: If your HP is not full,
+recover BasePower HP for all enemy Strikers, then
+retreat. If your HP is full, deal SubPower damage
+to all enemy Strikers.
+#Striker
+3
+Small Perorozilla
+アクアボール • Aqua Ball
+Deals damage to all enemies.
+"That can't be the last one!" - Line from unreleased
+movie, 'Shin Perorozilla'
+正体不明の怪獣 • Mysterious Monster
+At the start of your phase: If in the front row,
+retreat. If in the back row, deal BasePower
+damage to a random enemy Striker.
+#Striker
+20
+Large Perorozilla
+白熱眼光 • Incandescent Gaze
+Deals damage to the enemy in the front row. Then deals
+damage to all enemies in the back row equal to the number
+of allied Small Perorozilla cards.
+"What summoned it was our desires and
+obsessions - and the madness that permeates the
+air." - Perorozilla Merch Introduction Page
+ペロロミニオン召喚 • Summon Peroro
+Minion
+At the end of your phase: If not alone, grant
+BasePower shield. If alone, summon 1 Small
+Perorozilla card, then deal SubPower damage to
+self.
+#Special
+Enemy Special Characters
+0
+Delinquent Sukeban
+デコライフル • Decorated Rifle
+Cooldown: 2 turns
+Deals damage to the enemy in the front row.
+"The main charges are skipping class, littering,
+running in the halls... basically, violating school
+rules." - Ogata Kanna, Valkyrie Police Academy,
+Public Safety Bureau Director
+戦況調査 • Battle Situation
+Investigation
+Wait for your turn and observe the battle situation.
+#Special #Sukeban
+0
+Water Gun Turret
+水鉄砲発射！ • Water Gun Blast!
+Cooldown: 3 turns
+Water Gun Reload must be activated to use EX Skill.
+Deals damage to the enemy with the highest HP. (Repeats
+for the number of cards in the opponent's hand)
+Getting your precious gun and clothes soaked feels
+worse than getting shot!
+水鉄砲リロード • Water Gun Reload
+At the end of your phase: Draw up water. Effect
+disappears when Water Gun Blast! is used.
+#Special
+0
+Kasumi (Swimsuit)
+探査！試錐！発破！ • Exploration!
+Drilling! Blasting!
+Cooldown: 3 turns
+Deals damage to all Strikers.
+A person who will use any means to achieve their
+goals—and unfortunately, has many means at their
+disposal. - Prefect Team Leader's Memo
+温泉街のカリスマ • Hot Spring Town
+Charisma
+At the end of your phase: Summon 1 Pile of
+Explosives card to an empty enemy Striker space.
+#Special #Gehenna #HotSprings
+0
+Special Effect (Dehydration)
+特殊効果適用中 • Special Effect Active
+A special effect is applied in this battle.
+脱水 • Dehydration
+At the start of the game: All allied Strikers' EX Skill
+power increases by 2.
+#Special
+0
+Special Effect (Hot and Humid)
+特殊効果適用中 • Special Effect Active
+A special effect is applied in this battle.
+高温多湿 • Hot and Humid
+At the start of the game: All allied Strikers' EX Skill
+power increases by 1.
+#Special
+0
+Special Effect (Makoto-sama's Dignity)
+特殊効果適用中 • Special Effect Active
+A special effect is applied in this battle.
+マコト様の威厳 • Makoto-sama's
+Dignity
+At the start of the game: All allied Strikers' max
+HP increases by 2.
+#Special
+0
+Special Effect (Great Makoto-sama's Dignity)
+特殊効果適用中 • Special Effect Active
+A special effect is applied in this battle.
+偉大なるマコト様の威厳 • Great
+Makoto-sama's Dignity
+At the start of the game: All allied Strikers' max
+HP increases by 5.
+#Special
+0
+Special Effect (Full of Motivation)
+特殊効果適用中 • Special Effect Active
+A special effect is applied in this battle.
+意気揚々 • Full of Motivation
+The cost recovered by the player is always
+BasePower.
+#Special
+0
+Special Effect (Oxygen Destroyer)
+特殊効果適用中 • Special Effect Active
+A special effect is applied in this battle.
+酸素破壊剤 • Oxygen Destroyer
+At the start of the game: Large Perorozilla's max
+HP increases by 10.
+#Special
+0
+Special Effect (Justice Never Falls!)
+特殊効果適用中 • Special Effect Active
+A special effect is applied in this battle.
+正義は倒れない！ • Justice Never
+Falls!
+At the end of your phase: Grants BasePower
+shield to all allied Strikers.
+#Special
+Playable Cards
+2
+Full Speed Ahead
+全速前進 • Full Speed Ahead
+Cost: 2
+Draw DrawCardNum cards.
+"No time to dawdle, Sensei! Let’s go!"
+#Spell
+3
+Impregnable
+難攻不落 • Impregnable
+Cost: 3
+Grants a shield of BasePower to all allied Strikers.
+Warning: Safety not guaranteed if damaged.
+#Spell
+1
+Relaxing Break
+ゆったりとした休暇 • Relaxing Break
+Cost: 1
+Restore BasePower HP to a random allied Striker.
+UV protection? Perfectly covered.
+#Spell
+2
+Underwater Stroll
+水中散歩 • Underwater Stroll
+Cost: 2
+Set the cost of a random card in your hand to 0.
+"So the rumors about water torture in the
+Sisterhood were true…!"
+- Kozeki Ui, Conspiracy-Enthusiast Library President
+#Spell
+0
+100-percent Smile
+100
+点満点のスマイル • 100-percent Smile
+Cost: 0
+Recover BasePower cost.
+"A special gift just for you, Sensei!"
+#Spell
+2
+Training as Usual!
+今日も鍛錬中！ • Training as Usual!
+Cost: 2
+Reduces cooldown of allied Specials by CoolDownNum.
+"A healthy mind in a healthy body!"
+- Kawawa Shizuko, Festival Operations Chief
+#Spell
+4
+Culture Shock
+カルチャーショック • Culture Shock
+Cost: 4
+Increases allied Striker EX Skill power by 2.
+"S-Syrup in tea…?! And coffee too?!"
+"Barbaric…! The outside world is barbaric!"
+#Spell
+1
+Scorching Heat
+灼熱の暑さ • Scorching Heat
+Cost: 1
+Deals Min}~{param;Max damage to a random enemy.
+"Stay hydrated and take breaks during summer!"
+- A word from Sensei
+#Spell
+2
+Hyakkaryouran Subjugation Technique
+百花繚乱式制圧術 • Hyakkaryouran Subjugation
+Technique
+Cost: 2
+Swap a chosen backline enemy with a frontline enemy.
+A combination of no less than three string tricks.
+#Spell
+1
+Whimsical Serving
+きまぐれサービング • Whimsical Serving
+Cost: 1
+Generate SpawnCardNum random one-time-use cards.
+"Okay— I’ll bring the food over—"
+#Spell
+3
+Trendy Secret Menu
+流行の裏メニュー • Trendy Secret Menu
+Cost: 3
+Discard 1 random card from your hand. Then deal damage
+to a random enemy equal to its cost.
+Add an espresso shot to sweet iced tea for
+perfection☆
+#Spell
+Body Check
+1
+ボディーチェック • Body Check
+Cost: 1
+Draw
+DrawCardNum cards. Then discard
+DrawCardNum random cards from your hand.
+We fear it because it has form.
+#Spell
+Wide Field of View
+2
+広々とした視野 • Wide Field of View
+Cost: 2
+Draw
+1 card. Then, for each allied #MakeUpWork
+student, reduce the cost of a random card by
+1.
+"Well... sometimes, just sometimes... this isn't so
+bad." - Kozeki Ui, Child of Darkness
+#Spell #MakeUpWork
+Time of Retribution
+3
+報復の時間 • Time of Retribution
+Cost: 3
+Call for help and summon
+SpawnNum support
+#TeaParty Strikers.
+*If all allied Strikers retreat and only support Strikers remain,
+you lose the battle.
+"Seia-chan, you have to apply it thoroughly!"
+"Thoroughly... huh."
+#Spell
+1
+Special Cheer
+特別な応援 • Special Cheer
+Cost: 1
+Increases EX Skill power of allied back row Striker by 1 and
+switches with the front row.
+"With this, I can fight for another 10 years." Anonymous, Federal Investigation Club Schale
+#Spell
+Ice Box
+2
+アイスボックス • Ice Box
+Cost: 2
+Generate
+SpawnCardNum
+Seasonal Watermelon cards.
+"Why did you only bring watermelon? Hey, Nagichan? Seia-chan?"
+#Spell
+Lunch Time
+1
+給食の時間 • Lunch Time
+Cost: 1
+Generate
+SpawnCardNum random
+#Supply cards.
+Gehenna's cafeteria is famous for constantly
+changing its menu—and even more famous for
+frequent explosions.
+#Spell
+Compensated Memories
+5
+代償の記憶 • Compensated Memories
+Cost: 5
+Generate
+SpawnCardNum special (?) disposable cards in
+your hand. Their cost becomes
+0.
+"How dare you call me a paparazzi? This is real
+journalism!" - Kazamaki Mai, Kronos School News
+Editor
+#Spell
+Shooting Preparation
+3
+射撃準備 • Shooting Preparation
+Cost: 3
+Place
+SpawnCardNum Rapid Shooting cards on top of
+your deck. Then draw
+DrawCardNum cards.
+Hostage situations are common in Kivotos, so every
+school trains for them.
+#Spell
+Rapid Shooting
+1
+迅速射撃 • Rapid Shooting
+Cost: 1
+Deals
+BasePower damage to a random enemy. Then
+draw
+DrawCount cards.
+In Kivotos, no matter which side you hit, the case is
+solved.
+#Spell
+Rocket Launcher
+5
+ロケットランチャー • Rocket Launcher
+Cost: 5
+Deals
+BasePower damage to a random enemy.
+While in your hand, damage increases by 1 each time you
+play a card.
+A convenient friend for girls, anytime, anywhere.
+#Spell
+Coconut Drop
+7
+ココナッツ落とし • Coconut Drop
+Cost: 7
+Deals
+BasePower damage to a random enemy.
+While in your hand, damage increases by 1 each time you
+draw a card.
+"Hehe, you're off guard. Let's hit them hard!"
+#Spell
+Dart Throw
+2
+ダーツ投げ • Dart Throw
+Cost: 2
+Deals BasePower damage to a random enemy. If you
+damage a front row enemy, this card is copied to your hand
+as a disposable card.
+"Festivals mean Hyakkiyako, right? So this is just an
+inspection~ Not skipping out, I swear!" - Amachi
+Niya, Allied Hyakkiyako Academy Yin-Yang Club
+Leader
+#Spell
+Crusader-chan Vacation Mode!
+3
+クルセイダーちゃんバカンスモード！ • Crusaderchan Vacation Mode!
+Cost: 3
+Reduces cooldown of an allied Special by
+CoolDownNum. If the student is
+#MakeUpWork, cooldown is fully reduced.
+The sea, swimsuits, beach, and a cutely decorated
+tank.
+#Spell #MakeUpWork
+3
+Afternoon Tea Time
+アフタヌーンティータイム • Afternoon Tea Time
+Cost: 3
+Reduces the cost of all cards in your hand by 1.
+"Let's stop fighting for a while. It's time for tea." Kirifuji Nagisa, Tea Party Host
+#Spell
+Sanctus Faction Standard Motorcycle
+1
+サンクトゥス分派制式採用バイク • Sanctus
+Faction Standard Motorcycle
+Cost: 1
+Recovers durability of equipment equipped by allied Striker
+by EquipRecoverNum.
+"It was supposed to be more practical... but I guess
+everyone prefers cute designs." - Yurizono Seia,
+Sanctus Faction Leader
+#Spell
+Prefect's Sincerity
+2
+風紀委員の真心 • Prefect's Sincerity
+Cost: 2
+Draw
+DrawCardNum cards. If the card is equipment, its
+cost is reduced by
+1.
+"Wahahaha! This is scary!"
+#Spell
+Prefect Leader's Sincerity
+2
+風紀委員長の真心 • Prefect Leader's Sincerity
+Cost: 2
+Draw
+DrawCardNum cards. If the card is equipment, its
+cost becomes
+0.
+"E-e-eeek?!"
+#Spell
+1
+Gun Maintenance
+銃の手入れ • Gun Maintenance
+Cost: 1
+Generate SpawnCardNum random disposable equipment
+cards.
+"Ok, firearm maintence done."
+#Spell
+10
+Limit Release
+リミット解除 • Limit Release
+Cost: 10
+Increases max HP and EX Skill power of allied front row
+Striker by 10. All other allied Strikers retreat.
+Haha, this is... a big deal.
+#Spell
+Leisure Time
+1
+趣味の時間 • Leisure Time
+Cost: 1
+Sets the cost of
+1 random equipment card in your hand to
+0.
+All work and no play makes you stupid.
+#Spell
+Treading on the Tiger's Tail
+1
+虎の尾を踏む • Treading on the Tiger's Tail
+Cost: 1
+Deals
+BasePower damage to a front row Striker. Then
+increases their EX Skill power by
+2.
+"Hey, you idiot...! Don't mess with them...! Guh..." Last words before being carried away, Anonymous
+Helmet Gang
+#Spell
+Giant Laser Beam
+3
+巨大化レーザービーム • Giant Laser Beam
+Cost: 3
+Destroys all equipment equipped by the selected allied
+Striker. Then, for each destroyed equipment, recovers HP
+and increases EX Skill power.
+A next-generation prototype device lost at
+Millennium. Stabilization failed again.
+#Spell
+Tea Party's Secret Bag
+1
+ティーパーティーの秘密バッグ • Tea Party's
+Secret Bag
+Cost: 1
+Generates random disposable
+#TeaParty event cards in your hand equal to the
+number of allied
+#TeaParty Strikers.
+"What's inside? ...Let's leave that as a surprise for
+later." - Yurizono Seia, Trinity Tea Party
+#Spell #TeaParty
+Yoga Time
+10
+ヨガの時間 • Yoga Time
+Cost: 10
+Recovers
+BasePower HP for all Strikers.
+While in your hand, increases recovery amount by
+1 each time a
+#Trinity student's EX Skill or SP Skill is activated.
+"You two are having fun together~ I'm jealous~
+When's the next time?" "Never again."
+#Spell #Trinity
+2
+Heated Audience Seats
+熱気に満ちた観客席 • Heated Audience Seats
+Cost: 2
+Recovers BasePower HP for a front row Striker. Then
+switches with a random Striker.
+"...Nagi-chan, are you having fun?" "...? Yes."
+"...That's good."
+#Spell #Trinity
+Hidden Diva
+2
+隠された歌姫 • Hidden Diva
+Cost: 2
+Draw
+DrawCardNum cards. If there are ConditionNum or
+more allied #TeaParty students, draw an
+additional
+DrawNumAdd cards.
+"Seia-chan, your taste is kinda tacky☆"
+#Spell #TeaParty
+5
+Storyteller's Scenario
+ストーリーテラーのシナリオ • Storyteller's
+Scenario
+Cost: 5
+Recovers cost equal to the number of allied
+#TeaParty Strikers.
+While in your hand, this card's cost decreases by
+1 each time you play a
+#TeaParty card.
+"Are you doubting my skills as the best Tea Party
+driver?" "You're the only one who drives in the Tea
+Party, Seia!"
+#Spell #TeaParty
+3
+Careful Aim
+狙い定めて • Careful Aim
+Cost: 3
+Increases EX Skill power of allied front row Striker by
+BasePower.
+While in your hand, each time a
+#Justice student's EX Skill or SP Skill is activated,
+power increases by
+1.
+Many students join the Justice Committee admiring
+the vice leader's elegant marksmanship. Many
+aspire to be snipers, but most give up during the
+tough training.
+#Spell #Justice
+Sand Castle
+1
+砂のお城 • Sand Castle
+Cost: 1
+Grants
+BasePower shield to an allied Striker. If that Striker
+is #Justice, EX Skill power also increases by
+1.
+"You asked for a sandcastle. So I made a fortress, a
+wall that won't fall to any attack." - Supplemental
+Lessons Club Club, Shirasu Azusa
+#Spell #Justice
+Perfect UV Protection
+3
+完璧な紫外線対策 • Perfect UV Protection
+Cost: 3
+Grants
+BasePower shield to an allied Striker. If that Striker
+is #TeaParty, EX Skill power also increases by
+1.
+"...That's what I heard, at least..."
+#Spell #TeaParty
+5
+Wishlist
+ウィッシュリスト • Wishlist
+Cost: 5
+Generates disposable equipment cards equal to the number
+of allied
+#Justice students. Their cost becomes 0.
+While in your hand, each time a
+#Justice student's EX Skill or SP Skill is activated,
+this card's cost decreases by
+1.
+Small and precious memories, the driving force for
+tomorrow.
+#Spell #Justice
+Cold Analysis
+3
+冷徹な分析 • Cold Analysis
+Cost: 3
+If the selected allied Striker is a
+#Trinity student, grant ShieldPower shield. If the
+target is a #Gehenna student, increase EX Skill
+power by 1 and recover
+HealPower HP.
+"Aren't you embarrassed to dress like that?"
+#Spell #Justice #PrefectTeam
+Emergency Response
+5
+緊急対応 • Emergency Response
+Cost: 5
+Call for help and summon
+SpawnCharacterNum support
+#Justice Strikers.
+*If all allied Strikers retreat and only support Strikers remain,
+you lose the battle.
+Among Kivotos academies, the district managed by
+Trinity General Academy is known for its excellent
+public safety.
+#Spell
+Mermaid Princess of the Beach
+1
+浜辺の人魚姫 • Mermaid Princess of the Beach
+Cost: 1
+Deals
+BasePower damage to a Striker. If that Striker is
+#PrefectTeam, EX Skill power increases by
+2.
+"Don't take pictures! ...Why are you grinning?! I said
+don't!"
+#Spell #PrefectTeam
+Sales Settlement
+1
+売上精算 • Sales Settlement
+Cost: 1
+Recovers
+BasePower cost. Then, for each allied
+#Hyakkiyako Special student, recover additional cost.
+"Hmm hmm hmm~♪ This month was the high
+season~"
+#Spell #Hyakkiyako
+Loaded Water Gun
+2
+装填済の水鉄砲 • Loaded Water Gun
+Cost: 2
+Base Durability: 3
+After equipped Striker's EX Skill activation: Deals
+BasePower damage to a random enemy.
+A real-bullet water gun for students who want to
+play but hate getting wet.
+#Equipment
+3
+Volleyball
+バレーボール • Volleyball
+Cost: 3
+Base Durability: 2
+At the end of your phase: Deals BasePower
+damage to the equipped Striker. Then, their EX
+Skill power increases by
+2.
+"What happened to make the ball so squished, like it
+was run over by a tank...?" - Chidori Michiru,
+Ninjutsu Research Club Leader
+#Equipment
+Sling Dry Bag
+2
+スリングドライバック • Sling Dry Bag
+Cost: 2
+Base Durability: 3
+After equipped Striker's EX Skill activation: EX
+Skill power increases by
+1.
+Popular for its waterproofing—even if dropped in
+water, the gun doesn't get wet.
+#Equipment
+Limited Edition Waraku Fan
+3
+限定版・和楽姫のうちわ • Limited Edition
+Waraku Fan
+Cost: 3
+Base Durability: 3
+At the end of your phase: Grants
+BasePower shield to the equipped Striker.
+<The crashing of waves>
+<Blending with the blaze of wind >
+<It's a bit chilly>
+#Equipment
+Life Jacket
+2
+ライフジャケット • Life Jacket
+Cost: 2
+Base Durability: 3
+After equipped Striker's EX Skill activation: Grants
+BasePower shield.
+"How about this? They say you can use it instead of
+a bulletproof vest." "Isn't a bulletproof vest a bit
+much?"
+#Equipment
+Mini Fan
+2
+小型扇風機 • Mini Fan
+Cost: 2
+Base Durability: 3
+After equipped Striker's EX Skill activation:
+Recovers
+BasePower HP for a random ally.
+"Sorry, this fan is for one person only."
+#Equipment
+Aqua Sandals
+1
+アクアサンダル • Aqua Sandals
+Cost: 1
+Base Durability: 2
+When equipped Striker switches to the front row:
+Recovers
+BasePower cost.
+Thanks to their comfort, these shoes are
+surprisingly common in the city.
+#Equipment
+Diver's Watch
+2
+ダイバーウォッチ • Diver's Watch
+Cost: 2
+Base Durability: 3
+After equipped Striker's EX Skill activation:
+Recovers
+BasePower HP.
+The marine sports brand Harpyia has a strong fan
+base centered around Odyssey Marine Academy.
+#Equipment
+5
+Prefect Team's Equipment Tube
+風紀委員会の備品浮き輪 • Prefect Team's
+Equipment Tube
+Cost: 5
+Base Durability: 3
+After equipped Striker's EX Skill activation: If
+equipped Striker is #PrefectTeam, deals
+BasePower damage to the enemy with the lowest HP.
+"Just so you know... not all Prefect Team members
+use tubes like this." - Shiromi Iori, Prefect Team
+Sniper
+#Equipment #PrefectTeam
+3
+Justice Committee Armband
+正義実現委員会の腕章 • Justice Committee
+Armband
+Cost: 3
+Base Durability: 3
+At the start of your phase: If the equipped Striker
+is in the front row and is #Justice, EX Skill power
+increases by
+1.
+Every year, many new students join the Justice
+Actualization Committee, hoping to become part of
+it. Only a select few get to wear the armband.
+#Equipment #Justice
+Tank Teapot
+4
+戦車用ティーポット • Tank Teapot
+Cost: 4
+Base Durability: 3
+After another Tea Party Striker's EX Skill
+activation: Grants BasePower shield and
+increases EX Skill power by
+1 to the equipped Striker.
+To go without a teapot is like walking without a gun.
+- Old Trinity proverb
+#Equipment #Trinity #MakeUpWork #TeaParty
+Momo Friends Slippers
+2
+モモフレンズスリッパ • Momo Friends Slippers
+Cost: 2
+Base Durability: 3
+When equipped Striker switches to the front row:
+Grants
+BasePower shield.
+There are many theories about Pinkypaka's identity:
+platypus, penguin, crocodile... But Pinkypaka never
+answers, because they never say a word.
+#Equipment #TeaParty
+Hiking Boots
+7
+登山ブーツ • Hiking Boots
+Cost: 7
+Base Durability: 1
+At the start of your phase: This phase, the
+equipped Striker's EX Skill cost becomes
+0.
+Mountains or the sea in summer? A dramatic
+compromise finally found.
+#Equipment #Justice
+Momoyodou on the Move!
+2
+出張百夜堂！ • Momoyodou on the Move!
+Cost: 2
+Only one location card can be placed.
+At the start of your phase: Random allied
+Special's cooldown is reduced by
+BasePower.
+"Ladies! Welcome!" "Pi-, Pina! That's not what I
+meant~!"
+#Zone
+Beach
+3
+海水浴場 • Beach
+Cost: 3
+Only one location card can be placed.
+After playing an equipment card: Draw
+DrawCardNum cards.
+(Once per turn)
+"Alright! Next game is running a beach stall!"
+#Zone
+Private Beach
+3
+プライベートビーチ • Private Beach
+Cost: 3
+Only one location card can be placed.
+At the start of your phase: This phase, allied
+Striker's EX Skill cost is reduced by
+1.
+"Why did you put my bed on the beach? Hey, Nagichan? Seia-chan?"
+#Zone
+0
+Summer Grilled Corn
+夏の焼きトウモロコシ • Summer Grilled Corn
+Cost: 0
+Recovers BasePower HP for an allied Striker.
+"Why does grilled corn taste so good at the beach?
+Is there an answer...?" "You're still thinking about
+that?"
+#Spell #Supply
+0
+Seasonal Watermelon
+旬のスイカ • Seasonal Watermelon
+Cost: 0
+Deals BasePower damage to a random enemy.
+※Afterwards, the Justice Actualization Committee
+enjoyed the delicious food.
+#Spell #Supply
+0
+Miracle 4999
+ミラクル4999 • Miracle 4999
+Cost: 0
+Increases EX Skill power of an allied Striker by 1.
+A cake made with the ambitious goal of recreating
+the taste of the legendary Miracle 5000. But Miracle
+5000 wasn't a shortcake, so it failed.
+#Spell #Supply
+0
+Choco Mint Parfait
+チョコミントパフェ • Choco Mint Parfait
+Cost: 0
+Grants BasePower shield to an allied Striker.
+A dessert very popular among enthusiasts.
+Sometimes used as a weapon.
+#Spell #Supply
+Strategies
+Limit Release strategy
+Casts a
+Limit Release that costs 0 by an
+Underwater Stroll, in your first turn. Unless many
+restarts bother you, this will be the best way. The released target has to be able to deal her EX
+Hina (Swimsuit) is recommended.
+damage to a front enemy, and
+Basics
+1. Gain
+Limit Release and
+Underwater Stroll. Keep restarting until a success.
+2. Use
+Underwater Stroll →
+Limit Release in the first turn of every battle. Keep
+restarting until a success.
+3. You broke the battle.
+Tips
+• Reach bonfires as possible, to remove all your cards but
+Stroll, and
+Limit Release,
+100-percent Smile (optional.) Healing is useless because
+Underwater
+Limit Release
+recovers.
+100-percent Smile for better performance. The optimal deck
+• Gain 1–3 additional card(s) of
+can stably fire a released
+Hina (Swimsuit) at your first turn.
+Hidden Diva strategy
+If you go the Tea Party race, the key card is typically
+100-percent Smiles and another
+Hidden Diva, which draws 4+ cards for
+Hidden Diva as great probability, for ample resource.
+Tips
+•
+Mika (Swimsuit),
+Nagisa (Swimsuit), and
+Seia (Swimsuit) are of course the best,
+lucky roster.
+• The officers
+let
+Hidden Diva affected in one join and bring a
+Secret Bag, which may spawn
+•
+Tea Party's
+Hidden Diva.
+Storyteller's Scenario would rather be passed and considered as a by-product of
+Tea
+Party's Secret Bag.
+Image Collection
+[Collapse]
+Photo Gallery

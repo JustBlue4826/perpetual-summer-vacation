@@ -1,0 +1,30 @@
+// Character card designed by the user (Ideaboard 0.8). Its ultimate is the same First Aid as the Field Medic's, as written.
+{
+  id: 'islander-drone-pilot', name: 'Islander Drone Pilot', kind: 'unit', role: 'main',
+  concept: 'other', rarity: 'common', unlock: 'start', tags: ['Uncharted', 'Syndicate'],
+  stats: { hp: 7, def: 0 },
+  passive: {
+    name: 'Analysis',
+    text: 'Every turn: a chance to give the active enemy −2 DEF. The chance is 1/16 × 2^n, where n counts the turns in a row it failed (1/16, 1/8, 1/4, 1/2, then certain).',
+  },
+  triggers: [{
+    on: 'turnStart', who: 'any',
+    effects: [{
+      op: 'roll', p: 'min(1, 2 ^ this.misses / 16)', label: 'Analysis',
+      then: [{ op: 'add', target: 'enemy.active.def', value: -2 }, { op: 'set', target: 'this.misses', value: 0 }],
+      else: [{ op: 'add', target: 'this.misses', value: 1 }],
+    }],
+  }],
+  normal: { name: 'Drone Attack', text: 'Deals 1 damage.', effects: [{ op: 'damage', amount: 1 }] },
+  abilities: [{
+    name: 'Drone Assault', text: 'Deals 1 damage two times, then attacks with 1 special damage.', cost: { cash: 300 },
+    effects: [{ op: 'damage', amount: 1 }, { op: 'damage', amount: 1 }, { op: 'damage', amount: 0, special: 1 }],
+  }],
+  ultimate: {
+    name: 'First Aid', text: 'Heals an ally by 2 ♥HP, then swaps with an ally for free.', cost: { energy: 3 }, target: 'ally.units',
+    effects: [
+      { op: 'heal', target: 'target', value: 2 },
+      { op: 'choose', from: 'ally.bench', prompt: 'Swap with an ally', effects: [{ op: 'activate', target: 'target' }] },
+    ],
+  },
+}

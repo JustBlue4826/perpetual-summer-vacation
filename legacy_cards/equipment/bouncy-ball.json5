@@ -1,0 +1,15 @@
+// Equipment card designed by the user (Ideaboard 0.8): Name(cost, durability).
+{
+  id: 'bouncy-ball', name: 'Bouncy Ball', kind: 'equipment',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 3 },
+  text: "Equip on an ally. Every attack it makes: deal 1 special damage to the attack's target and to one random enemy. Durability 2.",
+  durability: 2,
+  triggers: [{
+    on: 'afterAttack',
+    effects: [
+      { op: 'damage', target: 'target', amount: 0, special: 1 },
+      { op: 'random', from: 'enemy.units', effects: [{ op: 'damage', target: 'target', amount: 0, special: 1 }] },
+    ],
+  }],
+}

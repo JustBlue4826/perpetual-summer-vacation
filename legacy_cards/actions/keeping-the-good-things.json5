@@ -1,0 +1,12 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'keeping-the-good-things', name: 'Keeping the Good Things', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 3 },
+  text: 'Discard a card you choose from your hand and deal damage equal to its cost.',
+  target: 'hand',
+  effects: [
+    { op: 'discard', card: 'target' },
+    { op: 'if', cond: 'target.cost > 0', then: [{ op: 'damage', amount: 'target.cost' }] },
+  ],
+}

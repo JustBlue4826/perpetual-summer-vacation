@@ -1,0 +1,47 @@
+// Character card designed by the user (Ideaboard 0.9). "Unobtainable; but leave it in the game for now."
+// Players can't own it (unlock: 'never'); it appears in the Sandbox and as a Tower boss.
+{
+  id: 'blue-dragon-of-night', name: 'Blue Dragon of Night', kind: 'unit', role: 'main',
+  concept: 'other', rarity: 'common', unlock: 'never', tags: ['Council', 'GeneralAdmin'],
+  // Passive: base crit rate 25%, Base ATK 2; only half of the Base ATK / Ultimate ATK that other cards give it (extAtk).
+  stats: { hp: 10, def: 1, atk: 2, crit: 25, extAtk: 50 },
+  passive: {
+    name: 'To Try and Know the World',
+    text: 'Base ATK and Ultimate ATK given by anything other than itself, its equipment or status effects are halved. Base crit rate 25%, Base ATK 2.',
+  },
+  // Counts enemies defeated during Surface Ablation, for its extra volleys.
+  triggers: [{ on: 'anyKo', who: 'enemy', if: 'this.ablating > 0', effects: [{ op: 'add', target: 'this.kills', value: 1 }] }],
+  normal: {
+    name: 'Luminous Blast', text: 'Deals 2 damage, split at random across all enemies (1 damage at a time).',
+    effects: [{ op: 'repeat', times: 2, effects: [{ op: 'random', from: 'enemy.units', effects: [{ op: 'damage', target: 'target', amount: 1 }] }] }],
+  },
+  abilities: [{
+    name: 'Transmission', cost: { cash: 500 }, text: 'Gains Rebound for 2 turns.',
+    effects: [{ op: 'status', target: 'source', status: 'rebound', turns: 2 }],
+  }],
+  ultimate: {
+    name: 'Surface Ablation', cost: { energy: 9 }, cooldown: 3, require: 'game.turn > 7',
+    text: "Sets its crit rate to 50%. Then deals 2 damage to the active enemy and 1 damage to the enemies next to it, 3 times. Every enemy defeated during it adds one more volley. Cooldown: 3 of your turns. Can't be used in the match's first 7 turns.",
+    effects: [
+      { op: 'set', target: 'this.crit', value: 50 },
+      { op: 'set', target: 'this.kills', value: 0 },
+      { op: 'set', target: 'this.ablating', value: 1 },
+      {
+        op: 'repeat', times: 3,
+        effects: [
+          { op: 'damage', amount: 2 },
+          { op: 'each', from: 'enemy.neighbors', effects: [{ op: 'damage', amount: 1 }] },
+        ],
+      },
+      {
+        op: 'repeat', while: 'this.kills > 0',
+        effects: [
+          { op: 'sub', target: 'this.kills', value: 1 },
+          { op: 'damage', amount: 2 },
+          { op: 'each', from: 'enemy.neighbors', effects: [{ op: 'damage', amount: 1 }] },
+        ],
+      },
+      { op: 'set', target: 'this.ablating', value: 0 },
+    ],
+  },
+}

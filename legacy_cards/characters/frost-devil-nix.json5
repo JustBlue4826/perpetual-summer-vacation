@@ -1,0 +1,32 @@
+// Character card designed by the user (Ideaboard 0.9).
+{
+  id: 'frost-devil-nix', name: 'Frost Devil Nix', kind: 'unit', role: 'main',
+  concept: 'other', rarity: 'common', unlock: 'start', tags: ['Tropical', 'Restaurant'],
+  stats: { hp: 8, def: 1 },
+  passive: {
+    name: 'Soothing Chill',
+    text: 'At the start of each of your turns: a 50% chance to heal a random hurt ally by 1 ♥HP.',
+  },
+  triggers: [{
+    on: 'turnStart',
+    effects: [{
+      op: 'roll', p: 0.5, label: 'Soothing Chill',
+      then: [{ op: 'random', from: 'ally.units', where: 'target.hp < target.maxHp', effects: [{ op: 'heal', target: 'target', value: 1 }] }],
+    }],
+  }],
+  normal: { name: 'Ice Ball', text: 'Deals 1 damage.', effects: [{ op: 'damage', amount: 1 }] },
+  abilities: [{
+    name: 'Refreshing Snow Cones', cost: { cash: 150 }, target: 'ally.units', require: 'target.maxHp > 0',
+    text: 'Heals an ally by 10% of its ♥MAX (rounded down), at least 1 ♥HP.',
+    effects: [{ op: 'heal', target: 'target', value: 'max(1, floor(0.1 * target.maxHp))' }],
+  }],
+  ultimate: {
+    name: 'Frost Knives', text: 'Deals 2 damage to the active enemy and lowers its Base ATK by 1, then draws 1 card.',
+    cost: { energy: 2 },
+    effects: [
+      { op: 'damage', amount: 2 },
+      { op: 'add', target: 'enemy.active.atk', value: -1 },
+      { op: 'draw', count: 1 },
+    ],
+  },
+}

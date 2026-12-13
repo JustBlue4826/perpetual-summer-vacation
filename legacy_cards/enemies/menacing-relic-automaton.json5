@@ -1,0 +1,25 @@
+// Enemy card designed by the user (Ideaboard 0.10). Protect the Ruins acts at the start of each of its turns.
+{
+  id: 'menacing-relic-automaton', name: 'Menacing Relic Automaton', kind: 'unit', role: 'main',
+  concept: 'other', rarity: 'common', unlock: 'never', enemy: true, tags: ['Relic'],
+  flavor: "\"What's it doing?\"",
+  stats: { hp: 7, def: 0 },
+  passive: {
+    name: 'Protect the Ruins',
+    text: 'At the start of each of its turns, gives 1 of its own ♥HP to the hurt ally with the lowest ♥HP. This can defeat itself.',
+  },
+  triggers: [{
+    on: 'turnStart',
+    effects: [{
+      op: 'random', from: 'ally.mains', where: 'target.hp < target.maxHp && !same(target, this)', lowest: 'target.hp',
+      effects: [
+        { op: 'sub', target: 'this.hp', value: 1 },
+        { op: 'heal', target: 'target', value: 1 },
+      ],
+    }],
+  }],
+  normal: {
+    name: 'Old Attacking Ways', text: 'Deals 1 damage 4 times; each has a 25% chance to land.',
+    effects: [{ op: 'repeat', times: 4, effects: [{ op: 'roll', p: 0.25, label: 'Hit', then: [{ op: 'damage', amount: 1 }] }] }],
+  },
+}

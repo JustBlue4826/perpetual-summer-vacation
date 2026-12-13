@@ -1,0 +1,16 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'break-the-sky', name: 'Break the Sky', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 10 },
+  text: 'Choose a main ally: +10 ♥MAX, +10 Ultimate ATK and +5 Base ATK, then it recovers to full ♥HP and moves to the front. All your other main-row allies retreat to the back row.',
+  target: 'ally.mains',
+  effects: [
+    { op: 'add', target: 'target.maxHp', value: 10 },
+    { op: 'add', target: 'target.ultAtk', value: 10 },
+    { op: 'add', target: 'target.atk', value: 5 },
+    { op: 'set', target: 'target.hp', value: 'target.maxHp' },
+    { op: 'activate', target: 'target' },
+    { op: 'each', from: 'ally.bench', effects: [{ op: 'retreat', target: 'target' }] },
+  ],
+}

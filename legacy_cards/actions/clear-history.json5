@@ -1,0 +1,10 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'clear-history', name: 'Clear History', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 3 },
+  text: 'Remove all equipment from an ally. For each item removed, gain 100 × its printed cost in cash.',
+  target: 'ally.units',
+  require: 'target.equipment > 0',
+  effects: [{ op: 'unequip', target: 'target', each: [{ op: 'add', target: 'self.cash', value: '100 * event.cost' }] }],
+}

@@ -1,0 +1,9 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'power', name: 'Power!!!', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 1 },
+  text: 'A chosen ally gets +1 Ultimate ATK, then swaps to the front.',
+  target: 'ally.mains',
+  effects: [{ op: 'add', target: 'target.ultAtk', value: 1 }, { op: 'activate', target: 'target' }],
+}

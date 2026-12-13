@@ -1,0 +1,16 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'very-powerful-railgun', name: 'Very Powerful Railgun', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 7 },
+  text: 'Deals 3 damage to a random enemy; if it hit the active enemy, swaps it out for a random enemy. Every card played by either player while this is in your hand adds 1 damage (each counts on its own, and starts over when it leaves your hand).',
+  badge: { label: 'DMG', value: '3 + this.stacks' },
+  effects: [{
+    op: 'random', from: 'enemy.units',
+    effects: [
+      { op: 'damage', target: 'target', amount: '3 + this.stacks' },
+      { op: 'if', cond: 'target.isActive', then: [{ op: 'random', from: 'enemy.bench', effects: [{ op: 'activate', target: 'target' }] }] },
+    ],
+  }],
+  triggers: [{ on: 'cardPlayed', who: 'any', where: 'hand', effects: [{ op: 'add', target: 'this.stacks', value: 1 }] }],
+}

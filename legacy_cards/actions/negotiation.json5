@@ -1,0 +1,8 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'negotiation', name: 'Negotiation', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 2 },
+  text: 'Set the cost of a random card in your hand to 0.',
+  effects: [{ op: 'cost', cards: 'random', set: 0 }],
+}

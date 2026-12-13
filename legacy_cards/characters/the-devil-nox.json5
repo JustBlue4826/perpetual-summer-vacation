@@ -1,0 +1,39 @@
+// Character card designed by the user (Ideaboard 0.9).
+// Pandemonium of Fire counts all damage dealt in the match, by anyone (the user's answer).
+{
+  id: 'the-devil-nox', name: 'The Devil Nox', kind: 'unit', role: 'main',
+  concept: 'other', rarity: 'common', unlock: 'start', tags: ['Tropical', 'Freelance'],
+  stats: { hp: 8, def: 1 },
+  passive: {
+    name: 'Pandemonium of Fire',
+    text: 'For every 12 damage dealt in the match (by anyone), Base ATK +1.',
+  },
+  triggers: [{
+    on: 'varChange', var: 'shared.damage', if: 'floor(event.new / 12) > floor(event.old / 12)',
+    effects: [{ op: 'add', target: 'this.atk', value: 'floor(event.new / 12) - floor(event.old / 12)' }],
+  }],
+  normal: {
+    name: 'Light Up', text: 'Inflicts Ungodly Flame on an enemy for 1 turn.', target: 'enemy.units',
+    effects: [{ op: 'status', target: 'target', status: 'ungodly-flame', turns: 1 }],
+  },
+  abilities: [{
+    name: 'Life as Fuel', cost: { cash: 500 },
+    text: 'Discard two cards of your choice, then deal Base ATK + the total cost of the burned cards as special damage.',
+    effects: [
+      { op: 'set', target: 'this.burned', value: 0 },
+      {
+        op: 'choose', from: 'hand', count: 2, prompt: 'Burn a card',
+        effects: [{ op: 'add', target: 'this.burned', value: 'target.cost' }, { op: 'discard', card: 'target' }],
+        then: [{ op: 'damage', amount: 0, special: 'source.atk + this.burned' }],
+      },
+    ],
+  }],
+  ultimate: {
+    name: 'Ungodly Fire', text: 'Inflicts 1 special damage on the active enemy and Ungodly Flame for 3 turns.',
+    cost: { energy: 3 },
+    effects: [
+      { op: 'damage', amount: 0, special: 1 },
+      { op: 'status', target: 'enemy.active', status: 'ungodly-flame', turns: 3 },
+    ],
+  },
+}

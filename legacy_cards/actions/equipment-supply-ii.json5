@@ -1,0 +1,8 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'equipment-supply-ii', name: 'Equipment Supply II', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 2 },
+  text: 'Draw 2 cards. Equipment cards among them cost 0.',
+  effects: [{ op: 'draw', count: 2 }, { op: 'cost', cards: 'drawn', kind: 'equipment', set: 0 }],
+}

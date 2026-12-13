@@ -1,0 +1,12 @@
+// Token designed by the user (Ideaboard 0.8): not drawable and not deckable; other cards create it.
+{
+  id: 'holy-grenade', name: 'Holy Grenade', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 0 },
+  text: 'Deals 2 damage to the active enemy and swaps the active enemy for a random enemy.',
+  token: true,
+  effects: [
+    { op: 'damage', amount: 2 },
+    { op: 'random', from: 'enemy.bench', effects: [{ op: 'activate', target: 'target' }] },
+  ],
+}

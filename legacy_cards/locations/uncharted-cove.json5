@@ -1,0 +1,8 @@
+// Location card designed by the user (Ideaboard 0.9). Location cards carry the #Zone kind tag.
+{
+  id: 'uncharted-cove', name: 'Uncharted Cove', kind: 'location',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 3 },
+  text: 'After you play an equipment card, draw 2 cards.',
+  triggers: [{ on: 'cardPlayed', if: 'event.equipment > 0', effects: [{ op: 'draw', count: 2 }] }],
+}

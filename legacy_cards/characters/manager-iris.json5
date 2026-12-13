@@ -1,0 +1,44 @@
+// Character card designed by the user (Ideaboard 0.9). The user's correction: Iris is a #Support with
+// no HP and no DEF, so she can't be attacked, damaged or knocked out. Her passive has no name yet.
+// Ideaboard 0.10: "Iris' Copies now instead summons a card duplicate. If overflow, then second row like normal." 
+{
+  id: 'manager-iris', name: 'Manager Iris', kind: 'unit', role: 'support',
+  concept: 'other', rarity: 'common', unlock: 'start', tags: ['Tropical', 'Restaurant'],
+  stats: {},
+  passive: {
+    text: "For every 10 damage your side deals and every 10 healing it does, all your characters get +1 ♥MAX, +1 ♥HP and +1 Ultimate ATK.",
+  },
+  triggers: [
+    {
+      on: 'varChange', var: 'self.dealt', if: 'floor(event.new / 10) > floor(event.old / 10)',
+      effects: [{
+        op: 'each', from: 'ally.units',
+        effects: [
+          { op: 'if', cond: 'target.maxHp > 0', then: [
+            { op: 'add', target: 'target.maxHp', value: 'floor(event.new / 10) - floor(event.old / 10)' },
+            { op: 'add', target: 'target.hp', value: 'floor(event.new / 10) - floor(event.old / 10)' },
+          ] },
+          { op: 'add', target: 'target.ultAtk', value: 'floor(event.new / 10) - floor(event.old / 10)' },
+        ],
+      }],
+    },
+    {
+      on: 'varChange', var: 'self.healed', if: 'floor(event.new / 10) > floor(event.old / 10)',
+      effects: [{
+        op: 'each', from: 'ally.units',
+        effects: [
+          { op: 'if', cond: 'target.maxHp > 0', then: [
+            { op: 'add', target: 'target.maxHp', value: 'floor(event.new / 10) - floor(event.old / 10)' },
+            { op: 'add', target: 'target.hp', value: 'floor(event.new / 10) - floor(event.old / 10)' },
+          ] },
+          { op: 'add', target: 'target.ultAtk', value: 'floor(event.new / 10) - floor(event.old / 10)' },
+        ],
+      }],
+    },
+  ],
+  ultimate: {
+    name: 'Substitute for Anything', text: "Summons a duplicate of a main ally's card (its printed stats, full HP), in the back row if the main row is full.",
+    cost: { energy: 6 }, target: 'ally.mains',
+    effects: [{ op: 'summon', copy: 'target', fresh: true }],
+  },
+}

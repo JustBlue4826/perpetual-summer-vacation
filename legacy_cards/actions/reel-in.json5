@@ -1,0 +1,9 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'reel-in', name: 'Reel In', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 2 },
+  text: 'Swap the active enemy for an enemy character you choose.',
+  target: 'enemy.bench',
+  effects: [{ op: 'activate', target: 'target' }],
+}

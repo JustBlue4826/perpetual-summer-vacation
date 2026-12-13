@@ -1,0 +1,8 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'holy-grenade-box', name: 'Holy Grenade Box', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 2 },
+  text: 'Draw 2 Holy Grenade cards.',
+  effects: [{ op: 'create', card: 'holy-grenade', count: 2 }],
+}

@@ -1,0 +1,18 @@
+// Enemy card designed by the user (Ideaboard 0.10). "Skillful Attaacks" is spelled Skillful Attacks.
+{
+  id: 'the-gang-boss', name: 'The Gang Boss', kind: 'unit', role: 'main',
+  concept: 'other', rarity: 'common', unlock: 'never', enemy: true, tags: ['Street', 'Boss'],
+  flavor: "\"I'm not going easy on you!\"",
+  stats: { hp: 15, def: 0 },
+  passive: { text: "If alone, summons a Street Gangster. Can't use its ultimate below 6 ♥HP." },
+  triggers: [{
+    on: 'turnStart', if: 'self.mainsAlive == 1',
+    effects: [{ op: 'summon', card: 'street-gangster' }],
+  }],
+  ultimate: {
+    name: "It's a Showdown!", text: "The enemy can't switch or swap their active main until The Gang Boss is switched out. Needs 6 ♥HP or more.",
+    cost: { energy: 2 }, require: 'this.hp >= 6',
+    effects: [{ op: 'status', target: 'this', status: 'showdown' }],
+  },
+  normal: { name: 'Skillful Attacks', text: 'Deals 2 damage to an enemy.', target: 'enemy.mains', effects: [{ op: 'damage', amount: 2 }] },
+}

@@ -1,0 +1,8 @@
+// Action card designed by the user (Ideaboard 0.8).
+{
+  id: 'subjugation-spell', name: 'Subjugation Spell', kind: 'action',
+  concept: 'other', rarity: 'common', unlock: 'start',
+  cost: { energy: 4 },
+  text: 'All allies get +2 Ultimate ATK.',
+  effects: [{ op: 'each', from: 'ally.units', effects: [{ op: 'add', target: 'target.ultAtk', value: 2 }] }],
+}

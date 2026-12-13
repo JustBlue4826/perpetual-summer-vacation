@@ -1,0 +1,20 @@
+// Character card designed by the user (Ideaboard 0.8).
+{
+  id: 'stationed-field-medic', name: 'Stationed Field Medic', kind: 'unit', role: 'main',
+  concept: 'other', rarity: 'common', unlock: 'start', tags: ['Uncharted', 'Syndicate'],
+  stats: { hp: 7, def: 0 },
+  passive: { name: 'Field Defense', text: 'Every 4 turns: heals 1 ♥HP to your active character.' },
+  triggers: [{ on: 'turnStart', who: 'any', every: 4, effects: [{ op: 'heal', target: 'self.active', value: 1 }] }],
+  normal: { name: 'Pistol Shot', text: 'Deals 1 damage.', effects: [{ op: 'damage', amount: 1 }] },
+  abilities: [{
+    name: 'Regeneration', text: 'Gives an ally Regen I for 2 turns.', cost: { cash: 200 }, target: 'ally.units',
+    effects: [{ op: 'status', target: 'target', status: 'regen', level: 1, turns: 2 }],
+  }],
+  ultimate: {
+    name: 'First Aid', text: 'Heals an ally by 2 ♥HP, then swaps with an ally for free.', cost: { energy: 3 }, target: 'ally.units',
+    effects: [
+      { op: 'heal', target: 'target', value: 2 },
+      { op: 'choose', from: 'ally.bench', prompt: 'Swap with an ally', effects: [{ op: 'activate', target: 'target' }] },
+    ],
+  },
+}
