@@ -1935,7 +1935,7 @@ function fixRun(r){if(!r)return r;if(Array.isArray(r.map)){const old=r.map,m=gen
  if(!r.path)r.path=[];return r}
 function stuMax(id){return UN[id].hp+(id==='ichika'?perkLv('hp'):0)+(RUN&&RUN.tw?RUN.tw.hp[id]||0:0)}
 function newRun(){MAPPAN=null;MAPBUSY=false;MAPX=null;RUN={st:[{id:'ichika',hp:stuMax('ichika'),max:stuMax('ichika')}],sp:[],deck:[...STARTER],fl:1,node:0,map:genFloor(1),path:[],pam:0,perkOn:META.perkOn!==false,ch:{rest:0,maxSt:1,perkOff:META.perkOn===false}};stat('runs');
- if(perk('buddy')){const k=pick(RECRUIT_S.filter(x=>x!=='ichika'&&!['tpnew','tpvet','jcm'].includes(x)));RUN.st.push({id:k,hp:stuMax(k),max:stuMax(k)})}
+ if(perk('buddy')){const k=pickW(RECRUIT_S.filter(x=>x!=='ichika'&&!['tpnew','tpvet','jcm'].includes(x)));RUN.st.push({id:k,hp:stuMax(k),max:stuMax(k)})}
  save();SCREEN='map';render()}
 function goNode(type){
  if(type==='battle'||type==='boss'){const e=ENC[RUN.fl];const enc=type==='boss'?pick(e.boss):(e.first&&RUN.node===0?e.first:pick(normalPool(e)));RUN.pre=JSON.stringify(RUN.st);RUN.fight={type,enc};save();beginRunBattle()}
@@ -1973,9 +1973,12 @@ function nextReward(){const r=RUN.rw;r.left--;r.sel=null;if(r.left<=0){delete RU
 /* event: a student offers to join, with 2 cards (club cards first). Confirm takes the cards, then you place the student */
 function eventCards(k){const tg=new Set((UN[k]&&UN[k].tags)||[]);const ok=x=>CD[x].t!=='supply'&&x!=='rapid';
  const club=shuffle(Object.keys(CD).filter(x=>ok(x)&&CD[x].club&&tg.has(CD[x].club)));const rest=shuffle(Object.keys(CD).filter(x=>ok(x)&&!CD[x].club));return[...club,...rest].slice(0,2).map(k=>Math.random()<.2?k+'+':k)}
+/* recruit weights (Dec 14): Hina is OP, so she shows up half as often as a normal student. Each list entry counts 1 */
+const RECRUIT_W={hina:.25};
+const pickW=L=>{if(!L.length)return null;const w=L.map(k=>RECRUIT_W[k]??1),t=w.reduce((a,b)=>a+b,0);let r=Math.random()*t;for(let i=0;i<L.length;i++){r-=w[i];if(r<0)return L[i]}return L[L.length-1]};
 function pickRecruit(){const isSp=RUN.sp.length<2&&Math.random()<.3;const fresh=k=>isSp?!RUN.sp.includes(k):!RUN.st.some(s=>s.id===k);
  const orig=(isSp?RECRUIT_P:RECRUIT_S).filter(fresh),nw=(isSp?NEW_P:NEW_S).filter(fresh);const pool=(Math.random()<.5?orig:nw).length?(Math.random()<.5?orig:nw):(orig.length?orig:nw);
- return pick(pool)||null}
+ return pickW(pool)}
 function eventScreen(){const k=pickRecruit();RUN.ev={k,cards:eventCards(k),st:'offer'};save();OV={t:'event',sel:k?null:'c'};render()}
 function restScreen(){RUN.rest=RUN.rest||{who:(pick(RUN.st.filter(s=>s.hp>0))||RUN.st[0]).id};save();OV={t:'rest'};render()}
 const hurtN=()=>RUN.st.filter(s=>s.hp>0&&s.hp<s.max).length,deadN=()=>RUN.st.filter(s=>s.hp<=0).length;
@@ -2215,7 +2218,9 @@ function anchorEl(el,sr,k){if(ANC_SKIP.test(el.tagName)||el.classList.contains('
  const P=['translate','marginLeft','marginTop','left','width','top','height','right','bottom','boxSizing','borderLeft','borderRight','borderTop','borderBottom','backgroundOrigin'];
  if(el.__anc)P.forEach(q=>el.style[q]=el.__anc[q]);else{el.__anc={};P.forEach(q=>el.__anc[q]=el.style[q])}
  const cs=getComputedStyle(el);if(cs.position!=='absolute'&&cs.position!=='fixed')return;if(!EX&&!EY)return;
- const r=el.getBoundingClientRect();const x=(r.left-sr.left)/k,y=(r.top-sr.top)/k,w=r.width/k,h=r.height/k;if(!w&&!h)return;
+ /* layout position, not the on-screen one: transforms (the dragged map strip, enter animations) must not count (Dec 14 fix: the map snapped) */
+ let x,y,w,h;if(cs.position==='absolute'&&el.offsetParent===el.parentElement){x=el.offsetLeft;y=el.offsetTop;w=el.offsetWidth;h=el.offsetHeight}
+ else{const r=el.getBoundingClientRect();x=(r.left-sr.left)/k;y=(r.top-sr.top)/k;w=r.width/k;h=r.height/k}if(!w&&!h)return;
  let dx=0,dy=0;
  const fullW=x<=12&&x+w>=1268,fullH=y<=12&&y+h>=708;
  /* full-width/height layers grow by a transparent border: the background paints under it, but the layer's own content
@@ -3296,7 +3301,7 @@ document.addEventListener('keydown',e=>{
  if(e.key===' '||e.code==='Space'){e.preventDefault();if(e.repeat)return;if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
   if(PASS)A.pass();else if(B.opening)A.ohStart();else if(B.pickFront){if(B.pfPick)A.pickfront(B.pfPick)}else A.primary();return}
  if(e.key==='Escape'&&(SEL||TGT))A.cancel()});
-window.__T={eng:{mkSide,mkU,startBattle,runEx,startPhase,endPhaseCleanup,useSp,playCardNow,summon,exCost,foe,uDef,stChips},get SCREEN(){return SCREEN},get DK(){return DK},get DUEL(){return DUEL},get OV(){return OV},rewardScreen,rewardOptsT:rewardOpts,eventScreen,restScreen,rewardOpts,mapInfo,genFloor,fixRun,A,ENC,beginRunBattle,setRun:r=>{RUN=r},get B(){return B},get RUN(){return RUN},UN,CD,render,storeArt,ART,SLOTS,PERKS,get META(){return META},openDV:(...a)=>openDV(...a),openMC:(...a)=>openMC(...a)};
+window.__T={eng:{mkSide,mkU,startBattle,runEx,startPhase,endPhaseCleanup,useSp,playCardNow,summon,exCost,foe,uDef,stChips},get SCREEN(){return SCREEN},get DK(){return DK},get DUEL(){return DUEL},get OV(){return OV},rewardScreen,rewardOptsT:rewardOpts,pickW,eventScreen,restScreen,rewardOpts,mapInfo,genFloor,fixRun,A,ENC,beginRunBattle,setRun:r=>{RUN=r},get B(){return B},get RUN(){return RUN},UN,CD,render,storeArt,ART,SLOTS,PERKS,get META(){return META},openDV:(...a)=>openDV(...a),openMC:(...a)=>openMC(...a)};
 render();
 idbOpen().then(idbLoad).then(()=>{render();if(META.pkRefund){const r=META.pkRefund;delete META.pkRefund;saveMeta();setTimeout(()=>toast(`Perk tree rebuilt: ${r} pamphlets refunded`),400)}});
 }
