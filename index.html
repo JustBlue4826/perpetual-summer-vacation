@@ -1364,7 +1364,11 @@ const UN={
   ps:'While in the front row, when an enemy is knocked out: recover 2 HP.',on:{foeRetreat:(S,u)=>{if(S.units[0]===u)heal(u,2)}}},
  iori:{n:'Iori (Swimsuit)',s:'Iori',jp:'イオリ（水着）',hp:11,c:4,p:4,tags:['Gehenna','PrefectTeam'],ex:'Deal {p} to the front enemy, then 1 fixed damage to a random enemy, twice.',exf:(S,u)=>{hitFront(S,pw(u));hitRnd(S,1);hitRnd(S,1)},
   ps:"After taking damage: Increases EX Skill Power by 1.",on:{damaged:(S,u)=>buff(u,1)}},
- hina:{n:'Hina (Swimsuit)',s:'Hina',jp:'ヒナ（水着）',hp:10,c:6,p:2,tags:['Gehenna','PrefectTeam'],ex:'Deal {p} to ALL enemies, twice.',exf:(S,u)=>{hitAll(S,pw(u));hitAll(S,pw(u))},
+ hina:{n:'Hina (Swimsuit)',s:'Hina',jp:'ヒナ（水着）',hp:10,c:6,p:2,tags:['Gehenna','PrefectTeam'],ex:'Deal {p} damage several times: 2-4 hits with 1 enemy, 3-5 with 2, 4-6 with 3, 5-7 with 4. Each hit goes to the enemy hit the fewest times so far.',
+  /* Dec 14: hit count depends on how many enemies there are; spread evenly (least-hit enemy first, ties random) */
+  exf:(S,u)=>{const O=foe(S);const n=Math.min(4,O.units.length);if(!n)return;const times=n+1+Math.floor(Math.random()*3),got=new Map();
+   for(let i=0;i<times;i++){const L=O.units.filter(x=>x.hp>0);if(!L.length)break;const lo=Math.min(...L.map(x=>got.get(x.uid)||0));
+    const t=pick(L.filter(x=>(got.get(x.uid)||0)===lo));got.set(t.uid,(got.get(t.uid)||0)+1);hit(O,t,pw(u))}},
   ps:'While in the front row, when an enemy is knocked out: deal 1 to all enemies.',on:{foeRetreat:(S,u)=>{if(S.units[0]===u)hitAll(S,1)}}},
  tpnew:{n:'Inexperienced Tea Party Officer',s:'TP Officer',jp:'ティーパーティー新人',hp:7,c:2,p:3,tags:['Trinity','TeaParty'],ex:'Recover {p} HP for a random ally.',exf:(S,u)=>heal(pick(S.units.filter(x=>x.hp<x.max))||pick(S.units),pw(u)),
   ps:'After another ally uses EX: deal 1 to a random back-row enemy.',on:{afterEx:(S,u,a)=>{if(a===u)return;const O=foe(S);const t=pick(backs(O));if(t)hit(O,t,1)}}},
