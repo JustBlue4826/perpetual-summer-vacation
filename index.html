@@ -55,6 +55,8 @@ img{-webkit-user-drag:none;-webkit-touch-callout:none}
 #coach button{font:800 13px Nunito,sans-serif;border:0;border-radius:9px;padding:7px 14px;min-height:34px;cursor:pointer}
 #coach .cnext{background:#ffd84a;color:#3b2c00}
 #coach .cskip{background:#e8f0f4;color:#4f6b7a}
+/* while pinch-zoomed, one finger pans the zoomed view everywhere (map and cards included) */
+html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 /* touch screens: no keyboard hints */
 @media (pointer:coarse){.kbd{display:none!important}}
 </style></head><body>
@@ -2196,7 +2198,7 @@ const app=$('#app');
    real screen edge and full-width / full-height layers are stretched, so there are no empty bars on wide phones or 4:3 iPads.
    EX/EY = how many stage px the screen extends past the 1280x720 box on each side. */
 let EX=0,EY=0;
-function fitStage(){const vv=window.visualViewport;
+function fitStage(){const vv=window.visualViewport;document.documentElement.classList.toggle('zoomed',!!(vv&&vv.scale>1.02));
  /* while pinch-zoomed, leave the layout alone: the zoom just magnifies it (Dec 14 fix) */
  if(vv&&vv.scale>1.02)return;
  /* size the game to the visible area, not the page behind the browser toolbar */
@@ -3201,16 +3203,22 @@ const A={
 };
 /* ---- dragging / wheeling the exploration map ---- */
 const MAPMAX=3530-1280;
-const mapFree=()=>SCREEN==='map'&&RUN&&!OV&&!MC&&!DV&&!mod.innerHTML&&!MAPBUSY;
+/* zoomed in with two fingers: one finger moves the zoomed view, not the map (Dec 14 fix) */
+const zoomedIn=()=>!!(window.visualViewport&&visualViewport.scale>1.02);
+const mapFree=()=>SCREEN==='map'&&RUN&&!OV&&!MC&&!DV&&!mod.innerHTML&&!MAPBUSY&&!zoomedIn();
+let MAPTOUCHES=0;
 const mapSet=x=>{x=Math.max(0,Math.min(MAPMAX,x));const st=app.querySelector('.mstrip');if(st){st.getAnimations().forEach(a=>a.cancel());st.style.transform=`translateX(${-x}px)`}return x};
 function mapPanTo(x){const st=app.querySelector('.mstrip');const from=MAPX??mapCam(MAPPAN??RUN.node);x=Math.max(0,Math.min(MAPMAX,x));
  if(st&&!window.__FAST)st.animate([{transform:`translateX(${-from}px)`},{transform:`translateX(${-x}px)`}],{duration:D(320),easing:'cubic-bezier(.3,.7,.3,1)'});
  MAPX=Math.abs(x-mapCam(RUN.node))<2?null:x;render()}
-document.addEventListener('pointerdown',e=>{if(!mapFree()||e.button>0)return;const t=e.target;if(!t.closest('.stage')||(t.closest('button')&&!t.closest('.mn'))||t.closest('.mbar'))return;
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')MAPTOUCHES=e.isPrimary?1:MAPTOUCHES+1;
+ /* a second finger means pinch zoom: drop the drag and put the map back where it was */
+ if(MAPDRAG&&(!e.isPrimary||MAPTOUCHES>1)){const d=MAPDRAG;MAPDRAG=null;app.classList.remove('dragging');if(d.cam!=null)mapSet(d.c0);return}
+ if(!mapFree()||e.button>0||!e.isPrimary)return;const t=e.target;if(!t.closest('.stage')||(t.closest('button')&&!t.closest('.mn'))||t.closest('.mbar'))return;
  MAPDRAG={x0:e.clientX,c0:MAPX??mapCam(MAPPAN??RUN.node),cam:null,id:e.pointerId}});
 addEventListener('pointermove',e=>{const d=MAPDRAG;if(!d||e.pointerId!==d.id)return;const dx=(e.clientX-d.x0)/K();
  if(d.cam==null&&Math.abs(dx)<7)return;d.cam=mapSet(d.c0-dx);app.classList.add('dragging')});
-const mapUp=e=>{const d=MAPDRAG;if(!d||e.pointerId!==d.id)return;MAPDRAG=null;app.classList.remove('dragging');if(d.cam==null)return;
+const mapUp=e=>{if(e.pointerType==='touch')MAPTOUCHES=Math.max(0,MAPTOUCHES-1);const d=MAPDRAG;if(!d||e.pointerId!==d.id)return;MAPDRAG=null;app.classList.remove('dragging');if(d.cam==null)return;
  MAPNOCLICK=true;setTimeout(()=>{MAPNOCLICK=false},0);MAPX=Math.abs(d.cam-mapCam(RUN.node))<2?null:d.cam;render()};
 addEventListener('pointerup',mapUp);addEventListener('pointercancel',mapUp);
 document.addEventListener('click',e=>{if(MAPNOCLICK){MAPNOCLICK=false;e.stopPropagation();e.preventDefault()}},true);
