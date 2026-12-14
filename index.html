@@ -28,8 +28,10 @@ button{font:inherit;color:inherit}
 /* ===== mobile build (Dec 9): installable on iPad / Android, landscape only ===== */
 html,body{position:fixed;inset:0;overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-touch-callout:none}
 img{-webkit-user-drag:none;-webkit-touch-callout:none}
+/* only the part of the screen you can actually see (Firefox/Chrome toolbars on Android sit on top of the page and used to cut off the bottom) */
+#app{bottom:auto!important;height:var(--vvh,100dvh)!important}
 /* the notch / home bar: the stage is centred inside the safe area (fitStage measures #safe) */
-#safe{position:fixed;left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px);top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);pointer-events:none;visibility:hidden}
+#safe{position:fixed;left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px);top:env(safe-area-inset-top,0px);height:calc(var(--vvh,100dvh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));pointer-events:none;visibility:hidden}
 /* turn your phone sideways */
 #rot{position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:30px;text-align:center;
  background:radial-gradient(ellipse at 50% 30%,#bfe8ff,transparent 60%),linear-gradient(170deg,#9fd8ff,#e9d7b4);color:#1d4a62;font:800 18px/1.4 Nunito,sans-serif}
@@ -474,12 +476,12 @@ img{-webkit-user-drag:none;-webkit-touch-callout:none}
 .tlogo b{font:900 italic 60px/0.95 Nunito;color:#1e9fb8;-webkit-text-stroke:3px #fff;paint-order:stroke fill;text-shadow:0 4px 0 #13607a,0 8px 16px rgba(10,60,90,.3)}
 .tlogo b.b2{font-size:46px;color:#24b0c8;margin-top:2px}
 .tlogo .jp{margin-top:6px;font:700 14px Nunito;color:#4b6b7a}
-.tbtc{position:absolute;left:850px;top:292px;width:360px;bottom:92px;overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 0 10px;scrollbar-width:thin;scrollbar-color:rgba(30,90,120,.35) transparent;overscroll-behavior:contain}
-.tbt{position:relative;flex:none;width:320px;height:58px;border:0;border-radius:6px;font:900 26px Nunito;cursor:pointer;transform:skewX(-6deg);box-shadow:0 4px 0 rgba(30,60,80,.3),0 0 0 3px rgba(255,255,255,.8)}
+.tbtc{position:absolute;left:850px;top:272px;width:360px;bottom:84px;overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:9px;padding:6px 0 8px;scrollbar-width:thin;scrollbar-color:rgba(30,90,120,.35) transparent;overscroll-behavior:contain}
+.tbt{position:relative;flex:none;width:320px;height:52px;border:0;border-radius:6px;font:900 26px Nunito;cursor:pointer;transform:skewX(-6deg);box-shadow:0 4px 0 rgba(30,60,80,.3),0 0 0 3px rgba(255,255,255,.8)}
 .tbt.new{background:linear-gradient(180deg,#fff17a,#f6cd2c);color:#3a3110}
 .tbt.cont{background:linear-gradient(180deg,#fff,#e4ecf0);color:#2a4856}
 .tbt.dkb{background:linear-gradient(180deg,#5fd6f2,#22a9d6);color:#fff;text-shadow:0 1px 0 rgba(10,60,90,.4)}
-.tbt.swp{width:240px;height:52px;border-radius:26px;transform:none;background:linear-gradient(180deg,#fffaf0,#f1e6cf);color:#5a4a2c;font-size:22px}
+.tbt.swp{width:240px;height:46px;border-radius:26px;transform:none;background:linear-gradient(180deg,#fffaf0,#f1e6cf);color:#5a4a2c;font-size:22px}
 .tbt.twr2{background:linear-gradient(180deg,#8f7bf0,#5b48c9);color:#fff;text-shadow:0 1px 0 rgba(30,10,80,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
 .tbt.twr2 small{font:800 13px Nunito;opacity:.9;margin-top:3px}
 .twbd{position:absolute;left:50%;bottom:24px;translate:-50% 0;background:#5b48c9;color:#fff;font:900 11px Nunito;padding:1px 6px;border-radius:8px;white-space:nowrap;z-index:2}
@@ -2194,7 +2196,12 @@ const app=$('#app');
    real screen edge and full-width / full-height layers are stretched, so there are no empty bars on wide phones or 4:3 iPads.
    EX/EY = how many stage px the screen extends past the 1280x720 box on each side. */
 let EX=0,EY=0;
-function fitStage(){const r=document.getElementById('safe').getBoundingClientRect();const w=r.width||innerWidth,h=r.height||innerHeight;
+function fitStage(){const vv=window.visualViewport;
+ /* while pinch-zoomed, leave the layout alone: the zoom just magnifies it (Dec 14 fix) */
+ if(vv&&vv.scale>1.02)return;
+ /* size the game to the visible area, not the page behind the browser toolbar */
+ if(vv)document.documentElement.style.setProperty('--vvh',Math.round(vv.height)+'px');
+ const r=document.getElementById('safe').getBoundingClientRect();const w=r.width||innerWidth,h=r.height||innerHeight;
  const k=Math.min(w/1280,h/720);document.documentElement.style.setProperty('--k',k.toFixed(4));
  EX=Math.max(0,Math.round((w/k-1280)/2));EY=Math.max(0,Math.round((h/k-720)/2));
  document.documentElement.style.setProperty('--ex',EX+'px');document.documentElement.style.setProperty('--ey',EY+'px');anchorAll()}
