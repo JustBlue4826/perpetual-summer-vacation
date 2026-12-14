@@ -935,6 +935,12 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 .dks .ic{font-size:18px;color:#9be7ff}
 .dkp{position:absolute;left:100px;right:100px;top:94px;bottom:18px;border-radius:12px;background:rgba(75,86,102,.95);box-shadow:0 0 0 5px #5ccbe0,0 0 0 7px rgba(255,255,255,.5),0 18px 40px rgba(0,0,0,.3)}
 .dkg{position:absolute;inset:14px;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:206px;gap:16px;align-content:start;padding:6px}
+.dkx{position:absolute;z-index:3;width:34px;height:34px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 0 rgba(20,50,70,.3)}
+.dkx svg{width:17px;height:17px;fill:currentColor}
+.dkx.ed{top:8px;right:8px;background:#2f6f80;color:#fff}
+.dkx.del{bottom:8px;right:8px;background:#fbe3e3;color:#c0392b}
+@media (hover:hover){.dkx:hover{filter:brightness(1.08)}}
+.dkt .dknm2{padding-right:40px}
 .dkt{position:relative;border:0;border-radius:10px;background:linear-gradient(180deg,#fdfdfb,#e6edf1);box-shadow:0 3px 0 rgba(20,50,70,.35);text-align:left;padding:14px 16px;cursor:pointer;color:#23435a;font:inherit;overflow:hidden}
 @media (hover:hover){.dkt:hover{box-shadow:0 3px 0 rgba(20,50,70,.35),0 0 0 3px #ffe14d}}
 .dkt .dknm2{max-width:170px;font:900 21px/1.15 Nunito;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
@@ -2622,6 +2628,7 @@ function mapArt(fl){if(MAPART[fl])return MAPART[fl];
 /* ---- battle board: icons (all hand-made SVG, 24x24) ---- */
 const IC={
  lock:'<path d="M7 10V7.5a5 5 0 0 1 10 0V10h1.5v11h-13V10zm2.6 0h4.8V7.5a2.4 2.4 0 0 0-4.8 0z"/>',
+ pen:'<path d="M15.6 3.6a2 2 0 0 1 2.8 0l2 2a2 2 0 0 1 0 2.8L9.2 19.6 3.5 20.5l.9-5.7z"/>',
  trash:'<path d="M9 2.5h6l1 2h4.5v2.2h-17V4.5H8zM5.2 8.6h13.6L17.6 21.5H6.4z"/>',
  user:'<circle cx="12" cy="7.6" r="4.4"/><path d="M3.6 21.4c0-4.9 3.8-7.8 8.4-7.8s8.4 2.9 8.4 7.8z"/>',
  heart:'<path d="M12 21s-7.6-4.6-9.4-9.5C1.3 7.9 3.6 4.4 7.2 4.4c2 0 3.6 1.1 4.8 2.9 1.2-1.8 2.8-2.9 4.8-2.9 3.6 0 5.9 3.5 4.6 7.1C19.6 16.4 12 21 12 21z"/>',
@@ -2890,11 +2897,13 @@ function renderDuel(){const D=DUEL,t=banTurn(),nb=D.nb,done=t<0;
 /* ---- deck builder: saved decks (2 per row, + at the end) ---- */
 function miniU(id){return id?`<i style="${artBg('u:'+id)}">${hasArt('u:'+id)?'':phHTML(id)}</i>`:'<i class="e"></i>'}
 function deckTile(d,pick){const bn=pick?[...d.st,...d.sp].filter(id=>DUEL&&DUEL.bans.some(b=>b.includes(id))):[];const ok=edCheck({...d}).ok;
- return`<button class="dkt" data-act="dkedit" data-arg="${d.id}" aria-label="${esc(d.name)}"><b class="dknm2">${esc(d.name)}</b>
+ return`<div class="dkt" role="button" tabindex="0" data-act="dkedit" data-arg="${d.id}" aria-label="${esc(d.name)}">
+  <button class="dkx ed" data-act="dkedit2" data-arg="${d.id}" aria-label="Edit ${esc(d.name)}" title="Edit deck">${ico('pen')}</button>
+  <button class="dkx del" data-act="dkdel2" data-arg="${d.id}" aria-label="Delete ${esc(d.name)}" title="Delete deck">${ico('trash')}</button><b class="dknm2">${esc(d.name)}</b>
   <small>${d.cards.length} cards · ${d.st.length} striker${d.st.length===1?'':'s'}${d.sp.length?` · ${d.sp.length} Special${d.sp.length===1?'':'s'}`:''}<br>Used ${d.used||0}× · ${fmtDate(d.at)}</small>
   ${bn.length?`<span class="dkw">Banned: ${bn.map(i=>esc(UN[i].s||UN[i].n)).join(', ')}</span>`:ok?'':'<span class="dkw">Not ready to play</span>'}
   <span class="mini">${[0,1,2,3].map(i=>miniU(d.st[i])).join('')}<em></em>${[0,1].map(i=>miniU(d.sp[i])).join('')}</span>
-  <span class="dcov">${deckCov(d).map((k,i)=>`<i style="--i:${i};--tc:${CT[CD[k].t].c}" title="${esc(CD[k].n)}"><i class="cw"></i><span class="art ca" style="${artBg('c:'+k)}">${hasArt('c:'+k)?'':`<em>${esc(CD[k].n)}</em>`}</span></i>`).join('')}</span></button>`}
+  <span class="dcov">${deckCov(d).map((k,i)=>`<i style="--i:${i};--tc:${CT[CD[k].t].c}" title="${esc(CD[k].n)}"><i class="cw"></i><span class="art ca" style="${artBg('c:'+k)}">${hasArt('c:'+k)?'':`<em>${esc(CD[k].n)}</em>`}</span></i>`).join('')}</span></div>`}
 function renderDecks(){const pick=!!(DK&&DK.pick);const L=sortedDecks();const sn=(DSORTS.find(x=>x[0]===(META.dsort||'used'))||DSORTS[0])[1];
  return`<div class="stage dkl"><div class="tbg"></div><button class="mbk" data-act="dkback" aria-label="Back">${ico('back')}</button>
   <div class="mrd">${pick?(DK.ctx==='sbx'?'Load a Deck · Sandbox':DK.ctx==='tower'?'Load a Deck · Infinite Tower':`Load a Deck · Player ${DK.pl+1}`):'Deck Builder'}</div>
@@ -3087,6 +3096,13 @@ const A={
  dksave:()=>{if(!DK||!DK.ed)return;const d=deckSave(DK.ed);DK.ed.id=d.id;DK.ed.src=d.id;DK.ed.dirty=false;toast(edCheck(DK.ed).ok?'Deck saved':'Saved (not ready to play yet)');render()},
  dkdup:()=>{if(!DK||!DK.ed)return;const ed={...DK.ed,name:(DK.ed.name||'Deck')+' (copy)'};const d=deckSave(ed,true);DK.ed=newEd(d);toast('Copy made');render()},
  dkdel:()=>{if(!DK||!DK.ed||!DK.ed.id)return;modal(`<div class="ttl">Delete "${esc(DK.ed.name)}"?</div><p>This can't be undone.</p><div class="row2">${bt('Delete','dkdelGo','','r')}${bt('Cancel','close','','y')}</div>`)},
+ /* saved-deck tiles (Dec 14): pen = open this saved deck itself for editing (Save updates it), bin = delete with confirmation */
+ dkedit2:id=>{if(!DK)return;const d=decks().find(x=>x.id===id);if(!d)return;DK.pick=false;DK.ed=newEd(d);DK.ed.dirty=false;
+  if(DK.ctx==='duel'||DUEL){const bn=[...d.st,...d.sp].filter(banned);if(bn.length){toast(`Banned students removed: ${bn.map(i=>UN[i].s||UN[i].n).join(', ')}`);DK.ed.st=DK.ed.st.filter(i=>!banned(i));DK.ed.sp=DK.ed.sp.filter(i=>!banned(i));DK.ed.dirty=true}}
+  DK.tab=DK.tab||'st';DK.ft=DK.ft||'all';SCREEN='deckedit';render()},
+ dkdel2:id=>{const d=decks().find(x=>x.id===id);if(!d)return;modal(`<div class="ttl">Delete "${esc(d.name)}"?</div><p>This can't be undone.</p><div class="row2">${bt('Delete','dkdel2Go',id,'r')}${bt('Cancel','close','','y')}</div>`)},
+ dkdel2Go:id=>{closeModal();META.decks=decks().filter(x=>x.id!==id);saveMeta();if(DK&&DK.ed&&DK.ed.id===id){DK.ed.id=null;DK.ed.dirty=true}if(DK&&DK.ed&&DK.ed.src===id)DK.ed.src=null;
+  toast('Deck deleted');if(DK&&DK.pick&&!decks().length){DK.pick=false;SCREEN='deckedit'}render()},
  dkdelGo:()=>{closeModal();if(!DK||!DK.ed)return;META.decks=decks().filter(x=>x.id!==DK.ed.id);saveMeta();DK.ed=null;SCREEN='decks';toast('Deck deleted');render()},
  dkexit:()=>{if(!DK)return;if(DK.ctx==='duel')return A.duelquit();if(DK.ctx==='sbx')return A.sbdone();if(DK.ctx==='tower')return A.twleave();
   if(DK.ed&&DK.ed.dirty)return modal(`<div class="ttl">Save your changes?</div><p>"${esc(DK.ed.name)}" has changes that aren't saved.</p><div style="display:grid;gap:10px;margin-top:10px">${bt('Save','dkexitSave','','y')}${bt('Discard changes','dkexitGo','','r')}${bt('Keep editing','close')}</div>`);
