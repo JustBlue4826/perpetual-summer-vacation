@@ -2227,7 +2227,9 @@ function anchorEl(el,sr,k){if(ANC_SKIP.test(el.tagName)||el.classList.contains('
   if(gx){el.style.borderLeft=el.style.borderRight=gx+'px solid transparent'}
   if(gy){el.style.borderTop=el.style.borderBottom=gy+'px solid transparent'}}
  if(fullW&&EX&&bw.some(Boolean)){el.style.left=(x-EX)+'px';el.style.right='auto';el.style.width=(w+2*EX)+'px'}
- else if(EX){if(x<120&&x+w<900)dx=-EX;else if(x+w>1160&&x>380)dx=EX}
+ /* big blocks (the album, a board) and the whole title screen stay together in the middle; only small edge widgets
+    (bars, corner buttons, the deck, End Phase) move out to the screen edge. Background layers still fill the screen. */
+ else if(EX&&w<560&&!el.closest('.ttl2')){if(x<120&&x+w<900)dx=-EX;else if(x+w>1160&&x>380)dx=EX}
  if(fullH&&EY){if(bw.some(Boolean)){el.style.top=(y-EY)+'px';el.style.bottom='auto';el.style.height=(h+2*EY)+'px'}}
  else if(EY&&!el.matches(ANC_NOY)){if(y<100&&y+h<520)dy=-EY;else if(y+h>620&&y>200)dy=EY}
  if(dx||dy){const t=cs.translate;
