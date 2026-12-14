@@ -1268,6 +1268,8 @@ let RUN=null,B=null,DUEL=null,SCREEN='title',UID=0,FX=[],SEL=null,TGT=null,PASS=
 const foe=S=>B.sides[0]===S?B.sides[1]:B.sides[0];
 const backs=S=>S.units.slice(1);
 const pw=u=>Math.max(0,u.pow+u.powPh+(u.nxLive||0));
+/* Malkuth's Overflow (Dec 14): +50% damage per full 100% max HP above 100% (200% HP = +50%, 300% = +100% ... capped at +200%) */
+const mkMul=u=>1+Math.min(2,.5*Math.max(0,Math.floor(u.hp/u.max)-1));
 const has=(u,t)=>!!u&&(UN[u.id].tags||[]).includes(t);
 const cnt=(S,f)=>S.units.filter(f).length;
 function log(t){if(B){B.logN=(B.logN||0)+1;B.log.push({t,ph:B.sides&&B.sides[B.act||0]?B.sides[B.act||0].ph:0,n:B.logN});if(B.log.length>300)B.log.shift()}}
@@ -1527,9 +1529,9 @@ const UN={
  hammock:{n:'Hammock',s:'Hammock',hp:5,c:0,p:0,tags:['Hyakkiyako'],lock:()=>true,ex:'Kikyou is napping. (No EX Skill.)',exf:()=>{},ps:'While it stands, your strikers get +1 EX power every phase.'},
  /* ---- Decagrammaton (run enemies, also playable in Duel) ---- */
  malkuth:{n:'Malkuth',s:'Malkuth',jp:'マルクト',hp:22,c:6,p:4,ai:'all',tags:['Decagrammaton'],ex:'Deal {p} to the front enemy and 1 to every other enemy.',
-  exf:(S,u)=>{if(u.hp<u.max/2){hitFront(S,1);return}hitFront(S,pw(u));hitBacks(S,1)},
-  intent:(S,u)=>u.hp<u.max/2?['ATK 1','']:['ATK '+pw(u)+' +1',''],
-  ps:'Adaptation: while below 50% HP, her EX Skill only deals 1 to the front enemy, and she recovers 4 HP at the start of each of her phases.',on:{start:(S,u)=>{if(u.hp<u.max/2)heal(u,4)}}},
+  exf:(S,u)=>{const m=mkMul(u),d=n=>Math.round(n*m);if(u.hp<u.max/2){hitFront(S,d(1));return}hitFront(S,d(pw(u)));hitBacks(S,d(1))},
+  intent:(S,u)=>{const m=mkMul(u),d=n=>Math.round(n*m);return u.hp<u.max/2?['ATK '+d(1),'']:['ATK '+d(pw(u))+' +'+d(1),'']},
+  ps:'Adaptation: while below 50% HP, her EX Skill only deals 1 to the front enemy, and she recovers 4 HP at the start of each of her phases. Overflow: for every full 100% of max HP she has above 100%, she deals 50% more damage (up to +200%).',on:{start:(S,u)=>{if(u.hp<u.max/2)heal(u,4)}}},
  ein:{n:'Ein',s:'Ein',jp:'アイン',hp:7,c:2,p:0,ai:'buff',tags:['Decagrammaton'],ex:'Recover 2 HP for every other ally, then switch with a random ally.',
   exf:(S,u)=>{S.units.filter(x=>x!==u).forEach(x=>heal(x,2));switchRandom(S,u)},
   ps:'At the end of her phase: allied Malkuth gains 1 shield.',on:{end:(S,u)=>S.units.filter(x=>x.id==='malkuth').forEach(x=>shield(x,1))}},
