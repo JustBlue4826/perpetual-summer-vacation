@@ -1672,13 +1672,14 @@ function cc(S,c){if(c.zero)return 0;return Math.max(0,CD[c.k].c+c.pm+c.ph)}
 /* ================= encounters ================= */
 const ENC={
  1:{first:{n:'Unexpected Uninvited Guest',u:[{id:'hips',hp:3,p:1}]},
-    battle:[{n:'Suspicious People',u:['auto2','auto1']},{n:'Helmet Gang',u:['helmet','helmet','helmetx']},{n:'Beach Sukeban',u:['skrough','skhost','skform']},{n:'Shabby Visitors',u:['hips','hiph','hipt']},{n:'Rabu and Friends',u:['helmet','rabu'],sp:['spturret']}],
-    boss:[{n:'Tall Palm Tree',u:['palm']},{n:'Bunny Girl Guards',u:['bunw','bund','buns']}]},
+    battle:[{n:'Suspicious People',u:['auto2','auto1']},{n:'Helmet Gang',u:['helmet','helmet','helmetx']},{n:'Beach Sukeban',u:['skrough','skhost','skform']},{n:'Shabby Visitors',u:['hips','hiph','hipt']}],
+    boss:[{n:'Tall Palm Tree',u:['palm']},{n:'Bunny Girl Guards',u:['bunw','bund','buns']},{n:'Rabu and Friends',u:['helmet','rabu'],sp:['spturret']}]},
  2:{battle:[{n:'Hot Spring Development Club Demolition Team',u:['hsv','hsr','pile']},{n:'Corrupt President',u:['president','auto1','auto2']},{n:'Kronos School of Journalism',u:['shinon','mai']},{n:'Sukeban Crew',u:['skvic','skstub','skrough'],fx:['motiv']},{n:'Ein, Sof and Ohr',u:['ein','sof','ohr']}],
     boss:[{n:'Gourmet Research Society (Hungry)',u:['izumi','junko','akari','haruna']},{n:'Returned Infinite Sushi Squad Kaitenger',u:['kfx','kred','kgreen','kpink','kyellow','kblack'],fx:['justice'],slots:6},{n:'Perorozilla',u:['pzl','pzs','pzs'],fx:['oxygen'],slots:5}]},
- 3:{battle:[{n:'Noisy Guests',u:['skrough','skhost','skform'],sp:['spturret']},{n:'Helmet Gang Elite',u:['helmetx','rabu','helmet'],fx:['dehyd']},
+ 3:{battle:[{n:'Noisy Guests',u:['skrough','skhost','skform'],sp:['spturret']},{n:'Marine Debris',u:['statue','drum','drum'],fx:['dignity']},
+     {n:"Great Chairman's Statue",u:['statue','drum','drum','drum'],fx:['gdignity']},
      {n:'Sukeban Crew',u:['skvic','skstub','skrough'],fx:['humid']},{n:'Corrupt President',u:['president','auto1','auto2'],fx:['dehyd']},{n:'Kronos School of Journalism',u:['shinon','mai'],fx:['humid']}],
-    boss:[{n:'Hot Spring Development Club Finishing Team',u:['hsv','hsr','megu'],sp:['spkasumi']},{n:'Noisy Guests and Akemi',u:['skvic','skstub','skform','akemi'],sp:['spturret']},{n:"Great Chairman's Statue",u:['statue','drum','drum','drum'],fx:['gdignity']},{n:"Malkuth, Pilgrim of the Kingdom at World's End",u:['malkuth','ein','sof','ohr']}]},
+    boss:[{n:'Hot Spring Development Club Finishing Team',u:['hsv','hsr','megu'],sp:['spkasumi']},{n:'Noisy Guests and Akemi',u:['skvic','skstub','skform','akemi'],sp:['spturret']},{n:'Helmet Gang Elite',u:['helmetx','rabu','helmet'],fx:['dehyd']},{n:"Malkuth, Pilgrim of the Kingdom at World's End",u:['malkuth','ein','sof','ohr']}]},
 };
 /* boss groups and normal groups never mix (Dec 14): by group, so minions can still back up a boss */
 const BOSS_NAMES=new Set(Object.values(ENC).flatMap(e=>e.boss.map(b=>b.n)));
