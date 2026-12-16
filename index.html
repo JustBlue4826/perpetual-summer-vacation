@@ -879,7 +879,8 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 @keyframes vin{from{opacity:0}}
 .winov{position:fixed;inset:0;z-index:45;background:#0d2a44;animation:vin calc(var(--sp)*500ms) ease-out}
 .wst{overflow:hidden;font-family:Nunito,'Noto Sans JP',sans-serif}
-.wsky{position:absolute;inset:0;background:linear-gradient(#2b3a78 0%,#b5548f 38%,#ff9a62 62%,#ffd58a 72%)}
+.wsky{position:absolute;inset:0;background:#c9763f center/cover no-repeat;animation:wzoom calc(var(--sp)*9000ms) ease-out both}@keyframes wzoom{from{transform:scale(1.08)}}
+.wshade{position:absolute;inset:0;background:linear-gradient(rgba(40,20,50,.45),rgba(40,20,50,0) 30%,rgba(40,20,50,0) 75%,rgba(40,20,50,.35))}
 .wsun{position:absolute;left:50%;top:300px;width:260px;height:260px;margin-left:-130px;border-radius:50%;background:radial-gradient(#fff6c8,#ffc861 60%,rgba(255,170,80,0) 72%);animation:wsun calc(var(--sp)*1600ms) cubic-bezier(.2,.8,.3,1) both}
 @keyframes wsun{from{transform:translateY(160px);opacity:.3}}
 .wsea{position:absolute;left:0;right:0;top:500px;bottom:0;background:linear-gradient(#3a7fb4,#123e66)}
@@ -2013,7 +2014,7 @@ function winScreen(R,p){const r=R.rs||{bt:0,ph:0,dmg:0,best:0,ex:0,cards:0,by:{}
  const team=R.st.map(t=>`<div class="wtm${t.hp>0?'':' ko'}"><div class="wcd">${unitFace(t.id,t.hp)}</div><b>${esc(UN[t.id].s||UN[t.id].n)}</b></div>`).join('');
  const tiles=[['Battles won',r.bt],['Phases taken',r.ph],['Total damage',r.dmg],['Best single hit',r.best],['EX/SP Skills used',r.ex],['Cards played',r.cards],['Final deck',R.deck.length+' cards'],['Pamphlets earned',p]];
  const conf=Array.from({length:36},(_,i)=>`<i style="left:${(i*137)%100}%;--d:${(i*53)%30/10}s;--r:${(i*71)%360}deg;background:${['#ffd84a','#ff7aa8','#59d1ff','#fff','#ff9f43'][i%5]}"></i>`).join('');
- mod.innerHTML=`<div class="winov"><div class="vstage wst"><div class="wsky"></div><div class="wsun"></div><div class="wsea"><span></span><span></span></div><div class="wconf">${conf}</div>
+ mod.innerHTML=`<div class="winov"><div class="vstage wst"><div class="wsky" style="background-image:url(assets/win/win${1+Math.floor(Math.random()*4)}.jpg)"></div><div class="wshade"></div><div class="wconf">${conf}</div>
  <div class="wtitle"><small>All three floors cleared</small><h1>Summer saved!</h1><p>The vacation never ends!</p></div>
  <div class="wbody"><div class="wtiles">${tiles.map(([a,b],i)=>`<div class="wtile" style="--i:${i}"><small>${a}</small><b>${b}</b></div>`).join('')}</div>
  <div class="wside">${mvp?`<div class="wmvp"><div class="wcd">${unitFace(mvp[0])}</div><div><small>MVP</small><b>${esc(UN[mvp[0]].n)}</b><span>${mvp[1].dmg} damage · ${mvp[1].ex} skills</span></div></div>`:''}
