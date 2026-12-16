@@ -876,7 +876,34 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 /* VS intro */
 .vsov{position:fixed;inset:0;z-index:59;background:rgba(10,30,45,.35);cursor:pointer;animation:vin calc(var(--sp)*200ms) ease-out}
 .vsov.out{animation:vout calc(var(--sp)*300ms) forwards}
-@keyframes vin{from{opacity:0}}@keyframes vout{to{opacity:0}}
+@keyframes vin{from{opacity:0}}
+.winov{position:fixed;inset:0;z-index:45;background:#0d2a44;animation:vin calc(var(--sp)*500ms) ease-out}
+.wst{overflow:hidden;font-family:Nunito,'Noto Sans JP',sans-serif}
+.wsky{position:absolute;inset:0;background:linear-gradient(#2b3a78 0%,#b5548f 38%,#ff9a62 62%,#ffd58a 72%)}
+.wsun{position:absolute;left:50%;top:300px;width:260px;height:260px;margin-left:-130px;border-radius:50%;background:radial-gradient(#fff6c8,#ffc861 60%,rgba(255,170,80,0) 72%);animation:wsun calc(var(--sp)*1600ms) cubic-bezier(.2,.8,.3,1) both}
+@keyframes wsun{from{transform:translateY(160px);opacity:.3}}
+.wsea{position:absolute;left:0;right:0;top:500px;bottom:0;background:linear-gradient(#3a7fb4,#123e66)}
+.wsea span{position:absolute;left:-10%;width:120%;height:14px;top:12px;border-radius:50%;background:rgba(255,230,180,.45);animation:wwave 3s ease-in-out infinite alternate}
+.wsea span+span{top:44px;opacity:.6;animation-duration:4.2s}
+@keyframes wwave{to{transform:translateX(5%) scaleX(.9)}}
+.wconf i{position:absolute;top:-20px;width:9px;height:15px;border-radius:2px;animation:wfall calc(var(--sp)*4200ms) linear var(--d) infinite;transform:rotate(var(--r))}
+@keyframes wfall{to{top:740px;transform:rotate(calc(var(--r) + 540deg)) translateX(40px)}}
+.wtitle{position:absolute;top:34px;left:0;right:0;text-align:center;color:#fff;text-shadow:0 4px 14px rgba(60,10,60,.45);animation:wpop calc(var(--sp)*700ms) cubic-bezier(.2,1.6,.4,1) calc(var(--sp)*300ms) both}
+.wtitle small{font:800 18px Nunito;letter-spacing:3px;text-transform:uppercase;opacity:.85}.wtitle h1{margin:2px 0;font:italic 900 78px/1 Nunito}.wtitle p{margin:0;font:700 20px Nunito}
+@keyframes wpop{from{transform:scale(.4);opacity:0}}
+.wbody{position:absolute;left:70px;right:70px;top:230px;display:flex;gap:22px}
+.wtiles{flex:1.4;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-content:start}
+.wtile{background:rgba(255,255,255,.9);border-radius:12px;padding:12px 14px;box-shadow:0 6px 18px rgba(30,20,60,.25);animation:wup calc(var(--sp)*450ms) ease-out calc(var(--sp)*(800ms + var(--i)*90ms)) both}
+.wtile small{display:block;font:800 13px Nunito;color:#5b6b82}.wtile b{font:900 30px Nunito;color:var(--deep)}
+@keyframes wup{from{transform:translateY(24px);opacity:0}}
+.wside{flex:1;display:flex;flex-direction:column;gap:12px;animation:wup calc(var(--sp)*500ms) ease-out calc(var(--sp)*1500ms) both}
+.wmvp,.wteam{background:rgba(255,255,255,.9);border-radius:12px;padding:10px 12px;box-shadow:0 6px 18px rgba(30,20,60,.25)}
+.wmvp{display:flex;gap:12px;align-items:center}.wmvp small,.wteam>small{font:900 13px Nunito;color:#d0457a;letter-spacing:2px}.wmvp b{display:block;font:900 20px Nunito;color:var(--deep)}.wmvp span{font:700 14px Nunito;color:#5b6b82}
+.wcd{position:relative;width:62px;height:84px;border-radius:7px;overflow:hidden;background:#dfe8f0;flex:none}.wcd .art{position:absolute;inset:0;background-size:cover;background-position:center}.wcd .hb{position:absolute;left:2px;top:2px;transform:scale(.7);transform-origin:0 0}
+.wmvp .wcd{width:80px;height:108px}
+.wteam>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.wtm{text-align:center;font:800 11px Nunito;color:var(--deep)}.wtm b{display:block;margin-top:2px}.wtm.ko{filter:grayscale(1);opacity:.55}
+.wgo{position:absolute;left:0;right:0;bottom:34px;text-align:center;animation:wup calc(var(--sp)*400ms) ease-out calc(var(--sp)*1900ms) both}.wgo .btn{min-width:240px;font-size:20px}
+@keyframes vout{to{opacity:0}}
 .vstage{position:absolute;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px;transform:scale(var(--k))}
 .vband{position:absolute;left:-1000px;right:-1000px;top:40px;height:640px;background:linear-gradient(180deg,#2e93ab 0%,#277f97 48%,#2a8aa3 100%);box-shadow:0 0 0 4px rgba(255,255,255,.18),inset 0 30px 60px rgba(255,255,255,.12),inset 0 -30px 60px rgba(0,30,50,.2)}
 .vtray{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:18px;animation:vtr calc(var(--sp)*320ms) cubic-bezier(.2,.8,.3,1) both}
@@ -1269,7 +1296,8 @@ const foe=S=>B.sides[0]===S?B.sides[1]:B.sides[0];
 const backs=S=>S.units.slice(1);
 const pw=u=>Math.max(0,u.pow+u.powPh+(u.nxLive||0));
 /* Malkuth's Overflow (Dec 14): +50% damage per full 100% max HP above 100% (200% HP = +50%, 300% = +100% ... capped at +200%) */
-const mkMul=u=>1+Math.min(2,.5*Math.max(0,Math.floor(u.hp/u.max)-1));
+const mkRecoil=(S,u)=>{if(u.hp>0&&S.units.includes(u))hit(S,u,Math.ceil(u.hp*.1),{ign:1,self:1})};
+const mkMul=u=>1+Math.min(3,.5*Math.max(0,Math.floor(u.hp/u.max)-1));
 const has=(u,t)=>!!u&&(UN[u.id].tags||[]).includes(t);
 const cnt=(S,f)=>S.units.filter(f).length;
 function log(t){if(B){B.logN=(B.logN||0)+1;B.log.push({t,ph:B.sides&&B.sides[B.act||0]?B.sides[B.act||0].ph:0,n:B.logN});if(B.log.length>300)B.log.shift()}}
@@ -1283,7 +1311,7 @@ function hit(T,t,amt,o={}){if(!t||!T.units.includes(t))return 0;if(B&&B.sb&&SB&&
  /* Rebound / Counter react to an enemy EX or SP (CUR is the skill being used) */
  if(amt>0&&CUR&&CUR.S!==T&&!o.react){const src=CUR.u&&CUR.S.units.includes(CUR.u)?CUR.u:null;
   if(t.rbd>0){const back=Math.max(1,Math.floor(amt/2));FX.push({uid:t.uid,t:'',c:'psv'});log(`${UN[t.id].s||UN[t.id].n}'s Rebound sends ${back} back.`);if(src){const pc=CUR;CUR=null;hit(CUR===null?pc.S:pc.S,src,back,{react:1});CUR=pc}return 0}
-  if(t.ctr>0&&Math.random()<.2*t.ctr){FX.push({uid:t.uid,t:'',c:'psv'});log(`${UN[t.id].s||UN[t.id].n} dodges and counters!`);if(src){const pc=CUR;CUR=null;hit(pc.S,src,pw(t),{react:1});CUR=pc}return 0}}if(amt>0&&t.exp)amt+=1;if(amt>0&&CUR&&CUR.S!==T&&CUR.S.human&&B&&B.cs)csOf(CUR.S,CUR.id).dmg+=amt;if(amt>0&&B&&B.sides.includes(T)){const A=foe(T);A.hitN=(A.hitN||0)+1;emit(A,'dealtHit')}let a=0;if(!o.ign){a=Math.min(t.sh,amt);t.sh-=a}const l=amt-a;
+  if(t.ctr>0&&Math.random()<.2*t.ctr){FX.push({uid:t.uid,t:'',c:'psv'});log(`${UN[t.id].s||UN[t.id].n} dodges and counters!`);if(src){const pc=CUR;CUR=null;hit(pc.S,src,pw(t),{react:1});CUR=pc}return 0}}if(amt>0&&t.exp)amt+=1;if(amt>0&&CUR&&CUR.S!==T&&CUR.S.human&&B&&B.cs){csOf(CUR.S,CUR.id).dmg+=amt;B.best=Math.max(B.best||0,amt)}if(amt>0&&B&&B.sides.includes(T)){const A=foe(T);A.hitN=(A.hitN||0)+1;emit(A,'dealtHit')}let a=0;if(!o.ign){a=Math.min(t.sh,amt);t.sh-=a}const l=amt-a;
  if(l>0){t.hp-=l;fx(t,'-'+l,'dmg');const d=UN[t.id];if(d.on&&d.on.damaged)psv(t,()=>d.on.damaged(T,t,l));if(T.units.includes(t))emit(T,'allyDamaged',t)}else fx(t,'BLOCK','blk');
  if(t.hp<=0&&T.units.includes(t))retreat(T,t,true);return l}
 const hitRnd=(S,v,o)=>{const O=foe(S);return hit(O,pick(O.units),v,o)};
@@ -1536,9 +1564,9 @@ const UN={
  hammock:{n:'Hammock',s:'Hammock',hp:5,c:0,p:0,tags:['Hyakkiyako'],lock:()=>true,ex:'Kikyou is napping. (No EX Skill.)',exf:()=>{},ps:'While it stands, your strikers get +1 EX power every phase.'},
  /* ---- Decagrammaton (run enemies, also playable in Duel) ---- */
  malkuth:{n:'Malkuth',s:'Malkuth',jp:'マルクト',hp:22,c:6,p:4,ai:'all',tags:['Decagrammaton'],ex:'Deal {p} to the front enemy and 1 to every other enemy.',
-  exf:(S,u)=>{const m=mkMul(u),d=n=>Math.round(n*m);if(u.hp<u.max/2){hitFront(S,d(1));return}hitFront(S,d(pw(u)));hitBacks(S,d(1))},
+  exf:(S,u)=>{const m=mkMul(u),d=n=>Math.round(n*m);if(u.hp<u.max/2)hitFront(S,d(1));else{hitFront(S,d(pw(u)));hitBacks(S,d(1))}mkRecoil(S,u)},
   intent:(S,u)=>{const m=mkMul(u),d=n=>Math.round(n*m);return u.hp<u.max/2?['ATK '+d(1),'']:['ATK '+d(pw(u))+' +'+d(1),'']},
-  ps:'Adaptation: while below 50% HP, her EX Skill only deals 1 to the front enemy, and she recovers 4 HP at the start of each of her phases. Overflow: for every full 100% of max HP she has above 100%, she deals 50% more damage (up to +200%).',on:{start:(S,u)=>{if(u.hp<u.max/2)heal(u,4)}}},
+  ps:'Adaptation: while below 50% HP, her EX Skill only deals 1 to the front enemy, and she recovers 6 HP at the start of each of her phases. Overflow: for every full 100% of max HP she has above 100%, she deals 50% more damage (up to +300%). Recoil: after her EX Skill, she takes damage equal to 10% of her current HP (rounded up, ignores shield).',on:{start:(S,u)=>{if(u.hp<u.max/2)heal(u,6)}}},
  ein:{n:'Ein',s:'Ein',jp:'アイン',hp:7,c:2,p:0,ai:'buff',tags:['Decagrammaton'],ex:'Recover 2 HP for every other ally, then switch with a random ally.',
   exf:(S,u)=>{S.units.filter(x=>x!==u).forEach(x=>heal(x,2));switchRandom(S,u)},
   ps:'At the end of her phase: allied Malkuth gains 1 shield.',on:{end:(S,u)=>S.units.filter(x=>x.id==='malkuth').forEach(x=>shield(x,1))}},
@@ -1875,7 +1903,7 @@ async function playCard(i,t){
  if(!window.__FAST){const S=me(),c=S.hand[i];if(!c)return;if(cc(S,c)>S.cost)return toast('Not enough cost');B.busy=true;SEL=null;TGT=null;render();await animPlay(i,t);B.busy=false}
  playCardNow(i,t)}
 function playCardNow(i,t){
- const S=me(),c=S.hand[i];if(!c)return;if(TUT&&B.sides[0]===S)TUT.played=1;const d=CD[c.k];const cost=cc(S,c);
+ const S=me(),c=S.hand[i];if(!c)return;if(TUT&&B.sides[0]===S)TUT.played=1;if(S.human)B.cards=(B.cards||0)+1;const d=CD[c.k];const cost=cc(S,c);
  if(cost>S.cost)return toast('Not enough cost');
  S.cost-=cost;S.hand.splice(i,1);S.mull=false;log(`Played ${d.n}.`);
  S.hand.forEach(h=>{if(h.k==='rocket')h.bonus++;if(h.k==='story'&&d.club==='TeaParty')h.pm--});
@@ -1968,15 +1996,29 @@ function beginRunBattle(){const{type,enc}=RUN.fight;
 function writeBack(){const P=B.sides[0];const alive=P.units.filter(u=>!u.sup);
  RUN.st.forEach(t=>{const u=alive.find(x=>x.id===t.id);t.hp=u?u.hp:0});   /* HP above max (Limit Release) is kept */
  const ord=[...alive].sort((a,b)=>a.pos-b.pos).map(u=>u.id);RUN.st.sort((a,b)=>{const ia=ord.indexOf(a.id),ib=ord.indexOf(b.id);return(ia<0?99:ia)-(ib<0?99:ib)})}
-function winBattle(){if(RUN&&RUN.sb)return sbOver('You win!');battleStats(0);{const pre=JSON.parse(RUN.pre||'[]').filter(t=>t.hp>0).map(t=>t.id);writeBack();if(B.kind==='boss'&&pre.length&&pre.every(id=>{const t=RUN.st.find(x=>x.id===id);return t&&t.hp>0}))stat('flawless')}const type=B.kind;delete RUN.fight;delete RUN.pre;stat('wins');
+function runRec(){if(!RUN||RUN.sb||!B||!B.sides)return;const r=RUN.rs||(RUN.rs={bt:0,ph:0,dmg:0,best:0,ex:0,cards:0,by:{}});r.bt++;r.ph+=B.sides[0].ph||0;r.best=Math.max(r.best,B.best||0);r.cards+=B.cards||0;
+ Object.entries(B.cs||{}).forEach(([k,v])=>{if(!k.startsWith('0:'))return;const id=k.slice(2),o=r.by[id]||(r.by[id]={dmg:0,ex:0});o.dmg+=v.dmg;o.ex+=v.ex;r.dmg+=v.dmg;r.ex+=v.ex})}
+function winBattle(){if(RUN&&RUN.sb)return sbOver('You win!');battleStats(0);runRec();{const pre=JSON.parse(RUN.pre||'[]').filter(t=>t.hp>0).map(t=>t.id);writeBack();if(B.kind==='boss'&&pre.length&&pre.every(id=>{const t=RUN.st.find(x=>x.id===id);return t&&t.hp>0}))stat('flawless')}const type=B.kind;delete RUN.fight;delete RUN.pre;stat('wins');
  if(RUN.tw){if(type==='boss')towerFloorPaid()}else{RUN.pam+=type==='boss'?40:10;if(type==='boss')stat('r'+RUN.fl)}save();
  if(type==='boss'&&RUN.fl===3&&!RUN.tw)return endRun(true);
  const mx=rrMaxNow();RUN.rw={tot:type==='boss'?1:3,left:type==='boss'?1:3,rr:mx,rrMax:mx,sel:null,type,opts:rewardOpts(type)};save();rewardScreen()}
 function loseBattle(){if(RUN&&RUN.sb)return sbOver('Everyone retreated');battleStats(null);stat('losses');if(RUN&&RUN.tw)return towerOver(true);modal(`<div class="ttl">Everyone retreated…</div><p>You can restart this battle and try again, or settle up and end the run.</p><div class="row2">${bt('Restart battle','retry','','y')}${bt('Settle up','settle','','r')}</div>`)}
 function endRun(won){OV=null;const p=RUN?RUN.pam:0;if(won){stat('clears');META.best=Math.max(META.best||0,p);const c=RUN.ch;
   if(c){if(!c.rest)stat('cNoRest');if((c.maxSt||1)<=1)stat('cLone');if(c.perkOff)stat('cNoPerk');if(RUN.deck.length<=15)stat('cLight')}}
- stat('pamGot',p);META.pam=(META.pam||0)+p;saveMeta();RUN=null;save();
+ stat('pamGot',p);META.pam=(META.pam||0)+p;saveMeta();const R0=RUN;RUN=null;save();
+ if(won)return winScreen(R0,p);
  modalResult(won?'Summer saved!':'Run settled',`${won?'You cleared all three floors. The vacation never ends!':'Better luck next summer.'} You earned ${p} Private Beach Pamphlet${p===1?'':'s'} for Perks.`,'title')}
+function winScreen(R,p){const r=R.rs||{bt:0,ph:0,dmg:0,best:0,ex:0,cards:0,by:{}};
+ const mvp=Object.entries(r.by).sort((a,b)=>b[1].dmg-a[1].dmg)[0];
+ const team=R.st.map(t=>`<div class="wtm${t.hp>0?'':' ko'}"><div class="wcd">${unitFace(t.id,t.hp)}</div><b>${esc(UN[t.id].s||UN[t.id].n)}</b></div>`).join('');
+ const tiles=[['Battles won',r.bt],['Phases taken',r.ph],['Total damage',r.dmg],['Best single hit',r.best],['EX/SP Skills used',r.ex],['Cards played',r.cards],['Final deck',R.deck.length+' cards'],['Pamphlets earned',p]];
+ const conf=Array.from({length:36},(_,i)=>`<i style="left:${(i*137)%100}%;--d:${(i*53)%30/10}s;--r:${(i*71)%360}deg;background:${['#ffd84a','#ff7aa8','#59d1ff','#fff','#ff9f43'][i%5]}"></i>`).join('');
+ mod.innerHTML=`<div class="winov"><div class="vstage wst"><div class="wsky"></div><div class="wsun"></div><div class="wsea"><span></span><span></span></div><div class="wconf">${conf}</div>
+ <div class="wtitle"><small>All three floors cleared</small><h1>Summer saved!</h1><p>The vacation never ends!</p></div>
+ <div class="wbody"><div class="wtiles">${tiles.map(([a,b],i)=>`<div class="wtile" style="--i:${i}"><small>${a}</small><b>${b}</b></div>`).join('')}</div>
+ <div class="wside">${mvp?`<div class="wmvp"><div class="wcd">${unitFace(mvp[0])}</div><div><small>MVP</small><b>${esc(UN[mvp[0]].n)}</b><span>${mvp[1].dmg} damage · ${mvp[1].ex} skills</span></div></div>`:''}
+ <div class="wteam"><small>Final team</small><div>${team}</div></div></div></div>
+ <div class="wgo">${bt('Back to title','title','','y')}</div></div></div>`}
 function advance(){if(RUN.tw&&RUN.tw.stage==='buff2'){OV=null;return towerNextFloor()}
  OV=null;RUN.node++;if(RUN.tw&&RUN.node>=RUN.map.cols.length)return towerFloorEnd();MAPPAN=null;MAPBUSY=false;MAPX=null;MAPNEW=RUN.node-1;
  if(RUN.node>=RUN.map.cols.length){RUN.fl++;RUN.node=0;RUN.map=genFloor(RUN.fl);RUN.path=[];MAPNEW=null;toast(`Exploration Round ${RUN.fl}!`)}
@@ -3331,7 +3373,7 @@ document.addEventListener('keydown',e=>{
  if(e.key===' '||e.code==='Space'){e.preventDefault();if(e.repeat)return;if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
   if(PASS)A.pass();else if(B.opening)A.ohStart();else if(B.pickFront){if(B.pfPick)A.pickfront(B.pfPick)}else A.primary();return}
  if(e.key==='Escape'&&(SEL||TGT))A.cancel()});
-window.__T={eng:{mkSide,mkU,startBattle,runEx,startPhase,endPhaseCleanup,useSp,playCardNow,summon,exCost,foe,uDef,stChips},get SCREEN(){return SCREEN},get DK(){return DK},get DUEL(){return DUEL},get OV(){return OV},rewardScreen,rewardOptsT:rewardOpts,pickW,eventScreen,restScreen,rewardOpts,mapInfo,genFloor,fixRun,A,ENC,beginRunBattle,setRun:r=>{RUN=r},get B(){return B},get RUN(){return RUN},UN,CD,render,storeArt,ART,SLOTS,PERKS,get META(){return META},openDV:(...a)=>openDV(...a),openMC:(...a)=>openMC(...a)};
+window.__T={winScreen,eng:{mkSide,mkU,startBattle,runEx,startPhase,endPhaseCleanup,useSp,playCardNow,summon,exCost,foe,uDef,stChips},get SCREEN(){return SCREEN},get DK(){return DK},get DUEL(){return DUEL},get OV(){return OV},rewardScreen,rewardOptsT:rewardOpts,pickW,eventScreen,restScreen,rewardOpts,mapInfo,genFloor,fixRun,A,ENC,beginRunBattle,setRun:r=>{RUN=r},get B(){return B},get RUN(){return RUN},UN,CD,render,storeArt,ART,SLOTS,PERKS,get META(){return META},openDV:(...a)=>openDV(...a),openMC:(...a)=>openMC(...a)};
 render();
 idbOpen().then(idbLoad).then(()=>{render();if(META.pkRefund){const r=META.pkRefund;delete META.pkRefund;saveMeta();setTimeout(()=>toast(`Perk tree rebuilt: ${r} pamphlets refunded`),400)}});
 }
