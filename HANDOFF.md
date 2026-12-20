@@ -131,6 +131,8 @@ Claude Code declined to keep developing it, so the work happens in claude.ai cha
 
 - Dec 20: Dart Throw nerf: the returning copy happens once per phase per side (`S.dartUsed`, reset in startPhase). Damage/cost unchanged.
 
+- Dec 20: duel balance testing. `tools/duelsim.js` (in-page AI-vs-AI duels, greedy play-what-you-can policy) + `tools/run_duelsim.py N '{fixed:[{st,sp,cards}|null,...],seat:"rand"}' out.json` (needs the 8123 server). `__T.eng` gained useEx/endPhase/swapIdx/checkEnd/validTarget/cc/setTGT/setPASS/me/pw for it. Fixed a crash: `switchRandom` when the unit was already knocked out (Sof dying to Rebound/Counter mid-EX). Findings (not applied yet): 2+ Salvage = infinite free plays (Rocket infinite damage); Malkuth Adaptation uses % of max HP so Limit Release locks her at 1 dmg; shields never decay; Kotone-team vs Decagrammaton built decks drew 55%; Hina + Limit Release fastest deck; P1 wins 55.5%.
+
 ## Still to do
 0. **Click ripples:** wait for Lily's reference screenshot/clip of the Blue Archive tap effect, then rebuild it in CSS. Lily is reviewing the new kits, statuses users, upgrade rules and badge list in game. Tokens: the game already has generated TEMP cards; nothing new built. Old-game characters/cards stay in `legacy_cards/` only. **Lily: don't over-test (tokens); decide if a test is worth it first.**
 1. **Android port: do NOT start until Lily explicitly says so.** Then: Capacitor project with webDir = the game folder, landscape lock, app icon, offline assets, and click-by-click steps for Windows starting from installing Android Studio (she has a Windows PC and no Android Studio yet), building the APK and putting it on her phone.
