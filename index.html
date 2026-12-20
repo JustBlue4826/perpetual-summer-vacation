@@ -1960,7 +1960,7 @@ function sdTick(S){if(!sdOn())return;const r=sdRound(S);if(r<50)return;
    Ein/Sof/Ohr: Malkuth takes it (swaps in if she is on the team, else replaces the sister, keeping her overheal/statuses/equipment/buffs). */
 const flN=()=>B&&B.ungodly?'Ungodly Flame':'Flame';
 const LRH_TXT={exq:"Let's get this over with. (Let me rest already!)",psn:'The strongest of humanity',ps:'All received damage is halved, and all attacks inflict 1 stack of Ungodly Flame.',psq:'Not often do you find people going to such lengths by themselves.',hush:"That's summer for you!"};
-const LR_HINA=false; /* Hina's secret: waiting for Lily's OK on the effect (preview sent Dec 20) */
+const LR_HINA=true; /* Hina's secret: approved by Lily Dec 21 (preview v4) */
 const LR_KEEP=['sh','chill','exp','expBy','rg','rgt','ctr','rbd','bld','flm','sdn','noSw','nx','powPh','eq','sub'];
 function lrApply(S){let f=S.units[0];if(!f)return;
  const others=()=>[...S.units].filter(x=>x!==f).forEach(x=>retreat(S,x,false));
