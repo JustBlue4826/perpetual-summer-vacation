@@ -904,6 +904,17 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 .wcd{position:relative;width:62px;height:84px;border-radius:7px;overflow:hidden;background:#dfe8f0;flex:none}.wcd .art{position:absolute;inset:0;background-size:cover;background-position:center}.wcd .hb{position:absolute;left:2px;top:2px;transform:scale(.7);transform-origin:0 0}
 .wmvp .wcd{width:80px;height:108px}
 .wteam>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.wtm{text-align:center;font:800 11px Nunito;color:var(--deep)}.wtm b{display:block;margin-top:2px}.wtm.ko{filter:grayscale(1);opacity:.55}
+.dend .wtitle h1{font-size:64px}.dbody{position:absolute;left:40px;right:40px;top:200px;display:flex;gap:16px;align-items:flex-start}
+.dpl{flex:1;background:rgba(255,255,255,.9);border-radius:12px;padding:10px 12px;box-shadow:0 6px 18px rgba(30,20,60,.25);animation:wup calc(var(--sp)*450ms) ease-out calc(var(--sp)*700ms) both}
+.dpl.win{box-shadow:0 0 0 4px #ffd84a,0 6px 18px rgba(30,20,60,.25)}.dpnm{display:flex;align-items:center;gap:8px;font:900 20px Nunito;color:var(--deep)}.dpl.p2 .dpnm{color:#c2365f}
+.dpnm em{font:italic 900 14px Nunito;background:#ffd84a;color:#4a3800;border-radius:6px;padding:2px 8px}
+.dtm{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.dmid{flex:1.15;display:flex;flex-direction:column;gap:7px}
+.drh{display:flex;justify-content:space-between;padding:0 18px;font:900 15px Nunito;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.drw{display:flex;align-items:center;background:rgba(255,255,255,.9);border-radius:10px;padding:6px 14px;box-shadow:0 4px 12px rgba(30,20,60,.2);animation:wup calc(var(--sp)*400ms) ease-out calc(var(--sp)*(800ms + var(--i)*90ms)) both}
+.drw span{flex:1;text-align:center;font:800 14px Nunito;color:#5b6b82}.drw b{width:60px;font:900 24px Nunito;color:#8a97a8}.drw b:last-child{text-align:right}.drw b.hi{color:var(--deep)}
+.dmvp{margin-top:4px;animation:wup calc(var(--sp)*450ms) ease-out calc(var(--sp)*1400ms) both}
+.dend .wgo{display:flex;justify-content:center;gap:16px}
 .wgo{position:absolute;left:0;right:0;bottom:34px;text-align:center;animation:wup calc(var(--sp)*400ms) ease-out calc(var(--sp)*1900ms) both}.wgo .btn{min-width:240px;font-size:20px}
 @keyframes vout{to{opacity:0}}
 .vstage{position:absolute;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px;transform:scale(var(--k))}
@@ -1316,7 +1327,7 @@ function hit(T,t,amt,o={}){if(!t||!T.units.includes(t))return 0;if(B&&B.sb&&SB&&
  /* Rebound / Counter react to an enemy EX or SP (CUR is the skill being used) */
  if(amt>0&&CUR&&CUR.S!==T&&!o.react){const src=CUR.u&&CUR.S.units.includes(CUR.u)?CUR.u:null;
   if(t.rbd>0){const back=Math.max(1,Math.floor(amt/2));FX.push({uid:t.uid,t:'',c:'psv'});log(`${UN[t.id].s||UN[t.id].n}'s Rebound sends ${back} back.`);if(src){const pc=CUR;CUR=null;hit(CUR===null?pc.S:pc.S,src,back,{react:1});CUR=pc}return 0}
-  if(t.ctr>0&&Math.random()<.2*t.ctr){FX.push({uid:t.uid,t:'',c:'psv'});log(`${UN[t.id].s||UN[t.id].n} dodges and counters!`);if(src){const pc=CUR;CUR=null;hit(pc.S,src,pw(t),{react:1});CUR=pc}return 0}}if(amt>0&&t.exp)amt+=1;if(amt>0&&CUR&&CUR.S!==T&&CUR.S.human&&B&&B.cs){csOf(CUR.S,CUR.id).dmg+=amt;B.best=Math.max(B.best||0,amt)}if(amt>0&&B&&B.sides.includes(T)){const A=foe(T);A.hitN=(A.hitN||0)+1;emit(A,'dealtHit')}let a=0;if(!o.ign){a=Math.min(t.sh,amt);t.sh-=a}const l=amt-a;
+  if(t.ctr>0&&Math.random()<.2*t.ctr){FX.push({uid:t.uid,t:'',c:'psv'});log(`${UN[t.id].s||UN[t.id].n} dodges and counters!`);if(src){const pc=CUR;CUR=null;hit(pc.S,src,pw(t),{react:1});CUR=pc}return 0}}if(amt>0&&t.exp)amt+=1;if(amt>0&&CUR&&CUR.S!==T&&CUR.S.human&&B&&B.cs){csOf(CUR.S,CUR.id).dmg+=amt;B.best=Math.max(B.best||0,amt);const si=B.sides.indexOf(CUR.S);if(si>=0){B.bestS=B.bestS||[0,0];B.bestS[si]=Math.max(B.bestS[si],amt)}}if(amt>0&&B&&B.sides.includes(T)){const A=foe(T);A.hitN=(A.hitN||0)+1;emit(A,'dealtHit')}let a=0;if(!o.ign){a=Math.min(t.sh,amt);t.sh-=a}const l=amt-a;
  if(l>0){t.hp-=l;fx(t,'-'+l,'dmg');const d=UN[t.id];if(d.on&&d.on.damaged)psv(t,()=>d.on.damaged(T,t,l));if(T.units.includes(t))emit(T,'allyDamaged',t)}else fx(t,'BLOCK','blk');
  if(t.hp<=0&&T.units.includes(t))retreat(T,t,true);return l}
 const hitRnd=(S,v,o)=>{const O=foe(S);return hit(O,pick(O.units),v,o)};
@@ -1899,7 +1910,7 @@ function checkEnd(){
  if(B.mode==='run'){
   if(loseCheck(A)){B.over=true;setTimeout(loseBattle,window.__FAST?0:800);return true}
   if(!E.units.length){B.over=true;setTimeout(winBattle,window.__FAST?0:800);return true}
- }else{const l=B.sides.findIndex(s=>!s.units.some(u=>!u.sup));if(l>=0){B.over=true;if(B.sb){setTimeout(()=>sbOver(l===1?'You win!':'The enemy side wins'),window.__FAST?0:600);return true}battleStats(1-l);META.duel=META.duel||{};META.duel['p'+(2-l)]=(META.duel['p'+(2-l)]||0)+1;saveMeta();setTimeout(()=>modalResult(`Player ${2-l} wins!`,'The other side has no students left standing.','title'),800);return true}}
+ }else{const l=B.sides.findIndex(s=>!s.units.some(u=>!u.sup));if(l>=0){B.over=true;if(B.sb){setTimeout(()=>sbOver(l===1?'You win!':'The enemy side wins'),window.__FAST?0:600);return true}battleStats(1-l);META.duel=META.duel||{};META.duel['p'+(2-l)]=(META.duel['p'+(2-l)]||0)+1;saveMeta();setTimeout(()=>duelEnd(1-l),800);return true}}
  return false}
 const exCost=(S,u)=>u.freeEx?0:Math.max(0,(uDef(u).c||0)+(u.exc||0)-S.exDisc-(u.exRed||0));
 function afterAction(){if(checkEnd()){render();return true}render();return false}
@@ -1908,7 +1919,7 @@ async function playCard(i,t){
  if(!window.__FAST){const S=me(),c=S.hand[i];if(!c)return;if(cc(S,c)>S.cost)return toast('Not enough cost');B.busy=true;SEL=null;TGT=null;render();await animPlay(i,t);B.busy=false}
  playCardNow(i,t)}
 function playCardNow(i,t){
- const S=me(),c=S.hand[i];if(!c)return;if(TUT&&B.sides[0]===S)TUT.played=1;if(S.human)B.cards=(B.cards||0)+1;const d=CD[c.k];const cost=cc(S,c);
+ const S=me(),c=S.hand[i];if(!c)return;if(TUT&&B.sides[0]===S)TUT.played=1;if(S.human){B.cards=(B.cards||0)+1;const si=B.sides.indexOf(S);B.cardsS=B.cardsS||[0,0];B.cardsS[si]++}const d=CD[c.k];const cost=cc(S,c);
  if(cost>S.cost)return toast('Not enough cost');
  S.cost-=cost;S.hand.splice(i,1);S.mull=false;log(`Played ${d.n}.`);
  S.hand.forEach(h=>{if(h.k==='rocket')h.bonus++;if(h.k==='story'&&d.club==='TeaParty')h.pm--});
@@ -2024,6 +2035,19 @@ function winScreen(R,p){const r=R.rs||{bt:0,ph:0,dmg:0,best:0,ex:0,cards:0,by:{}
  <div class="wside">${mvp?`<div class="wmvp"><div class="wcd">${unitFace(mvp[0])}</div><div><small>MVP</small><b>${esc(UN[mvp[0]].n)}</b><span>${mvp[1].dmg} damage · ${mvp[1].ex} skills</span></div></div>`:''}
  <div class="wteam"><small>Final team</small><div>${team}</div></div></div></div>
  <div class="wgo">${bt('Back to title','title','','y')}</div></div></div>`}
+function duelEnd(w){const D=DUEL,cs=B.cs||{};const sd=[0,1].map(i=>{const S=B.sides[i],by={};let dmg=0,ex=0;Object.entries(cs).forEach(([k,v])=>{if(!k.startsWith(i+':'))return;const id=k.slice(2);by[id]=v;dmg+=v.dmg;ex+=v.ex});
+  return{S,by,dmg,ex,best:(B.bestS||[0,0])[i],cards:(B.cardsS||[0,0])[i],ph:S.ph||0,st:D&&D.p[i]?D.p[i].st:S.units.map(u=>u.id),sp:D&&D.p[i]?D.p[i].sp:[]}});
+ let mvp=null;sd.forEach((x,i)=>Object.entries(x.by).forEach(([id,v])=>{if(!mvp||v.dmg>mvp.dmg)mvp={id,dmg:v.dmg,ex:v.ex,pl:i}}));
+ const alive=(x,id)=>x.S.units.some(u=>u.id===id),hpOf=(x,id)=>{const u=x.S.units.find(u=>u.id===id);return u?u.hp:0};
+ const team=x=>x.st.map(id=>`<div class="wtm${alive(x,id)?'':' ko'}"><div class="wcd">${unitFace(id,hpOf(x,id))}</div><b>${esc(UN[id].s||UN[id].n)}</b></div>`).join('')+x.sp.map(id=>`<div class="wtm"><div class="wcd">${unitFace(id)}</div><b>${esc(UN[id].s||UN[id].n)}</b></div>`).join('');
+ const rows=[['Damage dealt','dmg'],['Best single hit','best'],['EX/SP Skills used','ex'],['Cards played','cards'],['Phases','ph']];
+ const row=([n,k],i)=>{const a=sd[0][k],b=sd[1][k];return`<div class="drw" style="--i:${i}"><b class="${a>b?'hi':''}">${a}</b><span>${n}</span><b class="${b>a?'hi':''}">${b}</b></div>`};
+ const pc=i=>`<div class="dpl p${i+1}${w===i?' win':''}"><div class="dpnm"><b>Player ${i+1}</b>${w===i?'<em>WIN</em>':''}</div><div class="dtm">${team(sd[i])}</div></div>`;
+ mod.innerHTML=`<div class="winov"><div class="vstage wst dend"><div class="wsky" style="background-image:url(assets/duel/duel${1+Math.floor(Math.random()*8)}.jpg)"></div><div class="wshade"></div>
+ <div class="wtitle"><small>Duel result</small><h1>Player ${w+1} wins!</h1><p>The other side has no students left standing.</p></div>
+ <div class="dbody">${pc(0)}<div class="dmid"><div class="drh"><span>P1</span><span>P2</span></div>${rows.map(row).join('')}
+ ${mvp?`<div class="wmvp dmvp"><div class="wcd">${unitFace(mvp.id)}</div><div><small>MVP · Player ${mvp.pl+1}</small><b>${esc(UN[mvp.id].n)}</b><span>${mvp.dmg} damage · ${mvp.ex} skills</span></div></div>`:''}</div>${pc(1)}</div>
+ <div class="wgo">${bt('Rematch','rematch','','y')}${bt('Back to title','title','','b')}</div></div></div>`}
 function advance(){if(RUN.tw&&RUN.tw.stage==='buff2'){OV=null;return towerNextFloor()}
  OV=null;RUN.node++;if(RUN.tw&&RUN.node>=RUN.map.cols.length)return towerFloorEnd();MAPPAN=null;MAPBUSY=false;MAPX=null;MAPNEW=RUN.node-1;
  if(RUN.node>=RUN.map.cols.length){RUN.fl++;RUN.node=0;RUN.map=genFloor(RUN.fl);RUN.path=[];MAPNEW=null;toast(`Exploration Round ${RUN.fl}!`)}
@@ -3087,6 +3111,7 @@ const A={
  cont:()=>{RUN=fixRun(loadSave());if(!RUN)return;MAPPAN=null;MAPBUSY=false;MAPX=null;OV=null;if(RUN.fight){RUN.st=JSON.parse(RUN.pre);beginRunBattle();return}SCREEN='map';
   if(RUN.rw){if(RUN.rw.rr==null){RUN.rw.rr=RUN.rw.rerolls||0;RUN.rw.rrMax=rrMaxNow()}OV={t:'reward'}}else if(RUN.ev)OV={t:RUN.ev.st==='place'?'place':'event',sel:RUN.ev.st!=='place'&&!RUN.ev.k?'c':null};else if(RUN.rest)OV={t:'rest'};render()},
  duel:()=>duelSetup(),
+ rematch:()=>{closeModal();if(DUEL&&DUEL.p&&DUEL.p[0]&&DUEL.p[1])duelStart();else duelSetup()},
  sbopen:()=>{closeModal();sbInit();SCREEN='sbx';render()},sbsetup:()=>{closeModal();B=null;if(RUN&&RUN.sb)RUN=null;sbInit();SCREEN='sbx';render()},
  sbgo:()=>{closeModal();sbStart()},
  sbenc:i=>{SB.en.i=+i;saveMeta();render()},sbkind:k=>{SB.en.kind=k;if(k==='team')SB.ctrl='you';saveMeta();render()},sbctrl:c=>{SB.ctrl=c;saveMeta();render()},
@@ -3387,7 +3412,7 @@ document.addEventListener('keydown',e=>{
  if(e.key===' '||e.code==='Space'){e.preventDefault();if(e.repeat)return;if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
   if(PASS)A.pass();else if(B.opening)A.ohStart();else if(B.pickFront){if(B.pfPick)A.pickfront(B.pfPick)}else A.primary();return}
  if(e.key==='Escape'&&(SEL||TGT))A.cancel()});
-window.__T={winScreen,eng:{mkSide,mkU,startBattle,runEx,startPhase,endPhaseCleanup,useSp,playCardNow,summon,exCost,foe,uDef,stChips},get SCREEN(){return SCREEN},get DK(){return DK},get DUEL(){return DUEL},get OV(){return OV},rewardScreen,rewardOptsT:rewardOpts,pickW,eventScreen,restScreen,rewardOpts,mapInfo,genFloor,fixRun,A,ENC,beginRunBattle,setRun:r=>{RUN=r},get B(){return B},get RUN(){return RUN},UN,CD,render,storeArt,ART,SLOTS,PERKS,get META(){return META},openDV:(...a)=>openDV(...a),openMC:(...a)=>openMC(...a)};
+window.__T={winScreen,duelEnd,eng:{mkSide,mkU,startBattle,runEx,startPhase,endPhaseCleanup,useSp,playCardNow,summon,exCost,foe,uDef,stChips},get SCREEN(){return SCREEN},get DK(){return DK},get DUEL(){return DUEL},get OV(){return OV},rewardScreen,rewardOptsT:rewardOpts,pickW,eventScreen,restScreen,rewardOpts,mapInfo,genFloor,fixRun,A,ENC,beginRunBattle,setRun:r=>{RUN=r},get B(){return B},get RUN(){return RUN},UN,CD,render,storeArt,ART,SLOTS,PERKS,get META(){return META},openDV:(...a)=>openDV(...a),openMC:(...a)=>openMC(...a)};
 render();
 idbOpen().then(idbLoad).then(()=>{render();if(META.pkRefund){const r=META.pkRefund;delete META.pkRefund;saveMeta();setTimeout(()=>toast(`Perk tree rebuilt: ${r} pamphlets refunded`),400)}});
 }

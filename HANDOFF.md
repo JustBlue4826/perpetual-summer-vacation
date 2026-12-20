@@ -127,6 +127,8 @@ Claude Code declined to keep developing it, so the work happens in claude.ai cha
 
 - Dec 20: Duel bans scaled down: `banN()` = floor(roster/16) per player, min 1, max 3 (38 characters now -> 2 each, 4 total; always even).
 
+- Dec 20: Duel end is now `duelEnd(winnerIndex)` (replaces the small modal): random background from `assets/duel/duel1-8.jpg` (1-4 from Lily's Drive folder: Island Beach, Swimming Terrace Sunset, Cruise Rooftop Sunset, Swimming Pool; 5-8 game scenario BGs: BeachFrontSide, Beachside, BeachsideShop, BeachsideShop_Sunset, from the respectZ/blue-archive-viewer mirror), both teams (retreated greyed), P1 vs P2 stat rows (damage, best hit, skills, cards, phases; per-side `B.bestS`/`B.cardsS`), MVP, Rematch (`rematch`: same teams + decks via `duelStart()`) and Back to title.
+
 ## Still to do
 0. **Click ripples:** wait for Lily's reference screenshot/clip of the Blue Archive tap effect, then rebuild it in CSS. Lily is reviewing the new kits, statuses users, upgrade rules and badge list in game. Tokens: the game already has generated TEMP cards; nothing new built. Old-game characters/cards stay in `legacy_cards/` only. **Lily: don't over-test (tokens); decide if a test is worth it first.**
 1. **Android port: do NOT start until Lily explicitly says so.** Then: Capacitor project with webDir = the game folder, landscape lock, app icon, offline assets, and click-by-click steps for Windows starting from installing Android Studio (she has a Windows PC and no Android Studio yet), building the APK and putting it on her phone.
