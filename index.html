@@ -84,7 +84,7 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 .banner b{font:italic 900 42px Nunito;color:#fffbe8;text-shadow:0 0 18px #3ab8ff,0 2px 0 #0b5fb0}.banner span{background:#0e4c84;color:#fff;font:900 13px Nunito;padding:2px 24px;transform:skewX(-12deg)}
 @keyframes bn{0%{opacity:0;transform:scaleY(.2)}12%,78%{opacity:1;transform:none}100%{opacity:0}}
 .toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:8px 16px;border-radius:8px;font-weight:800;z-index:60;animation:tin 1.6s forwards;pointer-events:none;max-width:90vw;text-align:center}
-.lrfx{position:fixed;inset:0;z-index:95;pointer-events:none}.lrbk{position:absolute;inset:0;background:#07000d;animation:lrbk 2.4s ease-out both}
+.lrfx{position:fixed;inset:0;z-index:95;pointer-events:none}.lrbk{position:absolute;inset:0;background:#07000d;opacity:0}.lrfx canvas{position:absolute;inset:0;width:100%;height:100%}
 @keyframes lrbk{0%{opacity:0}8%{opacity:.95}22%{opacity:.6}30%{opacity:.92}100%{opacity:0}}
 .lrfx svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 6px #b45cff) drop-shadow(0 0 14px #5a00a8)}
 .lrfx path{stroke-dasharray:3000;stroke-dashoffset:3000;animation:lrbolt 1.9s ease-out calc(80ms + var(--i)*25ms) both}
@@ -1960,11 +1960,41 @@ function lrApply(S){let f=S.units[0];if(!f)return;
 let LRF=null;
 function lrFlash(uid,k){LRF={uid,k,t:Date.now()};setTimeout(lrFlashApply,30)}
 function lrFlashApply(){if(!LRF||Date.now()-LRF.t>1800)return;const el=app.querySelector(`.bu[data-uid="${LRF.uid}"]`);if(el&&!el.classList.contains('lrf-'+LRF.k)){el.classList.add('lrf-'+LRF.k);el.style.setProperty('--lrd',-(Date.now()-LRF.t)+'ms')}}
-function lrHinaFX(uid){if(window.__FAST)return;lrFlash(uid,'hina');setTimeout(()=>{const el=app.querySelector(`.bu[data-uid="${uid}"]`);const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};
-  const cx=r.left+r.width/2,cy=r.top+r.height/2,W=innerWidth,H=innerHeight;
-  const bolt=(a,len,w)=>{let x=cx,y=cy,d=`M${x.toFixed(0)},${y.toFixed(0)}`;const n=9;for(let i=1;i<=n;i++){const t=len*i/n;const j=(Math.random()-.5)*len*.18;x=cx+Math.cos(a)*t-Math.sin(a)*j;y=cy+Math.sin(a)*t+Math.cos(a)*j;d+=` L${x.toFixed(0)},${y.toFixed(0)}`}return d};
-  const L=Math.hypot(W,H);let paths='';for(let i=0;i<14;i++){const a=i/14*Math.PI*2+Math.random()*.3;const d=bolt(a,L*(.35+Math.random()*.4));const c=i%3?'#a24bff':'#1a0026';paths+=`<path d="${d}" stroke="${c}" stroke-width="${i%3?3+Math.random()*3:7}" style="--i:${i}"/><path d="${d}" stroke="#f1dcff" stroke-width="1.2" style="--i:${i}"/>`}
-  const o=document.createElement('div');o.className='lrfx';o.innerHTML=`<div class="lrbk"></div>${el?`<div class="lrcl" style="left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px"></div>`:''}<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" fill="none" stroke-linecap="round" stroke-linejoin="round">${paths}</svg><i class="lrcore" style="left:${cx}px;top:${cy}px"></i>`;if(el){const w=o.querySelector('.lrcl'),c=el.cloneNode(true);c.classList.remove('lrf-hina','on','tg','pk');c.removeAttribute('data-act');c.style.cssText+=`;position:absolute;left:0;top:0;margin:0;width:${el.offsetWidth}px;height:${el.offsetHeight}px;transform:scale(${r.width/el.offsetWidth});transform-origin:0 0;animation:none`;w.appendChild(c)}document.body.appendChild(o);setTimeout(()=>o.remove(),2600)},40)}
+/* Hina's Limit Release FX, drawn on a canvas after anime lightning references: sharp jagged forks that taper from the source,
+   black "black flash" cores with a purple rim + glow (some lavender-white cores), re-struck every ~100 ms instead of drawn on,
+   a one-frame inverted flash, manga focus lines, a short screen shake, and her card glowing on top of the dark. */
+function lrHinaFX(uid){if(window.__FAST)return;lrFlash(uid,'hina');setTimeout(()=>{
+ const el=app.querySelector(`.bu[data-uid="${uid}"]`);const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};
+ const W=innerWidth,H=innerHeight,dpr=Math.min(2,devicePixelRatio||1),cx=r.left+r.width/2,cy=r.top+r.height/2,L=Math.hypot(W,H);
+ const o=document.createElement('div');o.className='lrfx';o.innerHTML=`<div class="lrbk"></div><canvas></canvas>${el?`<div class="lrcl" style="left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px"></div>`:''}`;
+ if(el){const w=o.querySelector('.lrcl'),c=el.cloneNode(true);c.classList.remove('lrf-hina','on','tg','pk');c.removeAttribute('data-act');c.style.cssText+=`;position:absolute;left:0;top:0;margin:0;width:${el.offsetWidth}px;height:${el.offsetHeight}px;transform:scale(${r.width/el.offsetWidth});transform-origin:0 0;animation:none`;w.appendChild(c)}
+ document.body.appendChild(o);const cv=o.querySelector('canvas');cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);
+ const R=(a,b)=>a+Math.random()*(b-a);const K=Math.min(W,H)/700;
+ /* one bolt: a kinked path, then forks off it */
+ function bolt(x,y,a,len,w,depth,out){const pts=[[x,y]];const n=Math.max(5,Math.round(len/(28*K)));let ang=a;
+  for(let i=1;i<=n;i++){ang=a+R(-.75,.75)*(i%3?1:.4);const st=len/n*R(.6,1.4);x+=Math.cos(ang)*st;y+=Math.sin(ang)*st;pts.push([x,y])}
+  out.push({pts,w,j:pts.map(()=>R(.8,1.25))});if(depth<2){const f=depth?1+(Math.random()<.5):2+Math.floor(R(0,3));for(let k=0;k<f;k++){const i=1+Math.floor(R(1,pts.length-2));const[p,q]=[pts[i],pts[i+1]||pts[i]];const ba=Math.atan2(q[1]-p[1],q[0]-p[0])+(Math.random()<.5?-1:1)*R(.4,1.1);
+   bolt(p[0],p[1],ba,len*R(.18,.42)*(1-i/pts.length*.5),w*R(.35,.6)*(1-i/pts.length*.6),depth+1,out)}}return out}
+ function shape(b,scale){const P=b.pts,n=P.length,l=[],rr=[];for(let i=0;i<n;i++){const a=P[Math.max(0,i-1)],c=P[Math.min(n-1,i+1)];let nx=-(c[1]-a[1]),ny=c[0]-a[0];const d=Math.hypot(nx,ny)||1;nx/=d;ny/=d;
+   const t=i/(n-1),w=(b.w*Math.pow(1-t,.8)+.6)*scale*(i&&i<n-1?b.j[i]:1);l.push([P[i][0]+nx*w,P[i][1]+ny*w]);rr.push([P[i][0]-nx*w,P[i][1]-ny*w])}
+  g.beginPath();g.moveTo(l[0][0],l[0][1]);l.forEach(p=>g.lineTo(p[0],p[1]));for(let i=rr.length-1;i>=0;i--)g.lineTo(rr[i][0],rr[i][1]);g.closePath()}
+ let strike=[];function newStrike(){strike=[];const m=Math.round(R(9,14));for(let i=0;i<m;i++){const a=i/m*Math.PI*2+R(-.25,.25);bolt(cx+Math.cos(a)*10,cy+Math.sin(a)*10,a,L*R(.3,.62),R(5,11)*K,0,strike).forEach(()=>{})}
+  strike.forEach(b=>b.white=Math.random()<.18)}
+ function drawBolts(al){g.globalAlpha=al;strike.forEach(b=>{g.shadowColor='#a43cff';g.shadowBlur=26*K;g.fillStyle='#4b0a92';shape(b,2.5);g.fill();
+   g.shadowBlur=8*K;g.fillStyle='#d6a2ff';shape(b,1.7);g.fill();g.shadowBlur=0;g.fillStyle=b.white?'#fbf4ff':'#06000c';shape(b,b.white?.8:1.25);g.fill()});g.globalAlpha=1}
+ function focus(al){g.save();g.globalAlpha=al;g.fillStyle='#b77bff';for(let i=0;i<70;i++){const a=R(0,Math.PI*2),r0=R(.32,.5)*L,w=R(.004,.012);g.beginPath();g.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);
+   g.lineTo(cx+Math.cos(a-w)*L,cy+Math.sin(a-w)*L);g.lineTo(cx+Math.cos(a+w)*L,cy+Math.sin(a+w)*L);g.closePath();g.fill()}g.restore()}
+ const HITS=[0,110,230,420,640,900,1200,1500],T0=performance.now();let last=-1;const bk=o.querySelector('.lrbk');
+ function frame(now){const t=now-T0;if(t>2300){o.remove();app.style.transform='';return}
+  const h=HITS.filter(x=>x<=t).length-1;if(h!==last){last=h;newStrike()}
+  const since=t-HITS[h],life=h>=5?200:120,al=since<life?1:Math.max(0,1-(since-life)/90)*.55;
+  g.clearRect(0,0,W,H);
+  if(t<55){bk.style.background='#f3e8ff';bk.style.opacity=1}else{bk.style.background='#07000d';bk.style.opacity=t<1300?.9:Math.max(0,.9*(1-(t-1300)/900))}
+  if(t>40&&t<1000&&since<life)focus(.25*(1-t/1000));
+  if(t<1900)drawBolts(t>1500?al*Math.max(0,1-(t-1500)/400):al);
+  app.style.transform=t<520?`translate(${R(-1,1)*7*(1-t/520)}px,${R(-1,1)*7*(1-t/520)}px)`:'';
+  requestAnimationFrame(frame)}
+ requestAnimationFrame(frame)},40)}
 /* a side down to one striker that dealt no damage during its phase hits the front enemy for 1 (stops endless stalls) */
 function loneHit(S){const O=foe(S);const L=S.units.filter(u=>!u.sup);if(L.length!==1||(O.tookPh||0)>0||!O.units[0])return;log(`${UN[L[0].id].s||UN[L[0].id].n} deals 1 (last one standing).`);const pc=CUR;CUR={S,id:L[0].id,u:L[0]};try{hit(O,O.units[0],1)}finally{CUR=pc}}
 function endPhaseCleanup(S){
@@ -2966,9 +2996,9 @@ function zoneHTML(X,top){
  if(X.zone){const k=X.zone.k,sel=SEL&&SEL.t==='info'&&SEL.k==='c:'+k;return`<div class="zs"><div class="zc ${sel?'on':''}" data-act="info" data-arg="c:${k}" tabindex="0" aria-label="${esc(CD[k].n)}"><div class="art" style="${artBg('c:'+k)}">${hasArt('c:'+k)?'':`<div class="ph" style="--c:${CT.zone.c}"><b>${esc(CD[k].n)}</b></div>`}</div></div></div>`}
  if(top&&B.mode==='duel')return`<div class="zs"><div class="hcnt">${X.hand.length}<small>in hand</small></div></div>`;
  return top?'<div class="zs ghost"></div>':'<div class="zs"><div class="es"></div><div class="lab">Location</div></div>'}
-function rowHTML(X,top,prev){const n=Math.max(4,X.slots||4,X.units.length);
+function rowHTML(X,top,prev){const n=Math.max(4,X.slots||4,X.units.length,...X.units.map(u=>u.pos+1));
  const side=[...X.specials.map(s=>ssHTML(s,X)),...X.effects.map(efHTML)];while(side.length<2)side.push('<div class="es"></div>');
- return`<div class="row ${top?'top':'bot'} ${n>4?'n'+Math.min(n,6):''}">${zoneHTML(X,top)}<div class="strs">${byPos(X).map(u=>buHTML(u,X,prev)).join('')}${Array.from({length:n-X.units.length},(_,i)=>`<div class="es ${!X.units.length&&!i?'f':''}"></div>`).join('')}</div><div class="spc">${side.join('')}</div></div>`}
+ return`<div class="row ${top?'top':'bot'} ${n>4?'n'+Math.min(n,6):''}">${zoneHTML(X,top)}<div class="strs">${Array.from({length:n},(_,i)=>{const u=X.units.find(x=>x.pos===i);return u?buHTML(u,X,prev):`<div class="es ${!X.units.length&&!i?'f':''}"></div>`}).join('')}</div><div class="spc">${side.join('')}</div></div>`}
 function handHTML(S){const n=S.hand.length;if(!n||(B&&B.opening))return'';const mid=(n-1)/2,sp=n>1?Math.min(86,640/(n-1)):0,rs=n>6?1.6:3;
  return`<div class="hand">${S.hand.map((c,i)=>{const d=CD[c.k],cost=cc(S,c),off=i-mid;const sel=SEL&&SEL.t==='card'&&SEL.i===i;
   return`<div class="hc ${sel?'sel':''} ${cost>S.cost?'dim':''}" style="left:${(640+off*sp-52).toFixed(1)}px;--r:${(off*rs).toFixed(1)}deg;--y:${Math.min(16,off*off*1.8).toFixed(1)}px;z-index:${10+i};--tc:${CT[d.t].c}${HIDE.has(c.id)?';visibility:hidden':''}" data-act="card" data-arg="${i}" data-cid="${c.id}" tabindex="0" aria-label="${esc(d.n)}, cost ${cost}">
