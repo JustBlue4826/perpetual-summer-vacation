@@ -191,6 +191,15 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 .logl{position:absolute;left:690px;width:290px;top:261px;text-align:right;font:italic 800 14px Nunito;color:rgba(88,68,48,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 
 /* board cards */
+.lra{position:absolute;inset:-4px;z-index:-1;pointer-events:none;border-radius:12px;box-shadow:0 0 18px 8px rgba(175,85,255,1),0 0 56px 22px rgba(120,25,235,.75),inset 0 0 0 3px rgba(210,160,255,1);animation:lra 1.8s ease-in-out infinite}
+@keyframes lra{0%,100%{opacity:.7}50%{opacity:1}}
+.lra b{position:absolute;bottom:88%;width:12px;height:30px;border-radius:50% 50% 45% 45%;background:radial-gradient(ellipse at 50% 70%,#e7cfff,#9b4dff 45%,rgba(80,0,160,0) 75%);opacity:0;animation:lrw 2.2s ease-in infinite}
+.lra b:nth-child(1){left:8%;animation-delay:0s}.lra b:nth-child(2){left:28%;animation-delay:.7s}.lra b:nth-child(3){left:48%;animation-delay:1.3s}.lra b:nth-child(4){left:66%;animation-delay:.35s}.lra b:nth-child(5){left:84%;animation-delay:1s}.lra b:nth-child(6){left:38%;animation-delay:1.7s}
+@keyframes lrw{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:.85}100%{transform:translateY(-220%) scale(1.15);opacity:0}}
+.bu.lrh{isolation:isolate}.bu.lrh .cw{box-shadow:0 0 0 2px #b77bff,0 0 16px #8a3cff}
+.lrhp{background:linear-gradient(180deg,#1f0a38,#2a0f4a);border-radius:10px;padding:6px 8px 4px;margin:0 -4px 6px;box-shadow:0 0 0 1px #6b3fb8,0 0 14px rgba(140,60,255,.45)}.lrhp .blk{background:rgba(120,60,200,.18)}.lrhp .blk b{color:#b996f2}.lrhp p,.lrhp .fl{color:#e2d4ff}.lrhp .ty{color:#c9b2f5}
+.drp{position:fixed;z-index:46;width:88px;height:44px;margin:-22px 0 0 -44px;background:url(assets/fx/drop_purple.png) center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 0 6px rgba(150,70,255,.7))}
+.drsp{position:fixed;z-index:46;width:130px;height:65px;margin:-32px 0 0 -65px;background:url(assets/fx/drop_purple.png) center/100% 100% no-repeat;pointer-events:none}
 .bu{position:relative;flex:none;width:var(--cw);height:var(--ch);cursor:pointer;transition:transform .15s}
 .bu .art{position:absolute;inset:0;z-index:1;border-radius:6px;background:center/100% 100% no-repeat;filter:var(--frm,) drop-shadow(0 3px 3px rgba(84,62,40,.38))}
 /* character cards have the original game's white frame: an outline that follows the card shape (incl. the cut corner).
@@ -1158,7 +1167,7 @@ function shieldFX(host,txt,i){setTimeout(()=>{if(!host.isConnected)return;addTo(
 function textFX(host,txt,i){setTimeout(()=>{if(!host.isConnected)return;addTo(host,'pwf'+(/PWR|ATK/.test(txt)?'':' gry'),esc(txt))},D(i*90))}
 /* --- EX skill (player or enemy front card) --- */
 async function animEx(S,u,t){if(window.__FAST)return null;const el=elU(u.uid);if(!el)return null;
- const col=exCol(u.id),enemy=!!UN[u.id].ai;const G=ghostOf(el);G.inner.style.setProperty('--col',col);
+ const col=exCol(u.id),enemy=!!UN[u.id].ai;const G=ghostOf(el);G.drop=!!u.lrH;G.inner.style.setProperty('--col',col);
  const targets=aimEls(S,uDef(u).ex,t);const slash=UN[u.id].anim==='slash';
  const purple=!enemy&&['#8a6bff','#c26bff'].includes(col);
  if(!enemy){
@@ -1185,10 +1194,18 @@ async function animEx(S,u,t){if(window.__FAST)return null;const el=elU(u.uid);if
  if(slash){const O=foe(S);G.fe=O.units[0]&&elU(O.units[0].uid);const be=backsT(O).map(x=>elU(x.uid)).filter(Boolean);G.b1=be.length?pick(be):null}
  return G}
 /* the shot(s) of a lifted EX card. Runs after the effect is applied but before the board re-renders */
+/* Hina (released): purple water droplets like the minigame's swimsuit EX (texture from the card game's FX_TEX_Water_RGB_01a, tinted) */
+async function dropShot(a,b,ms){const dx=b.x-a.x,dy=b.y-a.y,ang=Math.atan2(dy,dx)*180/Math.PI;const N=4;const ps=[];
+ for(let i=0;i<N;i++){const o=document.createElement('div');o.className='drp';const off=(i-(N-1)/2)*14,ox=-Math.sin(ang*Math.PI/180)*off,oy=Math.cos(ang*Math.PI/180)*off,sc=.65+Math.random()*.45;
+  o.style.cssText=`left:${a.x}px;top:${a.y}px`;FXL.appendChild(o);
+  ps.push(o.animate([{transform:`translate(${ox*.3}px,${oy*.3}px) rotate(${ang}deg) scale(${sc*.4})`,opacity:0},{transform:`translate(${dx*.15+ox}px,${dy*.15+oy}px) rotate(${ang}deg) scale(${sc})`,opacity:1,offset:.15},{transform:`translate(${dx+ox*.4}px,${dy+oy*.4}px) rotate(${ang}deg) scale(${sc*1.1})`,opacity:1}],{duration:ms*(1+i*.12),delay:i*D(35),easing:'cubic-bezier(.4,0,.9,.6)',fill:'forwards'}).finished.then(()=>o.remove()))}
+ await sleep(ms*SPD);dropSplash(b,ang)}
+function dropSplash(p,ang){for(let i=0;i<3;i++){const e=document.createElement('div');e.className='drsp';e.style.cssText=`left:${p.x}px;top:${p.y}px`;FXL.appendChild(e);const a=ang+180+(i-1)*70+(Math.random()-.5)*30;
+  e.animate([{transform:`rotate(${a}deg) translateX(0) scale(.3)`,opacity:1},{transform:`rotate(${a}deg) translateX(46px) scale(1)`,opacity:.9,offset:.5},{transform:`rotate(${a}deg) translateX(70px) scale(1.15)`,opacity:0}],{duration:D(420),easing:'ease-out',fill:'forwards'}).finished.then(()=>e.remove())}}
 async function exShoot(G){if(!G)return;const{targets,col,enemy,purple}=G;const from=ctr(G.inner.getBoundingClientRect());
  if(G.slash){const fe=G.fe,b1=G.b1;
   if(fe){const c=ctr(fe.getBoundingClientRect());slashFX(c)}if(b1)await shot(from,ctr(b1.getBoundingClientRect()),col,D(360),'');else await sleep(D(300));if(fe)boom(ctr(fe.getBoundingClientRect()),col,'#fff',150);return}
- if(targets.length){await Promise.all(targets.map(e=>shot(from,ctr(e.getBoundingClientRect()),enemy?'#ffae2a':col,D(enemy?300:420),enemy?'fire':purple?'pur':'')));
+ if(targets.length){await Promise.all(targets.map(e=>G.drop?dropShot(from,ctr(e.getBoundingClientRect()),D(420)):shot(from,ctr(e.getBoundingClientRect()),enemy?'#ffae2a':col,D(enemy?300:420),enemy?'fire':purple?'pur':'')));
   targets.forEach(e=>{boom(ctr(e.getBoundingClientRect()),enemy?'#ff8a20':purple?'#c58bff':col,enemy?'#fff1b8':purple?'#ffe6ff':'#ffe1ec',enemy?190:150);e.dataset.tint=enemy||purple?'':'150deg'})}
  else{G.inner.classList.add('exg');await sleep(200)}}
 /* a skill that hits 2+ times: the card stays lifted and each hit flies and lands in turn (damage number + HP drop per hit).
@@ -1198,7 +1215,7 @@ async function seqHits(G,f0){if(!G||window.__FAST)return false;const ids=G.foeId
  FX=FX.filter(f=>!list.includes(f));const fin={};B.sides.forEach(X=>X.units.forEach(u=>fin[u.uid]=u.hp));const shown={};
  const {col,enemy,purple}=G;
  for(const f of list){const el=elU(f.uid);if(!el)continue;const from=ctr(G.inner.getBoundingClientRect()),to=ctr(el.getBoundingClientRect());
-  await shot(from,to,enemy?'#ffae2a':col,D(enemy?240:300),enemy?'fire':purple?'pur':'');
+  if(G.drop)await dropShot(from,to,D(300));else await shot(from,to,enemy?'#ffae2a':col,D(enemy?240:300),enemy?'fire':purple?'pur':'');
   boom(to,enemy?'#ff8a20':purple?'#c58bff':col,enemy?'#fff1b8':purple?'#ffe6ff':'#ffe1ec',enemy?170:140);el.dataset.tint=enemy||purple?'':'150deg';hitFX(el,f.t,0);
   const hb=el.querySelector('.hb b');if(hb&&f.c==='dmg'){const cur=shown[f.uid]??(+hb.textContent||0);const nv=Math.max(fin[f.uid]??0,cur-(Math.abs(parseInt(f.t,10))||0));shown[f.uid]=nv;hb.textContent=Math.max(0,nv)}
   await sleep(D(170))}
@@ -1347,7 +1364,7 @@ function fx(u,t,c){if(u)FX.push({uid:u.uid,t,c})}
 function heal(u,v){if(!u||v<=0||u.hp<=0)return;if(sdOn()&&sdMax()>=70)v=Math.ceil(v/2);u.hp+=v;fx(u,'+'+v,'heal')}
 function shield(u,v){if(!u||v<=0)return;u.sh+=v;fx(u,'+'+v,'shd')}
 function buff(u,v){if(!u||!v)return;u.pow+=v;fx(u,(v>0?'+':'')+v+' PWR','blk')}
-function hit(T,t,amt,o={}){if(!t||!T.units.includes(t))return 0;if(B&&B.sb&&SB&&SB.cheat.god&&T===B.sides[0])return 0;amt=Math.max(0,Math.round(amt));
+function hit(T,t,amt,o={}){if(!t||!T.units.includes(t))return 0;if(B&&B.sb&&SB&&SB.cheat.god&&T===B.sides[0])return 0;amt=Math.max(0,Math.round(amt));if(t.lrH&&amt>0)amt=Math.ceil(amt/2);
  /* Rebound / Counter react to an enemy EX or SP (CUR is the skill being used) */
  if(amt>0&&CUR&&CUR.S!==T&&!o.react){const src=CUR.u&&CUR.S.units.includes(CUR.u)?CUR.u:null;
   if(t.rbd>0){const back=Math.max(1,Math.floor(amt/2));FX.push({uid:t.uid,t:'',c:'psv'});log(`${UN[t.id].s||UN[t.id].n}'s Rebound sends ${back} back.`);if(src){const pc=CUR;CUR=null;hit(CUR===null?pc.S:pc.S,src,back,{react:1});CUR=pc}return 0}
@@ -1371,7 +1388,7 @@ function expose(u,by){if(!u)return;u.exp=1;u.expBy=B.sides.indexOf(by);fx(u,'EXP
 function giveSt(u,k,n=1,t=1){if(!u)return;const nm=UN[u.id].s||UN[u.id].n;
  if(k==='regen'){u.rg=(u.rg||0)+n;u.rgt=(u.rgt||0)+t}else if(k==='counter')u.ctr=(u.ctr||0)+n;else if(k==='rebound')u.rbd=(u.rbd||0)+t;
  else if(k==='blind')u.bld=(u.bld||0)+t;else if(k==='flame')u.flm=(u.flm||0)+t;else if(k==='showdown')u.sdn=1;
- log(`${nm}: ${{regen:'Regen',counter:'Counter',rebound:'Rebound',blind:'Blinded',flame:'Ungodly Flame',showdown:'Showdown'}[k]}`)}
+ log(`${nm}: ${{regen:'Regen',counter:'Counter',rebound:'Rebound',blind:'Blinded',flame:flN(),showdown:'Showdown'}[k]}`)}
 function chill(u,n){if(!u)return;u.chill=(u.chill||0)+n;fx(u,'CHILL','blk')}
 const debuffed=u=>!!(u.chill>0||u.exp||u.noSw);
 /* form-changing EX skills (Kisaki, Kokoro): u.form picks d.forms[form], which overrides ex/c/exf/tg/exn */
@@ -1445,8 +1462,8 @@ const UN={
   /* Dec 14: hit count depends on how many enemies there are; spread evenly (least-hit enemy first, ties random) */
   exf:(S,u)=>{const O=foe(S);const n=Math.min(4,O.units.length);if(!n)return;const times=n+1+Math.floor(Math.random()*3),got=new Map();
    for(let i=0;i<times;i++){const L=O.units.filter(x=>x.hp>0);if(!L.length)break;const lo=Math.min(...L.map(x=>got.get(x.uid)||0));
-    const t=pick(L.filter(x=>(got.get(x.uid)||0)===lo));got.set(t.uid,(got.get(t.uid)||0)+1);hit(O,t,pw(u))}},
-  ps:'While in the front row, when an enemy is knocked out: deal 1 to all enemies.',on:{foeRetreat:(S,u)=>{if(S.units[0]===u)hitAll(S,1)}}},
+    const t=pick(L.filter(x=>(got.get(x.uid)||0)===lo));got.set(t.uid,(got.get(t.uid)||0)+1);hit(O,t,pw(u));if(u.lrH&&O.units.includes(t))giveSt(t,'flame',1,1)}},
+  ps:'While in the front row, when an enemy is knocked out: deal 1 to all enemies.',on:{foeRetreat:(S,u)=>{if(S.units[0]===u&&!u.lrH)hitAll(S,1)}}},
  tpnew:{n:'Inexperienced Tea Party Officer',s:'TP Officer',jp:'ティーパーティー新人',hp:7,c:2,p:3,tags:['Trinity','TeaParty'],ex:'Recover {p} HP for a random ally.',exf:(S,u)=>heal(pick(S.units.filter(x=>x.hp<x.max))||pick(S.units),pw(u)),
   ps:'After another ally uses EX: deal 1 to a random back-row enemy.',on:{afterEx:(S,u,a)=>{if(a===u)return;const O=foe(S);const t=pick(backs(O));if(t)hit(O,t,1)}}},
  tpvet:{n:'Veteran Tea Party Officer',s:'TP Veteran',jp:'ティーパーティー古参',hp:7,c:0,p:2,tags:['Trinity','TeaParty'],ex:'Switch with a random ally, then deal {p} fixed damage to the enemy with the most HP.',
@@ -1915,7 +1932,7 @@ function startPhase(S){
  {const si=B.sides.indexOf(S);B.sides.forEach(X=>X.units.forEach((u,i)=>{if(u.exp&&u.expBy===si){u.exp=0}if(u.sdn&&i>0)u.sdn=0}))}
  [...S.units].forEach(u=>{const nm=UN[u.id].s||UN[u.id].n;
   if(u.rg>0&&u.rgt>0&&S.units.includes(u)){heal(u,u.rg);log(`${nm} recovers ${u.rg} HP (Regen).`);if(--u.rgt<=0)u.rg=0}
-  if(u.flm>0&&S.units.includes(u)){u.flm--;u.pow=Math.max(0,u.pow-1);log(`${nm} burns in the Ungodly Flame.`);hit(S,u,1)}
+  if(u.flm>0&&S.units.includes(u)){u.flm--;u.pow=Math.max(0,u.pow-1);log(`${nm} burns in the ${flN()}.`);hit(S,u,1)}
   if(u.ctr>0)u.ctr--;if(u.rbd>0)u.rbd--;
   if(u.chill>0&&S.units.includes(u)){u.chill--;log(`${UN[u.id].s||UN[u.id].n} takes Chill damage.`);hit(S,u,1)}});
  if(S.ph>1)draw(S,1);
@@ -1941,6 +1958,8 @@ function sdTick(S){if(!sdOn())return;const r=sdRound(S);if(r<50)return;
    Hina: +1/+1, black flash + purple lightning, 1 dmg and 2 Flame to every other character, all Special cooldowns at least 3, sudden death on,
    her EX no longer ends the phase this battle. Tsurugi: +5/+2 and lifesteal. Ichika: +5 HP/+15. Mika: normal + white/pink flash.
    Ein/Sof/Ohr: Malkuth takes it (swaps in if she is on the team, else replaces the sister, keeping her overheal/statuses/equipment/buffs). */
+const flN=()=>B&&B.ungodly?'Ungodly Flame':'Flame';
+const LRH_TXT={exq:"Let's get this over with. (Let me rest already!)",psn:'The strongest of humanity',ps:'All received damage is halved, and all attacks inflict 1 stack of Ungodly Flame.',psq:'Not many do you find people going to such lengths by themselves.',hush:"That's summer for you!"};
 const LR_HINA=false; /* Hina's secret: waiting for Lily's OK on the effect (preview sent Dec 20) */
 const LR_KEEP=['sh','chill','exp','expBy','rg','rgt','ctr','rbd','bld','flm','sdn','noSw','nx','powPh','eq','sub'];
 function lrApply(S){let f=S.units[0];if(!f)return;
@@ -1951,8 +1970,8 @@ function lrApply(S){let f=S.units[0];if(!f)return;
   else{const m=mkU('malkuth');const over=Math.max(0,f.hp-f.max);m.hp+=over;LR_KEEP.forEach(k=>{if(f[k]!==undefined)m[k]=f[k]});m.pow=Math.max(0,UN.malkuth.p+(f.pow-(UN[f.id].p||0)));
    S.units[0]=m;log(`${UN[f.id].s} gives way. Malkuth takes the Limit Release!`);fx(m,'MALKUTH','heal');f=m}
   up(10,10);others();lrFlash(f.uid,'dk');return}
- if(f.id==='hina'&&LR_HINA){up(1,1);others();f.lrH=1;B.sdForce=1;B.sdOff=Math.max(B.sdOff||0,50-S.ph);
-  const O=foe(S);[...O.units].forEach(u=>{hit(O,u,1,{ign:1});if(O.units.includes(u))giveSt(u,'flame',1,2)});
+ if(f.id==='hina'&&LR_HINA){up(1,1);f.lrH=1;B.ungodly=1;B.sdForce=1;B.sdOff=Math.max(B.sdOff||0,50-S.ph);
+  B.sides.forEach(X=>[...X.units].forEach(u=>{if(u===f)return;hit(X,u,1,{ign:1});if(X.units.includes(u))giveSt(u,'flame',1,2)}));
   B.sides.forEach(X=>X.specials.forEach(sp=>{if(sp.cd<3)sp.cd=3}));log('Hina releases her limit. The sky goes dark.');lrHinaFX(f.uid);return}
  if(f.id==='tsurugi'){up(5,2);f.lrT=1;others();lrFlash(f.uid,'red');return}
  if(f.id==='ichika'){up(5,15);others();lrFlash(f.uid,'red');return}
@@ -2969,13 +2988,13 @@ function exPreview(S,u){const O=foe(S),d=UN[u.id],ex=d.ex||'',v=pw(u)*(/twice/i.
  else if(/^Deal \{p\} to ALL enemies/i.test(ex))O.units.forEach(t=>r[t.uid]=v);
  else if(/^Deal \{p\} to every enemy in the back row/i.test(ex))backs(O).forEach(t=>r[t.uid]=v);
  return r}
-function stChips(u){const d=UN[u.id];const L=[];if(u.rg>0)L.push(`REGEN ${u.rg} (${u.rgt})`);if(u.ctr>0)L.push('COUNTER '+(['','I','II','III','IV','V'][u.ctr]||u.ctr));if(u.rbd>0)L.push('REBOUND');if(u.bld>0)L.push('BLINDED');if(u.flm>0)L.push(`FLAME (${u.flm})`);if(u.sdn)L.push('SHOWDOWN');if(u.chill>0)L.push('CHILL '+u.chill);if(u.exp)L.push('EXPOSED');if(u.nx)L.push('+'+u.nx+' NEXT EX');if(u.exRed)L.push('EX -'+u.exRed+' COST');const b=d.badge&&d.badge(u);if(b)L.push(b);return L}
+function stChips(u){const d=UN[u.id];const L=[];if(u.rg>0)L.push(`REGEN ${u.rg} (${u.rgt})`);if(u.ctr>0)L.push('COUNTER '+(['','I','II','III','IV','V'][u.ctr]||u.ctr));if(u.rbd>0)L.push('REBOUND');if(u.bld>0)L.push('BLINDED');if(u.flm>0)L.push(`${flN().toUpperCase()} (${u.flm})`);if(u.sdn)L.push('SHOWDOWN');if(u.chill>0)L.push('CHILL '+u.chill);if(u.exp)L.push('EXPOSED');if(u.nx)L.push('+'+u.nx+' NEXT EX');if(u.exRed)L.push('EX -'+u.exRed+' COST');const b=d.badge&&d.badge(u);if(b)L.push(b);return L}
 function buHTML(u,S,prev){const d=UN[u.id];const mine=S===me();
  const tg=validTarget(u),pk=picked('u',u.uid),sel=SEL&&SEL.t==='unit'&&SEL.uid===u.uid;
  let it='';if(d.ai&&B.mode==='run'){const x=intentOf(S,u);if(x)it=`<div class="bint ${x[1]}">${x[0]}</div>`}
  const pv=prev[u.uid];
  const fr=S.units[0]===u;
- return`<div class="bu ${fr?'f':''} ${mine?'':'en'} ${mine&&B.pickFront&&!B.dealing&&!B.opening&&!B.sfx?'pfh':''} ${tg?'tg':''} ${pk?'pk':''} ${sel?'on':''} ${u.hp<=Math.ceil(u.max/4)?'low':''}" data-act="unit" data-arg="${u.uid}" data-uid="${u.uid}" tabindex="0" aria-label="${esc(d.n)}, HP ${u.hp}${S.units[0]===u?', front':''}">
+ return`<div class="bu ${u.lrH?'lrh':''} ${fr?'f':''} ${mine?'':'en'} ${mine&&B.pickFront&&!B.dealing&&!B.opening&&!B.sfx?'pfh':''} ${tg?'tg':''} ${pk?'pk':''} ${sel?'on':''} ${u.hp<=Math.ceil(u.max/4)?'low':''}" data-act="unit" data-arg="${u.uid}" data-uid="${u.uid}" tabindex="0" aria-label="${esc(d.n)}, HP ${u.hp}${S.units[0]===u?', front':''}">${u.lrH?'<i class="lra"><b></b><b></b><b></b><b></b><b></b><b></b></i>':''}
  <div class="art ua" style="${artBg('u:'+u.id)}">${hasArt('u:'+u.id)?'':phHTML(u.id)}</div>
  <div class="hb ${mine?'me':'en'}">${ico(mine?'heart':'skull')}<b>${u.hp}</b></div>
  ${u.sh>0?`<div class="sb">${ico('shield')}<b>${u.sh}</b></div>`:''}
@@ -3015,18 +3034,20 @@ function panelHTML(S,O){
   <div class="ty">${ico(TYPE_IC[d.t])}${TYPE_NM[d.t]}${c.disp?' · Disposable':''}</div><p>${esc(d.x)}${d.dmg?` <b class="now">(now ${d.dmg(c)})</b>`:''}</p>${flP(cFl(c.k))}${d.club?`<div class="tags">#${esc(tagN(d.club))}</div>`:''}`)}
  if(SEL.t==='unit'){const u=[...S.units,...O.units].find(x=>x.uid===SEL.uid);if(!u)return'';const d=uDef(u),mine=S.units.includes(u);
   const cost=d.c==null?null:mine?exCost(S,u):d.c;const ex=(d.ex||'').replace('{p}',pw(u)).replace(/\{h(\d+)\}/g,(_,n)=>hv(u,+n));
-  const K={...(SKN[u.id]||{}),exn:exName(u)};
-  return dpHTML(d.n,d.jp||'',`<div class="blk"><span class="hx">${ico(typeOf(ex)==='Attack Type'?'bolt':'star')}</span><div><b>${esc(K.exn||'EX Skill')}</b><div class="chips">${cost!=null?`<span class="cp co">${ico('coin')}${cost}</span>`:''}<span class="cp pw">${ico('flame')}${pw(u)}</span></div></div></div>
-  <div class="ty">${ico('bolt')}${typeOf(ex)}</div><p>${esc(ex)}</p>${flP(K.fl)}
-  ${d.ps?`<div class="blk"><span class="hx">${ico('heartp')}</span><div><b>${esc(K.psn||'Passive')}</b></div></div><p>${esc(psTxt(d,pw(u)))}</p>`:''}
+  const K={...(SKN[u.id]||{}),exn:exName(u)};const XS=[S,O].find(X=>X.units.includes(u));const hush=!u.lrH&&XS&&XS.units.some(x=>x.lrH);
+  const exB=u.lrH?flP(LRH_TXT.exq):hush?flP(LRH_TXT.hush):`<p>${esc(ex)}</p>${flP(K.fl)}`;
+  const psB=u.lrH?`<div class="blk"><span class="hx">${ico('heartp')}</span><div><b>${esc(LRH_TXT.psn)}</b></div></div><p>${esc(LRH_TXT.ps)}</p>${flP(LRH_TXT.psq)}`:hush?'':d.ps?`<div class="blk"><span class="hx">${ico('heartp')}</span><div><b>${esc(K.psn||'Passive')}</b></div></div><p>${esc(psTxt(d,pw(u)))}</p>`:'';
+  return dpHTML(d.n,d.jp||'',`<div class="${u.lrH?'lrhp':''}"><div class="blk"><span class="hx">${ico(typeOf(ex)==='Attack Type'?'bolt':'star')}</span><div><b>${esc(K.exn||'EX Skill')}</b><div class="chips">${cost!=null?`<span class="cp co">${ico('coin')}${cost}</span>`:''}<span class="cp pw">${ico('flame')}${pw(u)}</span></div></div></div>
+  <div class="ty">${ico('bolt')}${typeOf(ex)}</div>${exB}
+  ${psB}</div>
   <p class="fl">HP ${u.hp}/${u.max}${u.sh?' · Shield '+u.sh:''}${S.units[0]===u||O.units[0]===u?' · Front row':''}${u.sup?' · Support':''}${u.noSw?' · Can\'t switch this phase':''}</p>${stChips(u).length?`<p class="fl">${stChips(u).map(esc).join(' · ')}</p>`:''}
   ${u.eq.length?`<p><b>Equipped:</b> ${u.eq.map(e=>esc(CD[e.k].n)+' ('+e.dur+')').join(', ')}</p>`:''}
   <div class="tags">${esc(tagLine(d))}</div>`)}
  if(SEL.t==='sp'){const s=[...S.specials,...O.specials].find(x=>x.uid===SEL.uid);if(!s)return'';const d=UN[s.id];
-  const K=SKN[s.id]||{};
+  const K=SKN[s.id]||{};const XS=[S,O].find(X=>X.specials.includes(s));const hush=XS&&XS.units.some(x=>x.lrH);
   return dpHTML(d.n,d.jp||'',`<div class="blk"><span class="hx">${ico('star')}</span><div><b>${esc(K.exn||'SP Skill')}</b><div class="chips">${d.c!=null?`<span class="cp co">${ico('coin')}${d.c}</span>`:''}<span class="cp cd">${ico('hourglass')}${s.cd>0?s.cd+' left':'Ready'}</span></div></div></div>
-  <div class="ty">${ico('star')}Special · cooldown ${d.cd}</div><p>${esc((d.ex||'').replace('{p}',s.pow))}</p>${flP(K.fl)}
-  ${d.ps?`<div class="blk"><span class="hx">${ico('heartp')}</span><div><b>${esc(K.psn||'Passive')}</b></div></div><p>${esc(psTxt(d,d.p))}</p>`:''}
+  <div class="ty">${ico('star')}Special · cooldown ${d.cd}</div>${hush?flP(LRH_TXT.hush):`<p>${esc((d.ex||'').replace('{p}',s.pow))}</p>${flP(K.fl)}`}
+  ${!hush&&d.ps?`<div class="blk"><span class="hx">${ico('heartp')}</span><div><b>${esc(K.psn||'Passive')}</b></div></div><p>${esc(psTxt(d,d.p))}</p>`:''}
   <div class="tags">${esc(tagLine(d))}</div>`)}
  if(SEL.t==='info')return dpHTML(SEL.n,'',`<p>${esc(SEL.x)}</p>`);
  return''}
