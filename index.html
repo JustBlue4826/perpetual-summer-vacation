@@ -485,6 +485,7 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 .tbt.dkb{background:linear-gradient(180deg,#5fd6f2,#22a9d6);color:#fff;text-shadow:0 1px 0 rgba(10,60,90,.4)}
 .tbt.swp{width:240px;height:46px;border-radius:26px;transform:none;background:linear-gradient(180deg,#fffaf0,#f1e6cf);color:#5a4a2c;font-size:22px}
 .tbt.twr2{background:linear-gradient(180deg,#8f7bf0,#5b48c9);color:#fff;text-shadow:0 1px 0 rgba(30,10,80,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.tbt.dul{background:linear-gradient(180deg,#ff8fb4,#e0507f);color:#fff;text-shadow:0 1px 0 rgba(90,10,40,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.tbt.dul small{font:800 13px Nunito;opacity:.9;margin-top:3px}
 .tbt.twr2 small{font:800 13px Nunito;opacity:.9;margin-top:3px}
 .twbd{position:absolute;left:50%;bottom:24px;translate:-50% 0;background:#5b48c9;color:#fff;font:900 11px Nunito;padding:1px 6px;border-radius:8px;white-space:nowrap;z-index:2}
 .twr{position:absolute;left:0;right:0;top:206px;display:flex;justify-content:center;gap:34px}
@@ -1065,7 +1066,7 @@ const $=s=>document.querySelector(s);
 const rnd=n=>Math.floor(Math.random()*n);
 const pick=a=>a.length?a[rnd(a.length)]:null;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-let SPD=1;try{const v=+localStorage.getItem('acnsv2_spd');SPD=v===2||v===3?v:1}catch(e){}
+let SVUP=null;let SPD=1;try{const v=+localStorage.getItem('acnsv2_spd');SPD=v===2||v===3?v:1}catch(e){}
 const sleep=ms=>new Promise(r=>setTimeout(r,window.__FAST?0:ms/SPD));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bt=(label,act,arg='',cls='',dis=false)=>`<button class="btn ${cls}" data-act="${act}" data-arg="${esc(arg)}" ${dis?'disabled':''}><span>${label}</span></button>`;
@@ -2370,10 +2371,11 @@ function renderTitle(){const has=!!loadSave();const L=albumList();const pages=Ma
  <div class="tbtc"><button class="tbt new" data-act="newRun">New</button>
  <button class="tbt cont" data-act="cont" ${has?'':'disabled'}>Continue</button>
  <button class="tbt twr2" data-act="tower"><span>Infinite Tower</span><small>${loadTower()?`Climbing · Floor ${loadTower().tw.floor}`:(META.tower&&META.tower.best)?`Best: Floor ${META.tower.best}`:''}</small></button>
+ <button class="tbt dul" data-act="duel"><span>Duels</span><small>2P · Local</small></button>
  <button class="tbt tut" data-act="tutorial"><span>Tutorial</span>${META.tutDone?'':'<small>Start here if you are new</small>'}</button>
  <button class="tbt dkb" data-act="dkopen">Deck Builder</button>
  <button class="tbt swp" data-act="sweep" ${swOk?'':'disabled'} title="${(META.best||0)>0?(swOk?'Collect your best clear again':'Already swept today'):'Clear a run first'}">Sweep</button></div>
- <div class="tlinks"><button data-act="sbopen">Sandbox</button><button data-act="duel">Duel (2 players)</button><button data-act="art">Card Art</button></div>
+ <div class="tlinks"><button data-act="sbopen">Sandbox</button><button data-act="svdl">Download Save</button><button data-act="svul">Upload Save</button><button data-act="art">Card Art</button></div>
  <div class="tfoot">Fan-made recreation · damage numbers are estimates</div></div>`}
 /* ---- badges: paid ones are claimed for pamphlets, the rest are just collected ---- */
 const ACHC=[['ms','Milestones'],['ch','Challenges'],['cr','Characters'],['tw','Tower'],['bd','Badges']];
@@ -3157,6 +3159,13 @@ const A={
  dkedit2:id=>{if(!DK)return;const d=decks().find(x=>x.id===id);if(!d)return;DK.pick=false;DK.ed=newEd(d);DK.ed.dirty=false;
   if(DK.ctx==='duel'||DUEL){const bn=[...d.st,...d.sp].filter(banned);if(bn.length){toast(`Banned students removed: ${bn.map(i=>UN[i].s||UN[i].n).join(', ')}`);DK.ed.st=DK.ed.st.filter(i=>!banned(i));DK.ed.sp=DK.ed.sp.filter(i=>!banned(i));DK.ed.dirty=true}}
   DK.tab=DK.tab||'st';DK.ft=DK.ft||'all';SCREEN='deckedit';render()},
+ svdl:()=>{const data={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('acnsv2_'))data[k]=localStorage.getItem(k)}}catch(e){}
+  const f=JSON.stringify({app:'perpetual-summer-vacation',v:1,at:new Date().toISOString(),data}),d=new Date(),nm=`PSV-save-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+  const blob=new Blob([f],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('Save downloaded')},
+ svul:()=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>{const f=i.files&&i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let o;try{o=JSON.parse(r.result)}catch(e){o=null}
+   if(!o||o.app!=='perpetual-summer-vacation'||!o.data||typeof o.data!=='object'||!Object.keys(o.data).every(k=>k.startsWith('acnsv2_')&&typeof o.data[k]==='string')){modal(`<div class="ttl">That's not a save file</div><p>Pick a file made with Download Save.</p><div class="row2">${bt('OK','close','','y')}</div>`);return}
+   SVUP=o;modal(`<div class="ttl">Load this save?</div><p>Saved ${esc(new Date(o.at).toLocaleString())}. It replaces everything on this device: progress, decks, badges and any run in progress. This can't be undone, so download your current save first if you want to keep it.</p><div class="row2">${bt('Load save','svulGo','','r')}${bt('Cancel','close','','y')}</div>`)};r.readAsText(f)};i.click()},
+ svulGo:()=>{const o=SVUP;if(!o)return;try{const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('acnsv2_'))old.push(k)}old.forEach(k=>localStorage.removeItem(k));Object.entries(o.data).forEach(([k,v])=>localStorage.setItem(k,v))}catch(e){toast('Could not load the save');return}location.reload()},
  dkdel2:id=>{const d=decks().find(x=>x.id===id);if(!d)return;modal(`<div class="ttl">Delete "${esc(d.name)}"?</div><p>This can't be undone.</p><div class="row2">${bt('Delete','dkdel2Go',id,'r')}${bt('Cancel','close','','y')}</div>`)},
  dkdel2Go:id=>{closeModal();META.decks=decks().filter(x=>x.id!==id);saveMeta();if(DK&&DK.ed&&DK.ed.id===id){DK.ed.id=null;DK.ed.dirty=true}if(DK&&DK.ed&&DK.ed.src===id)DK.ed.src=null;
   toast('Deck deleted');if(DK&&DK.pick&&!decks().length){DK.pick=false;SCREEN='deckedit'}render()},
