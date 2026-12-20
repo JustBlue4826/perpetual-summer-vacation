@@ -84,14 +84,14 @@
     E.endPhase();
     return acts;
   }
-  async function duel(p1, p2) {
+  async function duel(p1, p2, opts = {}) {
     window.__FAST = 1;
     const a = E.mkSide('Player 1', true, p1.st.map(i => E.mkU(i)), p1.sp, p1.cards), b = E.mkSide('Player 2', true, p2.st.map(i => E.mkU(i)), p2.sp, p2.cards);
     E.startBattle('duel', a, b); E.setPASS(false);
     const info = { phases: 0, maxActs: 0, burst: [0, 0], loops: [] };
     let hp0;
     const tot = S => S.units.filter(u => !u.sup).reduce((x, u) => x + u.hp, 0);
-    for (let ph = 0; ph < 80 && !B().over; ph++) {
+    for (let ph = 0; ph < (opts.cap || 260) && !B().over; ph++) {
       E.setPASS(false);
       const S = E.me(), O = E.foe(S), i = B().sides.indexOf(S);
       hp0 = tot(O); const log = [];
@@ -116,7 +116,7 @@
       let sides = [randTeam(fx[0]), randTeam(fx[1])], flip = false;
       if (opts.seat === 'rand' && Math.random() < .5) { sides = [sides[1], sides[0]]; flip = true; }
       let r;
-      try { r = await duel(sides[0], sides[1]); } catch (e) { st.err = (st.err || 0) + 1; st.lastErr = String(e && e.stack || e).slice(0, 300); continue; }
+      try { r = await duel(sides[0], sides[1], opts); } catch (e) { st.err = (st.err || 0) + 1; st.lastErr = String(e && e.stack || e).slice(0, 300); continue; }
       st.games++; st.len.push(r.phases);
       if (r.winner < 0) { st.draws++; if (r.left) (st.drawLeft = st.drawLeft || []).push(r.left.join(' VS ')); continue; }
       if (r.winner === 0) st.p1++;

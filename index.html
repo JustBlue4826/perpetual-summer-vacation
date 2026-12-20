@@ -84,11 +84,30 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 .banner b{font:italic 900 42px Nunito;color:#fffbe8;text-shadow:0 0 18px #3ab8ff,0 2px 0 #0b5fb0}.banner span{background:#0e4c84;color:#fff;font:900 13px Nunito;padding:2px 24px;transform:skewX(-12deg)}
 @keyframes bn{0%{opacity:0;transform:scaleY(.2)}12%,78%{opacity:1;transform:none}100%{opacity:0}}
 .toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:8px 16px;border-radius:8px;font-weight:800;z-index:60;animation:tin 1.6s forwards;pointer-events:none;max-width:90vw;text-align:center}
+.lrfx{position:fixed;inset:0;z-index:95;pointer-events:none}.lrbk{position:absolute;inset:0;background:#07000d;animation:lrbk 2.4s ease-out both}
+@keyframes lrbk{0%{opacity:0}8%{opacity:.95}22%{opacity:.6}30%{opacity:.92}100%{opacity:0}}
+.lrfx svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 6px #b45cff) drop-shadow(0 0 14px #5a00a8)}
+.lrfx path{stroke-dasharray:3000;stroke-dashoffset:3000;animation:lrbolt 1.9s ease-out calc(80ms + var(--i)*25ms) both}
+@keyframes lrbolt{0%{stroke-dashoffset:3000;opacity:1}25%{stroke-dashoffset:0;opacity:1}40%{opacity:.3}50%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.lrcl{position:absolute;pointer-events:none;animation:lrcl 2.2s ease-out both}.lrcl>*{pointer-events:none}
+@keyframes lrcl{0%{filter:brightness(1);opacity:1}12%{filter:brightness(.35) saturate(1.6) drop-shadow(0 0 10px #c27bff) drop-shadow(0 0 26px #7a00ff)}45%{filter:brightness(.55) drop-shadow(0 0 16px #c27bff) drop-shadow(0 0 34px #4b0090)}85%{opacity:1}100%{opacity:0;filter:none}}
+.lrcore{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:radial-gradient(#fff,#c27bff 40%,rgba(80,0,140,0) 70%);animation:lrcore 1.6s ease-out both}
+@keyframes lrcore{0%{transform:scale(.2);opacity:0}15%{transform:scale(5);opacity:.75}100%{transform:scale(9);opacity:0}}
+.bu.lrf-red,.bu.lrf-dk,.bu.lrf-pink,.bu.lrf-hina{animation-delay:var(--lrd,0ms)!important}
+.bu.lrf-red .cf,.bu.lrf-red>div:first-child{animation:lrred 1.6s ease-out var(--lrd,0ms) both}
+.bu.lrf-red{animation:lrred 1.6s ease-out both}@keyframes lrred{0%{filter:none}15%{filter:brightness(.25) sepia(1) saturate(9) hue-rotate(-40deg) drop-shadow(0 0 14px #ff1a1a)}35%{filter:brightness(.5) drop-shadow(0 0 18px #000)}55%{filter:brightness(.3) sepia(1) saturate(9) hue-rotate(-40deg) drop-shadow(0 0 16px #ff2020)}100%{filter:none}}
+.bu.lrf-dk{animation:lrdk 1.6s ease-out both}@keyframes lrdk{0%{filter:none}20%{filter:brightness(.3) drop-shadow(0 0 16px #e8e8ff)}50%{filter:brightness(1.6) drop-shadow(0 0 20px #fff)}100%{filter:none}}
+.bu.lrf-pink{animation:lrpk 1.6s ease-out both}@keyframes lrpk{0%{filter:none}20%{filter:brightness(2.2) drop-shadow(0 0 18px #fff)}45%{filter:brightness(1.3) sepia(.6) hue-rotate(290deg) saturate(3) drop-shadow(0 0 20px #ff8fd0)}100%{filter:none}}
+.bu.lrf-hina{animation:lrhi 2.2s ease-out both}@keyframes lrhi{0%{filter:none}10%{filter:brightness(.15) drop-shadow(0 0 22px #a24bff)}40%{filter:brightness(.4) saturate(2) hue-rotate(230deg) drop-shadow(0 0 24px #6b00d6)}100%{filter:none}}
+#sdl{position:fixed;inset:0;z-index:30;pointer-events:none}#sdl i{position:absolute;inset:0;opacity:0;transition:opacity 4s ease;mix-blend-mode:multiply}
+#sdl .sdsun{background:linear-gradient(180deg,rgba(255,150,90,.55),rgba(255,190,120,.35) 55%,rgba(200,110,140,.45))}#sdl .sdngt{background:linear-gradient(180deg,rgba(30,40,110,.75),rgba(50,60,130,.6) 60%,rgba(20,25,70,.7))}
+#sdl.s1 .sdsun{opacity:1}#sdl.s2 .sdsun{opacity:.35}#sdl.s2 .sdngt{opacity:1}
 @keyframes tin{0%{opacity:0;transform:translate(-50%,-8px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 </style>
 <div id="safe"></div>
 <div id="rot" role="alert"><div class="ph"></div><b>Turn your device sideways</b><div>Perpetual Summer Vacation is played in landscape.</div></div>
 <div id="app"></div>
+<div id="sdl" aria-hidden="true"><i class="sdsun"></i><i class="sdngt"></i></div>
 <div id="modal"></div>
 
 <style>
@@ -555,6 +574,11 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 .sbul{max-height:430px;overflow-y:auto;margin:8px 0;display:flex;flex-direction:column;gap:6px;text-align:left}.sbul h4{margin:6px 0 0;font:900 16px Nunito;color:#1f6c80}
 .sbu{display:flex;align-items:center;gap:12px;padding:6px 10px;border:0;border-radius:8px;background:#eef3f6;cursor:pointer;text-align:left;color:#23435a}
 .sbu>i{width:36px;height:53px;border-radius:5px;background:#d6dee4 center/100% 100% no-repeat;flex:none}.sbu span{display:flex;flex-direction:column}.sbu b{font:900 15px Nunito}.sbu small{font:700 12.5px Nunito;color:#5d7686}
+.sbrw{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:8px;background:#eef3f6;font:800 15px Nunito;color:#33505e}.sbrw>span{flex:1;text-align:left}.sbrw label{display:flex;align-items:center;gap:6px;font-size:13px}
+.sbrw input,.sbf input{width:64px;height:32px;border:2px solid #c6d7e0;border-radius:7px;text-align:center;font:900 17px Nunito;color:#1f6c80;background:#fff}.sbrw .btn{min-width:90px;height:34px}
+.sbcf{max-height:400px;overflow-y:auto;display:flex;flex-wrap:wrap;gap:14px 12px;padding:12px 10px;margin:6px 0;justify-content:center}.sbh{margin:4px 0 0;font:700 14px Nunito;color:#5b6b82}
+.sbinf{display:flex;gap:16px;align-items:flex-start;text-align:left;margin:10px 0}.sbinf p{margin:0 0 8px}
+.sbcf .cvn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#ffe14d;color:#3a3110;font:900 18px/34px Nunito;text-align:center;z-index:6}
 .sbf{display:flex;flex-direction:column;gap:6px;margin:10px 0}
 .sbf div{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:8px;background:#eef3f6;font:800 16px Nunito;color:#33505e}
 .sbf span{flex:1;text-align:left}.sbf b{min-width:44px;text-align:center;font:900 18px Nunito;color:#1f6c80}
@@ -1320,15 +1344,15 @@ function log(t){if(B){B.logN=(B.logN||0)+1;B.log.push({t,ph:B.sides&&B.sides[B.a
 const logT=x=>typeof x==='string'?x:x.t;
 function fx(u,t,c){if(u)FX.push({uid:u.uid,t,c})}
 /* heals from skills and cards can go past max HP (overheal); rest stops and recalls still stop at max */
-function heal(u,v){if(!u||v<=0||u.hp<=0)return;u.hp+=v;fx(u,'+'+v,'heal')}
+function heal(u,v){if(!u||v<=0||u.hp<=0)return;if(sdOn()&&sdMax()>=70)v=Math.ceil(v/2);u.hp+=v;fx(u,'+'+v,'heal')}
 function shield(u,v){if(!u||v<=0)return;u.sh+=v;fx(u,'+'+v,'shd')}
 function buff(u,v){if(!u||!v)return;u.pow+=v;fx(u,(v>0?'+':'')+v+' PWR','blk')}
 function hit(T,t,amt,o={}){if(!t||!T.units.includes(t))return 0;if(B&&B.sb&&SB&&SB.cheat.god&&T===B.sides[0])return 0;amt=Math.max(0,Math.round(amt));
  /* Rebound / Counter react to an enemy EX or SP (CUR is the skill being used) */
  if(amt>0&&CUR&&CUR.S!==T&&!o.react){const src=CUR.u&&CUR.S.units.includes(CUR.u)?CUR.u:null;
   if(t.rbd>0){const back=Math.max(1,Math.floor(amt/2));FX.push({uid:t.uid,t:'',c:'psv'});log(`${UN[t.id].s||UN[t.id].n}'s Rebound sends ${back} back.`);if(src){const pc=CUR;CUR=null;hit(CUR===null?pc.S:pc.S,src,back,{react:1});CUR=pc}return 0}
-  if(t.ctr>0&&Math.random()<.2*t.ctr){FX.push({uid:t.uid,t:'',c:'psv'});log(`${UN[t.id].s||UN[t.id].n} dodges and counters!`);if(src){const pc=CUR;CUR=null;hit(pc.S,src,pw(t),{react:1});CUR=pc}return 0}}if(amt>0&&t.exp)amt+=1;if(amt>0&&CUR&&CUR.S!==T&&CUR.S.human&&B&&B.cs){csOf(CUR.S,CUR.id).dmg+=amt;B.best=Math.max(B.best||0,amt);const si=B.sides.indexOf(CUR.S);if(si>=0){B.bestS=B.bestS||[0,0];B.bestS[si]=Math.max(B.bestS[si],amt)}}if(amt>0&&B&&B.sides.includes(T)){const A=foe(T);A.hitN=(A.hitN||0)+1;emit(A,'dealtHit')}let a=0;if(!o.ign){a=Math.min(t.sh,amt);t.sh-=a}const l=amt-a;
- if(l>0){t.hp-=l;fx(t,'-'+l,'dmg');const d=UN[t.id];if(d.on&&d.on.damaged)psv(t,()=>d.on.damaged(T,t,l));if(T.units.includes(t))emit(T,'allyDamaged',t)}else fx(t,'BLOCK','blk');
+  if(t.ctr>0&&Math.random()<.2*t.ctr){FX.push({uid:t.uid,t:'',c:'psv'});log(`${UN[t.id].s||UN[t.id].n} dodges and counters!`);if(src){const pc=CUR;CUR=null;hit(pc.S,src,pw(t),{react:1});CUR=pc}return 0}}if(amt>0&&t.exp)amt+=1;if(amt>0&&CUR&&CUR.S!==T&&CUR.S.human&&B&&B.cs){csOf(CUR.S,CUR.id).dmg+=amt;B.best=Math.max(B.best||0,amt);const si=B.sides.indexOf(CUR.S);if(si>=0){B.bestS=B.bestS||[0,0];B.bestS[si]=Math.max(B.bestS[si],amt)}}if(amt>0&&B&&B.sides.includes(T)){const A=foe(T);A.hitN=(A.hitN||0)+1;T.tookPh=(T.tookPh||0)+amt;emit(A,'dealtHit')}let a=0;if(!o.ign){a=Math.min(t.sh,amt);t.sh-=a}const l=amt-a;
+ if(l>0){t.hp-=l;fx(t,'-'+l,'dmg');if(CUR&&CUR.u&&CUR.u.lrT&&CUR.S!==T&&CUR.S.units.includes(CUR.u))heal(CUR.u,l);const d=UN[t.id];if(d.on&&d.on.damaged)psv(t,()=>d.on.damaged(T,t,l));if(T.units.includes(t))emit(T,'allyDamaged',t)}else fx(t,'BLOCK','blk');
  if(t.hp<=0&&T.units.includes(t))retreat(T,t,true);return l}
 const hitRnd=(S,v,o)=>{const O=foe(S);return hit(O,pick(O.units),v,o)};
 const hitFront=(S,v,o)=>{const O=foe(S);return hit(O,O.units[0],v,o)};
@@ -1345,10 +1369,10 @@ function expose(u,by){if(!u)return;u.exp=1;u.expBy=B.sides.indexOf(by);fx(u,'EXP
    Rebound t (enemy skills are nullified, half comes back), Blinded t (no EX until its side's phase ends), Ungodly Flame t
    (1 damage and -1 power at its side's phase start), Showdown (while it is in front, the other side can't switch) */
 function giveSt(u,k,n=1,t=1){if(!u)return;const nm=UN[u.id].s||UN[u.id].n;
- if(k==='regen'){u.rg=(u.rg||0)+n;u.rgt=Math.max(u.rgt||0,t)}else if(k==='counter')u.ctr=(u.ctr||0)+n;else if(k==='rebound')u.rbd=Math.max(u.rbd||0,t);
- else if(k==='blind')u.bld=Math.max(u.bld||0,t);else if(k==='flame')u.flm=Math.max(u.flm||0,t);else if(k==='showdown')u.sdn=1;
+ if(k==='regen'){u.rg=(u.rg||0)+n;u.rgt=(u.rgt||0)+t}else if(k==='counter')u.ctr=(u.ctr||0)+n;else if(k==='rebound')u.rbd=(u.rbd||0)+t;
+ else if(k==='blind')u.bld=(u.bld||0)+t;else if(k==='flame')u.flm=(u.flm||0)+t;else if(k==='showdown')u.sdn=1;
  log(`${nm}: ${{regen:'Regen',counter:'Counter',rebound:'Rebound',blind:'Blinded',flame:'Ungodly Flame',showdown:'Showdown'}[k]}`)}
-function chill(u,n){if(!u)return;u.chill=Math.max(u.chill||0,n);fx(u,'CHILL','blk')}
+function chill(u,n){if(!u)return;u.chill=(u.chill||0)+n;fx(u,'CHILL','blk')}
 const debuffed=u=>!!(u.chill>0||u.exp||u.noSw);
 /* form-changing EX skills (Kisaki, Kokoro): u.form picks d.forms[form], which overrides ex/c/exf/tg/exn */
 const uDef=u=>{const d=UN[u.id];return d.forms&&u.form&&d.forms[u.form]?{...d,...d.forms[u.form]}:d};
@@ -1580,9 +1604,9 @@ const UN={
  hammock:{n:'Hammock',s:'Hammock',hp:5,c:0,p:0,tags:['Hyakkiyako'],lock:()=>true,ex:'Kikyou is napping. (No EX Skill.)',exf:()=>{},ps:'While it stands, your strikers get +1 EX power every phase.'},
  /* ---- Decagrammaton (run enemies, also playable in Duel) ---- */
  malkuth:{n:'Malkuth',s:'Malkuth',jp:'マルクト',hp:22,c:6,p:4,ai:'all',tags:['Decagrammaton'],ex:'Deal {p} to the front enemy and 1 to every other enemy.',
-  exf:(S,u)=>{const m=mkMul(u),d=n=>Math.round(n*m);if(u.hp<u.max/2)hitFront(S,d(1));else{hitFront(S,d(pw(u)));hitBacks(S,d(1))}mkRecoil(S,u)},
-  intent:(S,u)=>{const m=mkMul(u),d=n=>Math.round(n*m);return u.hp<u.max/2?['ATK '+d(1),'']:['ATK '+d(pw(u))+' +'+d(1),'']},
-  ps:'Adaptation: while below 50% HP, her EX Skill only deals 1 to the front enemy, and she recovers 6 HP at the start of each of her phases. Overflow: for every full 100% of max HP she has above 100%, she deals 50% more damage (up to +300%). Recoil: after her EX Skill, she takes damage equal to 10% of her current HP (rounded up, ignores shield).',on:{start:(S,u)=>{if(u.hp<u.max/2)heal(u,6)}}},
+  exf:(S,u)=>{const m=mkMul(u),d=n=>Math.round(n*m);if(u.hp<11)hitFront(S,d(1));else{hitFront(S,d(pw(u)));hitBacks(S,d(1))}mkRecoil(S,u)},
+  intent:(S,u)=>{const m=mkMul(u),d=n=>Math.round(n*m);return u.hp<11?['ATK '+d(1),'']:['ATK '+d(pw(u))+' +'+d(1),'']},
+  ps:'Adaptation: while below 11 HP, her EX Skill only deals 1 to the front enemy, and she recovers 6 HP at the start of each of her phases. Overflow: for every full 100% of max HP she has above 100%, she deals 50% more damage (up to +300%). Recoil: after her EX Skill, she takes damage equal to 10% of her current HP (rounded up, ignores shield).',on:{start:(S,u)=>{if(u.hp<11)heal(u,6)}}},
  ein:{n:'Ein',s:'Ein',jp:'アイン',hp:7,c:2,p:2,ai:'buff',tags:['Decagrammaton'],ex:'Recover {p} HP for every other ally, then switch with a random ally.',
   exf:(S,u)=>{const h=pw(u);S.units.filter(x=>x!==u).forEach(x=>heal(x,h));switchRandom(S,u)},
   ps:'At the end of her phase: allied Malkuth gains 1 shield.',on:{end:(S,u)=>S.units.filter(x=>x.id==='malkuth').forEach(x=>shield(x,1))}},
@@ -1641,7 +1665,7 @@ const CD0={
  psin:{n:"Prefect's Sincerity",c:2,t:'spell',x:'Draw 2. Equipment drawn this way costs 1 less.',p:S=>{S.drawHook=c=>{if(CD[c.k].t==='equip')c.pm--};draw(S,2);S.drawHook=null}},
  plsin:{n:"Prefect Leader's Sincerity",c:2,t:'spell',x:'Draw 2. Equipment drawn this way costs 0.',p:S=>{S.drawHook=c=>{if(CD[c.k].t==='equip')c.zero=true};draw(S,2);S.drawHook=null}},
  gunm:{n:'Gun Maintenance',c:1,t:'spell',x:'Add a random disposable Equipment card to your hand.',p:S=>gen(S,pick(EQUIPS))},
- limit:{n:'Limit Release',c:10,t:'spell',x:'Your front striker gets +10 max HP and +10 EX power. All other allied strikers retreat.',p:S=>{const f=S.units[0];if(!f)return;f.max+=10;f.hp+=10;buff(f,10);[...S.units].filter(x=>x!==f).forEach(x=>retreat(S,x,false))}},
+ limit:{n:'Limit Release',c:10,t:'spell',x:'Your front striker gets +10 max HP and +10 EX power. All other allied strikers retreat.',p:S=>lrApply(S)},
  leisure:{n:'Leisure Time',c:1,t:'spell',x:'A random Equipment card in your hand costs 0.',p:S=>{const c=rndHand(S,c=>CD[c.k].t==='equip');if(c)c.zero=true}},
  tiger:{n:"Treading on the Tiger's Tail",c:1,t:'spell',tg:'front',x:'Deal 2 to a front-row striker (either side), then it gets +2 EX power.',p:(S,t)=>{const T=S.units.includes(t)?S:foe(S);hit(T,t,2);if(T.units.includes(t))buff(t,2)}},
  laser:{n:'Giant Laser Beam',c:3,t:'spell',tg:'allyEq',x:'Destroy all equipment on an allied striker. For each one: recover 3 HP and +2 EX power.',p:(S,t)=>{const n=t.eq.length;t.eq=[];heal(t,3*n);buff(t,2*n)}},
@@ -1670,9 +1694,9 @@ const CD0={
  sweets:{n:'Summer Sweets',c:1,t:'spell',club:'Hyakkaryouran',x:'Add 1 random Supply card to your hand for each Hyakkiyako student on your side.',p:S=>{for(let i=0;i<clubN(S,'Hyakkiyako');i++)gen(S,pick(SUPPLY))}},
  dive:{n:'Deep Dive',c:2,t:'spell',club:'DivingClub',tg:'allyBack',x:'A chosen back-row ally gains 3 shield and switches into the front row.',p:(S,t)=>{shield(t,3);swapIdx(S,S.units.indexOf(t))}},
  radio:{n:'Radio Check',c:1,t:'spell',club:'DivingClub',x:'Draw 1. If your front striker is Diving Club, draw 2 instead.',p:S=>draw(S,has(S.units[0],'DivingClub')?2:1)},
- salvage:{n:'Salvage Operation',c:3,t:'spell',club:'DivingClub',x:'Return a random card from your discard pile to your hand. It costs 0.',p:S=>{const c=pick(S.disc);if(!c)return toast('Your discard pile is empty');if(S.hand.length>=10)return toast('Hand full');S.disc.splice(S.disc.indexOf(c),1);c.zero=true;S.hand.push(c);log(`${CD[c.k].n} returns to your hand.`)}},
+ salvage:{n:'Salvage Operation',c:3,t:'spell',club:'DivingClub',x:'Return a random card (not Salvage Operation) from your discard pile to your hand. It costs 0. If there is none, take one from your draw pile instead.',p:S=>{if(S.hand.length>=10)return toast('Hand full');const ok=c=>baseK(c.k)!=='salvage';let src=S.disc,c=pick(S.disc.filter(ok));if(!c){src=S.deck;c=pick(S.deck.filter(ok))}if(!c)return toast('No card to return');src.splice(src.indexOf(c),1);c.zero=true;S.hand.push(c);log(`${CD[c.k].n} returns to your hand.`)}},
  steel:{n:'Steel Continent',c:4,t:'spell',club:'Decagrammaton',x:'All allied strikers gain 2 shield. Your front striker gains Rebound until your next phase (enemy skills on her are nullified and half comes back).',p:S=>{S.units.forEach(u=>shield(u,2));if(S.units[0])giveSt(S.units[0],'rebound',1,1)}},
- endless:{n:'Endless Light',c:5,t:'spell',club:'Decagrammaton',x:'Deal 1 to ALL enemies once for each Ein, Sof and Ohr on your side. The front enemy also gets Ungodly Flame for 2 phases (1 damage and -1 EX power at the start of each of its phases).',p:S=>{const n=cnt(S,u=>['ein','sof','ohr'].includes(u.id));for(let i=0;i<n;i++)hitAll(S,1);const f=foe(S).units[0];if(f)giveSt(f,'flame',1,2)}},
+ endless:{n:'Endless Light',c:5,t:'spell',club:'Decagrammaton',x:'Deal 1 to ALL enemies once for each Ein, Sof and Ohr on your side. Then every enemy gets Ungodly Flame (1 damage and -1 EX power at the start of each of its phases): 2 stacks on the front enemy, 1 on each back-row enemy.',p:S=>{const n=cnt(S,u=>['ein','sof','ohr'].includes(u.id));for(let i=0;i<n;i++)hitAll(S,1);foe(S).units.forEach((u,i)=>giveSt(u,'flame',1,i?1:2))}},
  overdue:{n:'Overdue Notice',c:1,t:'spell',club:'LibraryCommittee',x:'Draw 1. An allied Ui gains 1 Clue.',p:S=>{draw(S,1);S.units.filter(u=>u.id==='ui_sw').forEach(u=>uiClue(S,u))}},
  omikuji:{n:'Fortune Slip',c:2,t:'spell',club:'YinYang',x:"Allied Specials' cooldowns -1, and their SP Skills get +1 power.",p:S=>S.specials.forEach(x=>{x.cd=Math.max(0,x.cd-1);x.pow++})},
  closed:{n:'Closed for Inspection',c:0,t:'spell',club:'Genryumon',x:'Your next phase starts with +2 cost. Your strikers can\'t use EX Skills for the rest of this phase.',p:S=>{nextCost(S,2);S.noEx=1}},
@@ -1883,7 +1907,7 @@ function startBattle(mode,A,E,extra={}){
  else{if(mode!=='duel')B.sides.forEach(x=>x.hand.forEach(c=>x.seen.add(c.id)));render();if(!PASS&&!B.pickFront)banner('My Phase','TURN 1')}
 }
 function startPhase(S){
- S.ph++;S.exDisc=0;S.beachUsed=0;S.dartUsed=0;S.noEx=0;S.units.forEach(u=>{u.powPh=0;u.freeEx=false});
+ foe(S).tookPh=0;S.ph++;S.exDisc=0;S.beachUsed=0;S.dartUsed=0;S.noEx=0;S.units.forEach(u=>{u.powPh=0;u.freeEx=false});
  S.max=Math.min(10,2+S.ph);S.cost=S.max;
  if(foe(S).effects.includes('motiv')){S.cost=5;S.max=5}
  if(S.ph===1&&perk('cost')&&B.mode==='run'&&S===B.sides[0])S.cost++;
@@ -1897,9 +1921,54 @@ function startPhase(S){
  if(S.ph>1)draw(S,1);
  S.specials.forEach(s=>{if(s.cd>0)s.cd--});
  emit(S,'start');
+ sdTick(S);
 }
+/* ===== Sudden death (Dec 20, Lily): duels only (or forced). Rounds = a side's own phase count (+ offset when forced).
+   50: sunset, shields -10 each own phase. 70: also shields -10%, healing halved. 80: night, also shields -40%, everyone loses 10% HP
+   (at 1 HP they retreat). 100+: also (round-99) damage to every striker each own phase. Effects stack. */
+const sdOn=()=>!!(B&&B.sides&&(B.sdForce||B.mode==='duel'));
+const sdRound=S=>S?(S.ph||0)+(B.sdOff||0):0;
+const sdMax=()=>sdOn()?Math.max(...B.sides.map(sdRound)):0;
+function sdLight(){const el=document.getElementById('sdl');if(!el)return;const r=SCREEN==='battle'&&B&&!B.over?sdMax():0;el.className=r>=80?'s2':r>=50?'s1':''}
+function sdTick(S){if(!sdOn())return;const r=sdRound(S);if(r<50)return;
+ const st=[50,70,80,100].filter(x=>r>=x).pop();B.sdSeen=B.sdSeen||{};
+ if(!B.sdSeen[st]){B.sdSeen[st]=1;const m={50:'Sudden death: sunset. Shields crack (-10 each phase).',70:'Sudden death: shields -10% more, healing halved.',80:'Sudden death: night. Shields -40%, everyone loses 10% HP each phase.',100:'Sudden death: everyone takes more damage every phase.'}[st];log(m);toast(m)}
+ [...S.units].forEach(u=>{if(!S.units.includes(u))return;
+  if(u.sh>0){u.sh=Math.max(0,u.sh-10);if(r>=70)u.sh-=Math.ceil(u.sh*.1);if(r>=80)u.sh-=Math.ceil(u.sh*.4);u.sh=Math.max(0,u.sh)}
+  if(r>=80){if(u.hp<=1){log(`${UN[u.id].s||UN[u.id].n} is worn out.`);retreat(S,u,true);return}const l=Math.max(1,Math.ceil(u.hp*.1));u.hp-=l;fx(u,'-'+l,'dmg');if(u.hp<=0){retreat(S,u,true);return}}
+  if(r>=100)hit(S,u,r-99,{ign:1})})}
+/* ===== Limit Release secrets (Dec 20, Lily; NOT in the card text on purpose).
+   Hina: +1/+1, black flash + purple lightning, 1 dmg and 2 Flame to every other character, all Special cooldowns at least 3, sudden death on,
+   her EX no longer ends the phase this battle. Tsurugi: +5/+2 and lifesteal. Ichika: +5 HP/+15. Mika: normal + white/pink flash.
+   Ein/Sof/Ohr: Malkuth takes it (swaps in if she is on the team, else replaces the sister, keeping her overheal/statuses/equipment/buffs). */
+const LR_HINA=false; /* Hina's secret: waiting for Lily's OK on the effect (preview sent Dec 20) */
+const LR_KEEP=['sh','chill','exp','expBy','rg','rgt','ctr','rbd','bld','flm','sdn','noSw','nx','powPh','eq','sub'];
+function lrApply(S){let f=S.units[0];if(!f)return;
+ const others=()=>[...S.units].filter(x=>x!==f).forEach(x=>retreat(S,x,false));
+ const up=(h,p)=>{f.max+=h;f.hp+=h;buff(f,p)};
+ if(['ein','sof','ohr'].includes(f.id)){const mi=S.units.findIndex(x=>x.id==='malkuth');
+  if(mi>0){swapIdx(S,mi);f=S.units[0];log('Malkuth steps in to take the Limit Release!')}
+  else{const m=mkU('malkuth');const over=Math.max(0,f.hp-f.max);m.hp+=over;LR_KEEP.forEach(k=>{if(f[k]!==undefined)m[k]=f[k]});m.pow=Math.max(0,UN.malkuth.p+(f.pow-(UN[f.id].p||0)));
+   S.units[0]=m;log(`${UN[f.id].s} gives way. Malkuth takes the Limit Release!`);fx(m,'MALKUTH','heal');f=m}
+  up(10,10);others();lrFlash(f.uid,'dk');return}
+ if(f.id==='hina'&&LR_HINA){up(1,1);others();f.lrH=1;B.sdForce=1;B.sdOff=Math.max(B.sdOff||0,50-S.ph);
+  const O=foe(S);[...O.units].forEach(u=>{hit(O,u,1,{ign:1});if(O.units.includes(u))giveSt(u,'flame',1,2)});
+  B.sides.forEach(X=>X.specials.forEach(sp=>{if(sp.cd<3)sp.cd=3}));log('Hina releases her limit. The sky goes dark.');lrHinaFX(f.uid);return}
+ if(f.id==='tsurugi'){up(5,2);f.lrT=1;others();lrFlash(f.uid,'red');return}
+ if(f.id==='ichika'){up(5,15);others();lrFlash(f.uid,'red');return}
+ up(10,10);others();if(f.id==='mika')lrFlash(f.uid,'pink')}
+let LRF=null;
+function lrFlash(uid,k){LRF={uid,k,t:Date.now()};setTimeout(lrFlashApply,30)}
+function lrFlashApply(){if(!LRF||Date.now()-LRF.t>1800)return;const el=app.querySelector(`.bu[data-uid="${LRF.uid}"]`);if(el&&!el.classList.contains('lrf-'+LRF.k)){el.classList.add('lrf-'+LRF.k);el.style.setProperty('--lrd',-(Date.now()-LRF.t)+'ms')}}
+function lrHinaFX(uid){if(window.__FAST)return;lrFlash(uid,'hina');setTimeout(()=>{const el=app.querySelector(`.bu[data-uid="${uid}"]`);const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};
+  const cx=r.left+r.width/2,cy=r.top+r.height/2,W=innerWidth,H=innerHeight;
+  const bolt=(a,len,w)=>{let x=cx,y=cy,d=`M${x.toFixed(0)},${y.toFixed(0)}`;const n=9;for(let i=1;i<=n;i++){const t=len*i/n;const j=(Math.random()-.5)*len*.18;x=cx+Math.cos(a)*t-Math.sin(a)*j;y=cy+Math.sin(a)*t+Math.cos(a)*j;d+=` L${x.toFixed(0)},${y.toFixed(0)}`}return d};
+  const L=Math.hypot(W,H);let paths='';for(let i=0;i<14;i++){const a=i/14*Math.PI*2+Math.random()*.3;const d=bolt(a,L*(.35+Math.random()*.4));const c=i%3?'#a24bff':'#1a0026';paths+=`<path d="${d}" stroke="${c}" stroke-width="${i%3?3+Math.random()*3:7}" style="--i:${i}"/><path d="${d}" stroke="#f1dcff" stroke-width="1.2" style="--i:${i}"/>`}
+  const o=document.createElement('div');o.className='lrfx';o.innerHTML=`<div class="lrbk"></div>${el?`<div class="lrcl" style="left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px"></div>`:''}<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" fill="none" stroke-linecap="round" stroke-linejoin="round">${paths}</svg><i class="lrcore" style="left:${cx}px;top:${cy}px"></i>`;if(el){const w=o.querySelector('.lrcl'),c=el.cloneNode(true);c.classList.remove('lrf-hina','on','tg','pk');c.removeAttribute('data-act');c.style.cssText+=`;position:absolute;left:0;top:0;margin:0;width:${el.offsetWidth}px;height:${el.offsetHeight}px;transform:scale(${r.width/el.offsetWidth});transform-origin:0 0;animation:none`;w.appendChild(c)}document.body.appendChild(o);setTimeout(()=>o.remove(),2600)},40)}
+/* a side down to one striker that dealt no damage during its phase hits the front enemy for 1 (stops endless stalls) */
+function loneHit(S){const O=foe(S);const L=S.units.filter(u=>!u.sup);if(L.length!==1||(O.tookPh||0)>0||!O.units[0])return;log(`${UN[L[0].id].s||UN[L[0].id].n} deals 1 (last one standing).`);const pc=CUR;CUR={S,id:L[0].id,u:L[0]};try{hit(O,O.units[0],1)}finally{CUR=pc}}
 function endPhaseCleanup(S){
- emit(S,'end');
+ emit(S,'end');loneHit(S);
  S.hand.filter(c=>c.endDp&&!c.endDisc).forEach(c=>{c.endDp=0;S.disc.push(c)});S.hand=S.hand.filter(c=>!c.endDisc&&!S.disc.includes(c));S.hand.forEach(c=>{c.ph=0});S.mull=false;
  S.units.forEach(u=>{u.powPh=0;u.freeEx=false;if(u.bld>0)u.bld--});
  S.units.forEach(u=>{u.noSw=false});
@@ -1944,7 +2013,7 @@ async function useEx(t){if(TUT)TUT.ex=1;
  if(d.lock&&d.lock(S,u))return toast('Can\'t use that EX yet');
  S.cost-=cost;S.mull=false;log(`${d.s||d.n} uses EX!`);
  SEL=null;TGT=null;B.busy=true;render();const G=await animEx(S,u,t);
- const f0=FX.length;runEx(S,u,t);exUsed(S,u,false);if(!await seqHits(G,f0))await exShoot(G);const keep=u.keepPh;u.keepPh=0;
+ const f0=FX.length;runEx(S,u,t);exUsed(S,u,false);if(!await seqHits(G,f0))await exShoot(G);const keep=u.keepPh||u.lrH;u.keepPh=0;
  if(afterAction()){B.busy=false;await landEx(G,u.uid);return}
  await landEx(G,u.uid);
  if(keep){B.busy=false;render();return}
@@ -2224,14 +2293,27 @@ function sbOver(t){if(RUN&&RUN.tut)return tutOver(t);const S=B&&B.sides;modal(`<
 function sbTools(){if(!B||!B.sb)return;const C=SB.cheat;
  modal(`<div class="ttl">Sandbox tools</div><div style="display:grid;gap:10px;margin-top:10px">
   ${bt(`Infinite cost: ${C.cost?'ON':'OFF'}`,'sbcost','',C.cost?'y':'')}${bt(`God mode: ${C.god?'ON':'OFF'}`,'sbgod','',C.god?'y':'')}
-  ${bt('Add a card to the hand','sbcards','','b')}${bt('Edit a unit','sbunits','','b')}<div class="row2">${bt('Restart','sbgo','','')}${bt('Setup','sbsetup','','')}</div>${bt('Close','close','','y')}</div>`)}
+  ${bt('Add a card to the hand','sbcards','','b')}${bt('Edit a unit','sbunits','','b')}
+  <div class="sbrw"><span>Cost points</span>${B.sides.map((X,i)=>`<label>${i?'Side 2':'Side 1'}<input type="number" min="0" max="99" value="${X.cost}" data-sbin="cost:${i}"></label>`).join('')}</div>
+  <div class="sbrw"><span>Draw</span><input type="number" min="1" max="30" value="${SBN.draw}" data-sbin="drawn:0">${bt('Draw','sbdrawn','','b')}</div>
+  <div class="row2">${bt('Play all cards','sbplayall','','b')}${bt('Pick & play','sbpick','','b')}</div>
+  ${bt('Reset all Special cooldowns','sbcd','','b')}<div class="row2">${bt('Restart','sbgo','','')}${bt('Setup','sbsetup','','')}</div>${bt('Close','close','','y')}</div>`)}
+let SBN={draw:3},SBPK=[];
 function sbCards(){const S=me();const L=Object.keys(CD).sort((a,b)=>CD[a].n.localeCompare(CD[b].n));
- modal(`<div class="ttl">Add a card to ${esc(S.name)}'s hand</div><div class="sbcg">${L.map(k=>`<button data-act="sbcard" data-arg="${k}" style="--tc:${CT[CD[k].t].c}"><i>${ico(TYPE_IC[CD[k].t])}</i>${esc(CD[k].n)}<small>${CD[k].c}</small></button>`).join('')}</div>${bt('Done','sbtools','','y')}`)}
+ modal(`<div class="ttl">Add a card to ${esc(S.name)}'s hand</div><p class="sbh">Tap a card to add it. ⓘ shows what it does.</p><div class="sbcf">${L.map(k=>`<div class="dkc pl" data-act="sbcard" data-arg="${k}" tabindex="0" aria-label="Add ${esc(CD[k].n)}">${cardFace(null,{k})}<button class="dki" data-act="sbinfo" data-arg="${k}" aria-label="Details">i</button></div>`).join('')}</div>${bt('Done','sbtools','','y')}`);
+ const g=mod.querySelector('.sbcf');if(g&&SBN.scr)g.scrollTop=SBN.scr;if(g)g.addEventListener('scroll',()=>{SBN.scr=g.scrollTop})}
+function sbInfo(k){const d=CD[k];modal(`<div class="ttl">${esc(d.n)}</div><div class="sbinf"><div class="dkc pl">${cardFace(null,{k})}</div><div><p><b>${esc({spell:'Spell',equip:'Equipment',zone:'Location',supply:'Supply'}[d.t]||d.t)}</b> · cost ${d.c}${d.club?` · #${esc(tagN(d.club))}`:''}${d.dur?` · durability ${d.dur}`:''}</p><p>${esc(d.x)}</p>${flP(cFl(k))}</div></div><div class="row2">${bt('Add to hand','sbcard',k,'b')}${bt('Back','sbcards','','y')}</div>`)}
+/* sandbox: auto-play a card from the current side's hand (targets: lowest-HP enemy for attacks, own front striker for buffs) */
+function sbAutoTarget(S,need){if(!need)return undefined;if(need==='special')return S.specials[0]||false;const O=foe(S);const c=[...S.units,...O.units].filter(u=>{TGT={need};const v=validTarget(u);TGT=null;return v});if(!c.length)return false;
+ const en=c.filter(u=>O.units.includes(u));if(['enemyAny','front','anyStriker','enemyBack'].includes(need)&&en.length)return en.reduce((a,b)=>b.hp<a.hp?b:a);return c.includes(S.units[0])?S.units[0]:c[0]}
+function sbPlayCard(c){const S=me(),i=S.hand.indexOf(c);if(i<0||B.over)return false;if(cc(S,c)>S.cost)return false;const d=CD[c.k];const t=sbAutoTarget(S,d.t==='equip'?'ally':d.tg);if(t===false)return false;playCardNow(i,t);return true}
 function sbUnits(){const row=(X,i)=>X.units.map(u=>`<button class="sbu" data-act="sbunit" data-arg="${u.uid}">${miniU(u.id)}<span><b>${esc(UN[u.id].s||UN[u.id].n)}</b><small>${i?'Side 2':'Side 1'} · HP ${u.hp}/${u.max} · PWR ${pw(u)}</small></span></button>`).join('');
  modal(`<div class="ttl">Edit a unit</div><div class="sbul">${B.sides.map((X,i)=>`<h4>${esc(X.name)}</h4>${row(X,i)}`).join('')}</div>${bt('Back','sbtools','','y')}`)}
-const SBF=[['hp','HP'],['max','Max HP'],['pow','Power'],['sh','Shield'],['chill','Chill'],['nx','Next EX +'],['exp','Exposed'],['rg','Regen (amount)'],['rgt','Regen (phases)'],['ctr','Counter level'],['rbd','Rebound (phases)'],['bld','Blinded (phases)'],['flm','Ungodly Flame (phases)'],['sdn','Showdown']];
+const SBF=[['hp','HP'],['max','Max HP'],['pwr','EX power (now)'],['exc','EX cost'],['pow','Base power'],['sh','Shield'],['chill','Chill'],['nx','Next EX +'],['exp','Exposed'],['rg','Regen (amount)'],['rgt','Regen (phases)'],['ctr','Counter level'],['rbd','Rebound (phases)'],['bld','Blinded (phases)'],['flm','Ungodly Flame (phases)'],['sdn','Showdown']];
+function sbSetU(u,f,v){v=Math.round(+v||0);if(f==='hp')u.hp=Math.max(1,v);else if(f==='max')u.max=Math.max(1,v);else if(f==='pwr')u.pow=Math.max(0,v-u.powPh-(u.nxLive||0));else if(f==='exc'){const S=B.sides.find(X=>X.units.includes(u))||me();u.exc=(u.exc||0)+Math.max(0,v)-exCost(S,u)}else u[f]=Math.max(0,v)}
+function sbPick(){const S=me();modal(`<div class="ttl">Pick & play</div><p class="sbh">Tap cards in the order to play them (${S.cost} cost left).</p><div class="sbcf">${S.hand.map((c,i)=>{const o=SBPK.indexOf(c);return`<div class="dkc pl ${o>=0?'cv':''}" data-act="sbpk" data-arg="${i}">${cardFace(S,c)}${o>=0?`<span class="cvn">${o+1}</span>`:''}</div>`}).join('')||'<p>Your hand is empty.</p>'}</div><div class="row2">${bt(`Play ${SBPK.length}`,'sbpkgo','','b',!SBPK.length)}${bt('Back','sbtools','','y')}</div>`)}
 function sbUnit(uid){const u=[...B.sides[0].units,...B.sides[1].units].find(x=>x.uid===+uid);if(!u)return sbUnits();
- modal(`<div class="ttl">${esc(UN[u.id].n)}</div><div class="sbf">${SBF.map(([f,l])=>`<div><span>${l}</span><button data-act="sbset" data-arg="${u.uid}:${f}:-1">−</button><b>${f==='exp'||f==='sdn'?(u[f]?'Yes':'No'):u[f]||0}</b><button data-act="sbset" data-arg="${u.uid}:${f}:1">+</button></div>`).join('')}</div>${bt('Back','sbunits','','y')}`)}
+ modal(`<div class="ttl">${esc(UN[u.id].n)}</div><div class="sbf">${SBF.map(([f,l])=>{const yn=f==='exp'||f==='sdn';const v=f==='pwr'?pw(u):f==='exc'?exCost(me(),u):u[f]||0;return`<div><span>${l}</span><button data-act="sbset" data-arg="${u.uid}:${f}:-1">−</button>${yn?`<b>${u[f]?'Yes':'No'}</b>`:`<input type="number" value="${v}" data-sbin="u:${u.uid}:${f}">`}<button data-act="sbset" data-arg="${u.uid}:${f}:1">+</button></div>`}).join('')}</div>${bt('Back','sbunits','','y')}`)}
 
 /* ================= duel ================= */
 const DUEL_ROSTER=['ichika','hasumi','nagisa','mika','seia','azusa','hanako','tsurugi','iori','hina','hifumi','koharu','mashiro','shizuko','izuna',...NEW_S,...NEW_P,...DECA];
@@ -2345,6 +2427,7 @@ function phHTML(id){const d=UN[id];const c=d.ai?'#566':CL[(d.tags||[])[1]]||CL[(
 function cardPh(k){const d=CD[k];return`<div class="ph" style="--c:${CT[d.t].c}"><b style="font-size:16px;padding:6px;text-align:center">${esc(CT[d.t].n)}</b></div>`}
 function bigCard(k,act,arg,small){const d=CD[k];return`<button class="big" data-act="${act}" data-arg="${esc(arg)}"><div class="im" style="${artBg('c:'+k)}">${hasArt('c:'+k)?'':cardPh(k)}<div class="cc">${d.c}</div></div><b>${esc(d.n)}</b>${small?'':`<p>${esc(d.x)}</p>`}</button>`}
 function render(){
+ sdLight();setTimeout(lrFlashApply,0);
  const bgk=SCREEN==='title'?'bg:title':SCREEN==='battle'?'bg:battle':'bg:map';const bg=ART[bgk]?`<div class="bgi" style="${artBg(bgk)}"></div>`:'';
  app.classList.toggle('land',['battle','map','title','perks','duel','decks','deckedit','ach','stats','sbx'].includes(SCREEN));app.classList.toggle('mapv',SCREEN==='map');
  const before=boardRects();
@@ -2856,7 +2939,7 @@ function exPreview(S,u){const O=foe(S),d=UN[u.id],ex=d.ex||'',v=pw(u)*(/twice/i.
  else if(/^Deal \{p\} to ALL enemies/i.test(ex))O.units.forEach(t=>r[t.uid]=v);
  else if(/^Deal \{p\} to every enemy in the back row/i.test(ex))backs(O).forEach(t=>r[t.uid]=v);
  return r}
-function stChips(u){const d=UN[u.id];const L=[];if(u.rg>0)L.push(`REGEN ${u.rg} (${u.rgt})`);if(u.ctr>0)L.push('COUNTER '+['','I','II','III','IV','V'][Math.min(5,u.ctr)]);if(u.rbd>0)L.push('REBOUND');if(u.bld>0)L.push('BLINDED');if(u.flm>0)L.push(`FLAME (${u.flm})`);if(u.sdn)L.push('SHOWDOWN');if(u.chill>0)L.push('CHILL '+u.chill);if(u.exp)L.push('EXPOSED');if(u.nx)L.push('+'+u.nx+' NEXT EX');if(u.exRed)L.push('EX -'+u.exRed+' COST');const b=d.badge&&d.badge(u);if(b)L.push(b);return L}
+function stChips(u){const d=UN[u.id];const L=[];if(u.rg>0)L.push(`REGEN ${u.rg} (${u.rgt})`);if(u.ctr>0)L.push('COUNTER '+(['','I','II','III','IV','V'][u.ctr]||u.ctr));if(u.rbd>0)L.push('REBOUND');if(u.bld>0)L.push('BLINDED');if(u.flm>0)L.push(`FLAME (${u.flm})`);if(u.sdn)L.push('SHOWDOWN');if(u.chill>0)L.push('CHILL '+u.chill);if(u.exp)L.push('EXPOSED');if(u.nx)L.push('+'+u.nx+' NEXT EX');if(u.exRed)L.push('EX -'+u.exRed+' COST');const b=d.badge&&d.badge(u);if(b)L.push(b);return L}
 function buHTML(u,S,prev){const d=UN[u.id];const mine=S===me();
  const tg=validTarget(u),pk=picked('u',u.uid),sel=SEL&&SEL.t==='unit'&&SEL.uid===u.uid;
  let it='';if(d.ai&&B.mode==='run'){const x=intentOf(S,u);if(x)it=`<div class="bint ${x[1]}">${x[0]}</div>`}
@@ -3119,9 +3202,16 @@ const A={
  sbedit:pl=>{pl=+pl;const t=pl?SB.en.team:SB.me;DUEL=null;DK={ctx:'sbx',pl,ed:{id:null,src:null,name:pl?'Sandbox enemy':'Sandbox side',st:[...t.st],sp:[...t.sp],cards:[...t.cards],cov:[],dirty:false},tab:'st',ft:'all'};SCREEN='deckedit';render()},
  sbdone:()=>{if(!DK||DK.ctx!=='sbx')return;const ed=DK.ed,t=DK.pl?SB.en.team:SB.me;t.st=[...ed.st];t.sp=[...ed.sp];t.cards=[...ed.cards];saveMeta();DK=null;SCREEN='sbx';render()},
  sbtools:()=>sbTools(),sbcards:()=>sbCards(),sbunits:()=>sbUnits(),sbunit:uid=>sbUnit(uid),
- sbcard:k=>{if(!B||!B.sb)return;const S=me();S.hand.push(mkCard(k));toast(CD[k].n+' added to the hand');render()},
  sbset:a=>{if(!B||!B.sb)return;const[uid,f,dv]=a.split(':');const u=[...B.sides[0].units,...B.sides[1].units].find(x=>x.uid===+uid);if(!u)return;const d=+dv;
-  if(f==='exp'||f==='sdn')u[f]=d>0?1:0;else if(f==='hp'){u.hp=Math.max(1,u.hp+d)}else if(f==='max'){u.max=Math.max(1,u.max+d)}else u[f]=Math.max(0,(u[f]||0)+d);render();sbUnit(uid)},
+  sbSetU(u,f,f==='exp'||f==='sdn'?(d>0?1:0):f==='pwr'?pw(u)+d:f==='exc'?exCost(me(),u)+d:(u[f]||0)+d);render();sbUnit(uid)},
+ sbcard:k=>{if(!B||!B.sb)return;const S=me();if(S.hand.length>=10)return toast('Hand full');S.hand.push(mkCard(k));toast(CD[k].n+' added to the hand');render()},
+ sbinfo:k=>sbInfo(k),
+ sbdrawn:()=>{if(!B||!B.sb)return;const S=me(),n=Math.max(1,Math.min(30,SBN.draw|0));const h=S.hand.length;draw(S,n);toast(`Drew ${S.hand.length-h}`);render();sbTools()},
+ sbcd:()=>{if(!B||!B.sb)return;B.sides.forEach(X=>X.specials.forEach(s=>s.cd=0));toast('Special cooldowns reset');render();sbTools()},
+ sbplayall:()=>{if(!B||!B.sb||!canAct())return;closeModal();let n=0,guard=0;while(guard++<60&&!B.over){const S=me();const c=S.hand.find(x=>cc(S,x)<=S.cost&&sbAutoTarget(S,CD[x.k].t==='equip'?'ally':CD[x.k].tg)!==false);if(!c||!sbPlayCard(c))break;n++}toast(n?`Played ${n} card${n===1?'':'s'}`:'Nothing playable');render()},
+ sbpick:()=>{if(!B||!B.sb)return;SBPK=[];sbPick()},
+ sbpk:i=>{const c=me().hand[+i];if(!c)return;const j=SBPK.indexOf(c);if(j>=0)SBPK.splice(j,1);else SBPK.push(c);sbPick()},
+ sbpkgo:()=>{if(!B||!B.sb||!canAct())return;closeModal();let n=0;for(const c of SBPK){if(B.over)break;if(sbPlayCard(c))n++}SBPK=[];toast(`Played ${n} card${n===1?'':'s'}`);render()},
  ach:()=>{closeModal();SCREEN='ach';render()},stats:()=>{closeModal();SCREEN='stats';render()},
  achtab:k=>{ACHT=k;render()},sttab:k=>{STT=k;render()},
  achcl:k=>{const a=ACH.find(x=>x.k===k);META.ach=META.ach||{};if(!a||!a.p||!achDone(a)||META.ach[k])return;META.ach[k]=1;META.pam=(META.pam||0)+a.p;saveMeta();toast(`${a.n}: +${a.p} pamphlets`);render()},
@@ -3359,6 +3449,9 @@ document.addEventListener('pointermove',e=>{if(!DRG)return;const dx=e.clientX-DR
  DRG.g.style.left=(DRG.gx+dx)+'px';DRG.g.style.top=(DRG.gy+dy)+'px';
  document.querySelectorAll('.drgo').forEach(x=>x.classList.remove('drgo'));
  if(DRG.need){const u=document.elementFromPoint(e.clientX,e.clientY);const t=u&&u.closest('.tg');if(t)t.classList.add('drgo')}});
+document.addEventListener('change',e=>{const el=e.target.closest&&e.target.closest('[data-sbin]');if(!el||!B||!B.sb)return;const p=el.dataset.sbin.split(':'),v=+el.value;
+ if(p[0]==='drawn')SBN.draw=Math.max(1,Math.min(30,v|0));else if(p[0]==='cost'){const X=B.sides[+p[1]];if(X)X.cost=Math.max(0,v|0)}
+ else if(p[0]==='u'){const u=[...B.sides[0].units,...B.sides[1].units].find(x=>x.uid===+p[1]);if(u)sbSetU(u,p[2],v)}render()});
 document.addEventListener('pointerup',e=>{if(!DRG)return;const D=DRG;DRG=null;if(!D.on)return;DRGCLICK=true;setTimeout(()=>DRGCLICK=false,50);
  D.g.remove();HIDE.delete(D.cid);document.querySelectorAll('.drgo').forEach(x=>x.classList.remove('drgo'));
  if(D.need){const u=document.elementFromPoint(e.clientX,e.clientY);const t=u&&u.closest('.tg[data-act="unit"],.tg[data-act="spsel"],[data-act="spsel"]');
