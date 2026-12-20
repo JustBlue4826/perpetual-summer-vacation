@@ -1195,12 +1195,12 @@ async function animEx(S,u,t){if(window.__FAST)return null;const el=elU(u.uid);if
  return G}
 /* the shot(s) of a lifted EX card. Runs after the effect is applied but before the board re-renders */
 /* Hina (released): purple water droplets like the minigame's swimsuit EX (texture from the card game's FX_TEX_Water_RGB_01a, tinted) */
-async function dropShot(a,b,ms){const dx=b.x-a.x,dy=b.y-a.y,ang=Math.atan2(dy,dx)*180/Math.PI;const N=4;const ps=[];
+async function dropShot(a,b,ms){const dx=b.x-a.x,dy=b.y-a.y,ang=Math.atan2(dy,dx)*180/Math.PI;const N=1;const ps=[];
  for(let i=0;i<N;i++){const o=document.createElement('div');o.className='drp';const off=(i-(N-1)/2)*14,ox=-Math.sin(ang*Math.PI/180)*off,oy=Math.cos(ang*Math.PI/180)*off,sc=.65+Math.random()*.45;
   o.style.cssText=`left:${a.x}px;top:${a.y}px`;FXL.appendChild(o);
   ps.push(o.animate([{transform:`translate(${ox*.3}px,${oy*.3}px) rotate(${ang}deg) scale(${sc*.4})`,opacity:0},{transform:`translate(${dx*.15+ox}px,${dy*.15+oy}px) rotate(${ang}deg) scale(${sc})`,opacity:1,offset:.15},{transform:`translate(${dx+ox*.4}px,${dy+oy*.4}px) rotate(${ang}deg) scale(${sc*1.1})`,opacity:1}],{duration:ms*(1+i*.12),delay:i*D(35),easing:'cubic-bezier(.4,0,.9,.6)',fill:'forwards'}).finished.then(()=>o.remove()))}
  await sleep(ms*SPD);dropSplash(b,ang)}
-function dropSplash(p,ang){for(let i=0;i<3;i++){const e=document.createElement('div');e.className='drsp';e.style.cssText=`left:${p.x}px;top:${p.y}px`;FXL.appendChild(e);const a=ang+180+(i-1)*70+(Math.random()-.5)*30;
+function dropSplash(p,ang){for(let i=0;i<1;i++){const e=document.createElement('div');e.className='drsp';e.style.cssText=`left:${p.x}px;top:${p.y}px`;FXL.appendChild(e);const a=ang+(Math.random()-.5)*20;
   e.animate([{transform:`rotate(${a}deg) translateX(0) scale(.3)`,opacity:1},{transform:`rotate(${a}deg) translateX(46px) scale(1)`,opacity:.9,offset:.5},{transform:`rotate(${a}deg) translateX(70px) scale(1.15)`,opacity:0}],{duration:D(420),easing:'ease-out',fill:'forwards'}).finished.then(()=>e.remove())}}
 async function exShoot(G){if(!G)return;const{targets,col,enemy,purple}=G;const from=ctr(G.inner.getBoundingClientRect());
  if(G.slash){const fe=G.fe,b1=G.b1;
@@ -1959,7 +1959,7 @@ function sdTick(S){if(!sdOn())return;const r=sdRound(S);if(r<50)return;
    her EX no longer ends the phase this battle. Tsurugi: +5/+2 and lifesteal. Ichika: +5 HP/+15. Mika: normal + white/pink flash.
    Ein/Sof/Ohr: Malkuth takes it (swaps in if she is on the team, else replaces the sister, keeping her overheal/statuses/equipment/buffs). */
 const flN=()=>B&&B.ungodly?'Ungodly Flame':'Flame';
-const LRH_TXT={exq:"Let's get this over with. (Let me rest already!)",psn:'The strongest of humanity',ps:'All received damage is halved, and all attacks inflict 1 stack of Ungodly Flame.',psq:'Not many do you find people going to such lengths by themselves.',hush:"That's summer for you!"};
+const LRH_TXT={exq:"Let's get this over with. (Let me rest already!)",psn:'The strongest of humanity',ps:'All received damage is halved, and all attacks inflict 1 stack of Ungodly Flame.',psq:'Not often do you find people going to such lengths by themselves.',hush:"That's summer for you!"};
 const LR_HINA=false; /* Hina's secret: waiting for Lily's OK on the effect (preview sent Dec 20) */
 const LR_KEEP=['sh','chill','exp','expBy','rg','rgt','ctr','rbd','bld','flm','sdn','noSw','nx','powPh','eq','sub'];
 function lrApply(S){let f=S.units[0];if(!f)return;
