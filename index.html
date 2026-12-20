@@ -1297,6 +1297,9 @@ let RUN=null,B=null,DUEL=null,SCREEN='title',UID=0,FX=[],SEL=null,TGT=null,PASS=
 const foe=S=>B.sides[0]===S?B.sides[1]:B.sides[0];
 const backs=S=>S.units.slice(1);
 const pw=u=>Math.max(0,u.pow+u.powPh+(u.nxLive||0));
+/* heals inside damage EX skills: base heal + 25% of the EX power gained above base */
+const hv=(u,b)=>Math.max(0,b+Math.trunc((pw(u)-((UN[u.id]&&UN[u.id].p)||0))*.25));
+const hT=(t,u)=>String(t).replace(/\{h(\d+)\}/g,(_,n)=>u?hv(u,+n):n);
 /* Malkuth's Overflow (Dec 14): +50% damage per full 100% max HP above 100% (200% HP = +50%, 300% = +100% ... capped at +200%) */
 const mkRecoil=(S,u)=>{if(u.hp>0&&S.units.includes(u))hit(S,u,Math.ceil(u.hp*.1),{ign:1,self:1})};
 const mkMul=u=>1+Math.min(3,.5*Math.max(0,Math.floor(u.hp/u.max)-1));
@@ -1471,7 +1474,7 @@ const UN={
   on:{start:(S,u)=>{const r=pick([-2,-1,1,2]);const all=[...S.units,...foe(S).units];if(r<0){hit(S,u,-r,{ign:1});all.filter(x=>x!==u).forEach(x=>hit(S.units.includes(x)?S:foe(S),x,-r,{ign:1}))}else all.forEach(x=>heal(x,r))}}},
  izumi:{n:'Izumi',tags:['Gehenna', 'GourmetResearch'],s:'Izumi',hp:10,p:1,ai:'front',ex:'Deal {p} to the front enemy.',exf:(S,u)=>hitFront(S,pw(u)),ps:'Start of phase: if HP is 4 or less, recover 3 HP.',on:{start:(S,u)=>{if(u.hp<=4)heal(u,3)}}},
  akari:{n:'Akari',tags:['Gehenna', 'GourmetResearch'],s:'Akari',hp:9,p:1,ai:'all',ex:'Deal {p} to ALL enemies.',exf:(S,u)=>hitAll(S,pw(u)),ps:'Start of phase: if HP is not full, +1 EX power.',on:{start:(S,u)=>{if(u.hp<u.max)buff(u,1)}}},
- junko:{n:'Junko',tags:['Gehenna', 'GourmetResearch'],s:'Junko',hp:8,p:1,ai:'front',ex:'Deal {p} to the front enemy, then recover 1 HP for itself and the weakest ally.',exf:(S,u)=>{hitFront(S,pw(u));heal(u,1);heal(S.units.reduce((a,b)=>!a||b.hp<a.hp?b:a,null),1)},
+ junko:{n:'Junko',tags:['Gehenna', 'GourmetResearch'],s:'Junko',hp:8,p:1,ai:'front',ex:'Deal {p} to the front enemy, then recover {h1} HP for itself and the weakest ally.',exf:(S,u)=>{hitFront(S,pw(u));const h=hv(u,1);heal(u,h);heal(S.units.reduce((a,b)=>!a||b.hp<a.hp?b:a,null),h)},
   ps:'Start of phase: if she has the lowest HP, she moves to the front. Then, if HP is 3 or less, gain 2 shield.',
   on:{start:(S,u)=>{const lo=S.units.reduce((a,b)=>!a||b.hp<a.hp?b:a,null);if(lo===u&&S.units[0]!==u)swapIdx(S,S.units.indexOf(u));if(u.hp<=3)shield(u,2)}}},
  shinon:{n:'Shinon',tags:['Kronos'],s:'Shinon',hp:12,p:2,ai:'front',ex:'Deal {p} to the front enemy, then 1 fixed damage to every back-row enemy.',exf:(S,u)=>{hitFront(S,pw(u));hitBacks(S,1)},
@@ -1482,7 +1485,7 @@ const UN={
  bund:{n:'Dragged-in Bunny Girl Guard',s:'Bunny (Dragged-in)',hp:7,p:1,ai:'all',tags:['Odyssey'],ex:'Deal {p} to ALL enemies.',exf:(S,u)=>hitAll(S,pw(u)),ps:'Start of phase: if she is the only one left, +3 EX power (once).',on:{start:(S,u)=>{if(S.units.length===1&&!u.once.a){u.once.a=1;buff(u,3)}}}},
  buns:{n:'Stranded Bunny Girl Guard',s:'Bunny (Stranded)',hp:5,p:2,ai:'rand',tags:['Odyssey'],ex:'Deal {p} to a random enemy (double if it is in the back row).',exf:(S,u)=>{const O=foe(S);const t=pick(O.units);if(t)hit(O,t,pw(u)*(O.units.indexOf(t)>0?2:1))},
   ps:'End of phase: another Odyssey ally gets +1 max HP.',on:{end:(S,u)=>{const t=pick(S.units.filter(x=>x!==u&&has(x,'Odyssey')));if(t){t.max++;t.hp++}}}},
- hips:{n:'Shabby Hippie',tags:['Pursuer'],s:'Shabby Hippie',hp:7,p:2,ai:'front',ex:'Deal {p} to the front enemy and recover HP equal to the damage dealt.',exf:(S,u)=>heal(u,hitFront(S,pw(u))),ps:'Wait and observe the battle.'},
+ hips:{n:'Shabby Hippie',tags:['Pursuer'],s:'Shabby Hippie',hp:7,p:2,ai:'front',ex:'Deal {p} to the front enemy and recover HP equal to the damage dealt (up to {h2}).',exf:(S,u)=>{const h=hv(u,2);heal(u,Math.min(h,hitFront(S,pw(u))||0))},ps:'Wait and observe the battle.'},
  hipt:{n:'Tattered Hippie',tags:['Pursuer'],s:'Tattered Hippie',hp:6,p:0,ai:'shield',ex:'Give all allies shield equal to the cost of a random card in your hand, then that card costs 0.',
   exf:(S,u)=>{const O=foe(S);const c=pick(O.hand);if(!c)return;const v=cc(O,c);S.units.forEach(x=>shield(x,v));c.zero=true},ps:'Wait and observe the battle.'},
  hiph:{n:'Hungry Hippie',tags:['Pursuer'],s:'Hungry Hippie',hp:5,p:2,ai:'front',ex:'Deal {p} to the front enemy.',exf:(S,u)=>hitFront(S,pw(u)),ps:'End of phase: gains EX power equal to the cost of a random card in your hand, then that card costs 0.',
@@ -1534,12 +1537,12 @@ const UN={
   forms:{surf:{c:0,tg:null,exn:'Surfacing!',ex:'Deal 3 to the front enemy and 1 to a random back-row enemy, then she surfaces. Her next EX Skill becomes Diving, Start! again.',
    exf:(S,u)=>{const O=foe(S);hit(O,O.units[0],3+pw(u));const b=pick(backsT(O));if(b)hit(O,b,1);u.sub=0;u.form=null}}},
   ps:"Start of each of her phases: recover 1 HP (up to max). Every 3rd phase of yours: deal 1 to a random enemy, and it gets -1 EX power.",on:{start:(S,u)=>{if(u.hp<u.max)heal(u,1);if(S.ph%3!==0)return;const O=foe(S),t=pick(O.units);if(!t)return;hit(O,t,1);if(O.units.includes(t)&&t.pow>0)buff(t,-1)}},badge:u=>u.sub?'SUBMERGED':''},
- kotone:{n:'Kotone',s:'Kotone',jp:'コトネ',hp:13,c:2,p:2,tags:['Odyssey','DivingClub'],ex:'Recover 3 HP, then deal {p} to the front enemy. Her next EX Skill gets +1 power.',
-  exf:(S,u)=>{heal(u,3);const O=foe(S),f=O.units[0];hit(O,f,pw(u));if(f&&O.units.includes(f)&&Math.random()<.3)expose(f,S);u.nx=(u.nx||0)+1},
+ kotone:{n:'Kotone',s:'Kotone',jp:'コトネ',hp:13,c:2,p:2,tags:['Odyssey','DivingClub'],ex:'Recover {h3} HP, then deal {p} to the front enemy. Her next EX Skill gets +1 power.',
+  exf:(S,u)=>{heal(u,hv(u,3));const O=foe(S),f=O.units[0];hit(O,f,pw(u));if(f&&O.units.includes(f)&&Math.random()<.3)expose(f,S);u.nx=(u.nx||0)+1},
   ps:'When her EX Skill hits: 30% chance the target is Exposed (takes +1 damage from every hit) until your next phase.'},
  nanami:{n:'Nanami',s:'Nanami',jp:'ナナミ',hp:12,c:3,p:2,tags:['Odyssey','SevenPrisoners'],anim:'slash',
-  ex:"Deal {p} to the front enemy and 1 to a random back-row enemy (to the front enemy if there is no back row). The front enemy can't switch next phase. Then recover 1~2 HP.",
-  exf:(S,u)=>{const O=foe(S),f=O.units[0],loc=anyZone();hit(O,f,pw(u)+(loc?1:0));if(f&&O.units.includes(f))f.noSw=true;const b=pick(backsT(O));hit(O,b||O.units[0],1);heal(u,loc?2:1+rnd(2))},
+  ex:"Deal {p} to the front enemy and 1 to a random back-row enemy (to the front enemy if there is no back row). The front enemy can't switch next phase. Then recover {h1}~{h2} HP.",
+  exf:(S,u)=>{const O=foe(S),f=O.units[0],loc=anyZone();hit(O,f,pw(u)+(loc?1:0));if(f&&O.units.includes(f))f.noSw=true;const b=pick(backsT(O));hit(O,b||O.units[0],1);heal(u,loc?hv(u,2):hv(u,1)+rnd(2))},
   ps:'While any Location card is in play: her EX Skill deals 1 more damage and always recovers 2 HP.'},
  /* ---- new specials ---- */
  shiroko_sw:{n:'Shiroko (Swimsuit)',s:'Shiroko',jp:'シロコ（水着）',sp:1,c:3,cd:3,p:3,tags:['Abydos','Countermeasure'],tg:'enemyAny',ex:'Deal {p} to a chosen enemy. It is Exposed (takes +1 damage from every hit) until your next phase.',
@@ -1569,8 +1572,8 @@ const UN={
   exf:(S,u)=>{const m=mkMul(u),d=n=>Math.round(n*m);if(u.hp<u.max/2)hitFront(S,d(1));else{hitFront(S,d(pw(u)));hitBacks(S,d(1))}mkRecoil(S,u)},
   intent:(S,u)=>{const m=mkMul(u),d=n=>Math.round(n*m);return u.hp<u.max/2?['ATK '+d(1),'']:['ATK '+d(pw(u))+' +'+d(1),'']},
   ps:'Adaptation: while below 50% HP, her EX Skill only deals 1 to the front enemy, and she recovers 6 HP at the start of each of her phases. Overflow: for every full 100% of max HP she has above 100%, she deals 50% more damage (up to +300%). Recoil: after her EX Skill, she takes damage equal to 10% of her current HP (rounded up, ignores shield).',on:{start:(S,u)=>{if(u.hp<u.max/2)heal(u,6)}}},
- ein:{n:'Ein',s:'Ein',jp:'アイン',hp:7,c:2,p:0,ai:'buff',tags:['Decagrammaton'],ex:'Recover 2 HP for every other ally, then switch with a random ally.',
-  exf:(S,u)=>{S.units.filter(x=>x!==u).forEach(x=>heal(x,2));switchRandom(S,u)},
+ ein:{n:'Ein',s:'Ein',jp:'アイン',hp:7,c:2,p:2,ai:'buff',tags:['Decagrammaton'],ex:'Recover {p} HP for every other ally, then switch with a random ally.',
+  exf:(S,u)=>{const h=pw(u);S.units.filter(x=>x!==u).forEach(x=>heal(x,h));switchRandom(S,u)},
   ps:'At the end of her phase: allied Malkuth gains 1 shield.',on:{end:(S,u)=>S.units.filter(x=>x.id==='malkuth').forEach(x=>shield(x,1))}},
  sof:{n:'Sof',s:'Sof',jp:'ソフ',hp:8,c:3,p:3,ai:'front',tags:['Decagrammaton'],ex:'Deal {p} to the front enemy, then switch with a random ally.',exf:(S,u)=>{hitFront(S,pw(u));switchRandom(S,u)},
   ps:'At the start of her phase: if her HP is full, +1 EX power this phase.',on:{start:(S,u)=>{if(u.hp>=u.max){u.powPh++;fx(u,'+1 PWR','blk')}}}},
@@ -1957,7 +1960,7 @@ async function enemyPhase(){
  {const f0=E.units[0];const d0=f0&&UN[f0.id];if(d0&&d0.lock&&d0.lock(E,f0)){const i=E.units.findIndex(x=>!(UN[x.id].lock&&UN[x.id].lock(E,x)));if(i>0){swapIdx(E,i);log(`${UN[E.units[0].id].s} steps up to the front.`);render();await sleep(400)}}}
  const f=E.units[0];
  if(f&&f.bld>0)log(`${UN[f.id].s||UN[f.id].n} is Blinded and can't act.`);
- if(f&&!(f.bld>0)){const d=uDef(f);if(!(d.lock&&d.lock(E,f))){log(`${d.s||d.n}: ${d.ex.replace('{p}',pw(f))}`);const G=await animEx(E,f);const f0=FX.length;runEx(E,f);if(!await seqHits(G,f0))await exShoot(G);render();await landEx(G,f.uid);await sleep(550);if(checkEnd()){B.busy=false;return render()}}}
+ if(f&&!(f.bld>0)){const d=uDef(f);if(!(d.lock&&d.lock(E,f))){log(`${d.s||d.n}: ${hT(d.ex.replace('{p}',pw(f)),f)}`);const G=await animEx(E,f);const f0=FX.length;runEx(E,f);if(!await seqHits(G,f0))await exShoot(G);render();await landEx(G,f.uid);await sleep(550);if(checkEnd()){B.busy=false;return render()}}}
  for(const s of E.specials){const d=UN[s.id];if(s.cd<=0&&(!d.ready||d.ready(s))){log(`${d.s} uses SP!`);const G=await animSp(E,s);const f0=FX.length;d.exf(E,s);s.cd=d.cd;if(!await seqHits(G,f0))await spShoot(G);await spLand(G);render();await sleep(500);if(checkEnd()){B.busy=false;return render()}}}
  endPhaseCleanup(E);render();await sleep(350);if(checkEnd()){B.busy=false;return render()}
  B.ep=false;startPhase(P);log('Your phase.');if(checkEnd()){B.busy=false;return render()}await phaseIntro(P,P.ph);B.busy=false;render();
@@ -2513,10 +2516,10 @@ function mcHTML(){if(!MC)return'';const nt=MC.team&&RUN?RUN.st.length+RUN.sp.len
   <button class="mcx" data-act="mcclose" aria-label="Close">×</button></div>`}
 /* big detail view: card on the left, header + fold-out skill sections on the right, arrows step through the list */
 function dvBlock(id,icon,name,chips,body,key){const shut=DV.fold.has(key);return`<div class="dvb ${shut?'shut':''}"><button class="dvh" data-act="dvfold" data-arg="${key}"><span class="dvi">${ico(icon)}</span><span class="dvn"><b>${esc(name)}</b>${chips?`<span class="dvc">${chips}</span>`:''}</span><span class="dvv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 9.4 L12 15.2 L19.2 9.4" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>${shut?'':`<div class="dvbd">${body}</div>`}</div>`}
-function dvBody(x){if(x.u){const id=x.u,d=UN[id],K=SKN[id]||{};const ex=(d.ex||'').replace('{p}',d.p);const ty=typeOf(ex);
+function dvBody(x){if(x.u){const id=x.u,d=UN[id],K=SKN[id]||{};const ex=(d.ex||'').replace('{p}',d.p).replace(/\{h(\d+)\}/g,'$1');const ty=typeOf(ex);
   const chips=`${d.c!=null?`<i class="co">${ico('coin')}${d.c}</i>`:''}${d.p&&ty==='Attack Type'?`<i class="pw">${ico('flame')}${d.p}</i>`:''}`;
   return{title:d.n,face:unitFace(id,d.sp?null:(x.hp??stuMax(id))),html:dvBlock(id,ty==='Attack Type'?'bolt':'star',K.exn||(d.sp?'SP Skill':'EX Skill'),chips,`<div class="dvt">${ico(ty==='Attack Type'?'bolt':'star')}${ty}</div>${d.sp&&d.cd?`<p>Cooldown: ${d.cd} turn${d.cd===1?'':'s'}</p>`:''}<p>${esc(ex)}</p>${flP(K.fl)}`,'ex')
-   +(d.forms?Object.entries(d.forms).map(([fk,f])=>dvBlock(id,'star',f.exn||fk,`<i class="co">${ico('coin')}${f.c}</i>`,`<div class="dvt">${ico('star')}Changed EX Skill</div><p>${esc((f.ex||'').replace('{p}',d.p))}</p>`,'f'+fk)).join(''):'')
+   +(d.forms?Object.entries(d.forms).map(([fk,f])=>dvBlock(id,'star',f.exn||fk,`<i class="co">${ico('coin')}${f.c}</i>`,`<div class="dvt">${ico('star')}Changed EX Skill</div><p>${esc((f.ex||'').replace('{p}',d.p).replace(/\{h(\d+)\}/g,'$1'))}</p>`,'f'+fk)).join(''):'')
    +(d.ps?dvBlock(id,'heartp',K.psn||'Passive','',`<p>${esc(psTxt(d,d.p))}</p>`,'ps'):'')
    +`<div class="dvtag">${esc(tagLine(d))}</div>`}}
  const d=CD[x.k];return{title:d.n,face:cardFace(null,{k:x.k}),html:dvBlock(x.k,TYPE_IC[d.t],d.n,`<i class="co">${ico('coin')}${d.c}</i>${d.dur?`<i class="du">${ico('equip')}${d.dur}</i>`:''}`,`<div class="dvt">${ico(TYPE_IC[d.t])}${TYPE_NM[d.t]}</div><p>${esc(d.x)}</p>${flP(cFl(x.k))}`,'c')+`<div class="dvtag">#${esc(TYPE_NM[d.t].replace(' Card',''))}${d.club?'#'+esc(tagN(d.club)):''}</div>`}}
@@ -2530,7 +2533,7 @@ function openDV(list,i){DV={list,i:+i||0,fold:new Set(),an:1};render();DV.an=0}
 function unitFace(id,hp,max){return`<div class="art ua" style="${artBg('u:'+id)}">${hasArt('u:'+id)?'':phHTML(id)}</div>${hp!=null?`<div class="hb me">${ico('heart')}<b>${hp<=0?'×':hp}</b></div>`:''}`}
 function cardPanel(k,cost,x='ovx'){const d=CD[k];return dpHTML(d.n,'',`<div class="blk"><span class="hx">${ico(TYPE_IC[d.t])}</span><div><b>${esc(d.n)}</b><div class="chips"><span class="cp co">${ico('coin')}${cost??d.c}</span>${d.dur?`<span class="cp du" title="Durability">${ico('equip')}${d.dur}</span>`:''}</div></div></div>
  <div class="ty">${ico(TYPE_IC[d.t])}${TYPE_NM[d.t]}</div><p>${esc(d.x)}</p>${flP(cFl(k))}${d.club?`<div class="tags">#${esc(tagN(d.club))}</div>`:''}`,x)}
-function unitPanel(id,x='ovx'){const d=UN[id],K=SKN[id]||{};const ex=(d.ex||'').replace('{p}',d.p);
+function unitPanel(id,x='ovx'){const d=UN[id],K=SKN[id]||{};const ex=(d.ex||'').replace('{p}',d.p).replace(/\{h(\d+)\}/g,'$1');
  return dpHTML(d.n,d.jp||'',`<div class="blk"><span class="hx">${ico(d.sp?'star':'bolt')}</span><div><b>${esc(K.exn||(d.sp?'SP Skill':'EX Skill'))}</b><div class="chips">${d.c!=null?`<span class="cp co">${ico('coin')}${d.c}</span>`:''}${d.sp?`<span class="cp cd">${ico('hourglass')}${d.cd}</span>`:`<span class="cp pw">${ico('flame')}${d.p}</span>`}</div></div></div>
  <div class="ty">${ico('bolt')}${d.sp?'Special':typeOf(ex)}</div><p>${esc(ex)}</p>${flP(K.fl)}
  ${d.ps?`<div class="blk"><span class="hx">${ico('heartp')}</span><div><b>${esc(K.psn||'Passive')}</b></div></div><p>${esc(psTxt(d,d.p))}</p>`:''}
@@ -2873,7 +2876,7 @@ function panelHTML(S,O){
   return dpHTML(d.n,'',`<div class="blk"><span class="hx">${ico(TYPE_IC[d.t])}</span><div><b>${esc(d.n)}</b><div class="chips"><span class="cp co">${ico('coin')}${cost}</span>${d.dur?`<span class="cp du" title="Durability">${ico('equip')}${d.dur}</span>`:''}</div></div></div>
   <div class="ty">${ico(TYPE_IC[d.t])}${TYPE_NM[d.t]}${c.disp?' · Disposable':''}</div><p>${esc(d.x)}${d.dmg?` <b class="now">(now ${d.dmg(c)})</b>`:''}</p>${flP(cFl(c.k))}${d.club?`<div class="tags">#${esc(tagN(d.club))}</div>`:''}`)}
  if(SEL.t==='unit'){const u=[...S.units,...O.units].find(x=>x.uid===SEL.uid);if(!u)return'';const d=uDef(u),mine=S.units.includes(u);
-  const cost=d.c==null?null:mine?exCost(S,u):d.c;const ex=(d.ex||'').replace('{p}',pw(u));
+  const cost=d.c==null?null:mine?exCost(S,u):d.c;const ex=(d.ex||'').replace('{p}',pw(u)).replace(/\{h(\d+)\}/g,(_,n)=>hv(u,+n));
   const K={...(SKN[u.id]||{}),exn:exName(u)};
   return dpHTML(d.n,d.jp||'',`<div class="blk"><span class="hx">${ico(typeOf(ex)==='Attack Type'?'bolt':'star')}</span><div><b>${esc(K.exn||'EX Skill')}</b><div class="chips">${cost!=null?`<span class="cp co">${ico('coin')}${cost}</span>`:''}<span class="cp pw">${ico('flame')}${pw(u)}</span></div></div></div>
   <div class="ty">${ico('bolt')}${typeOf(ex)}</div><p>${esc(ex)}</p>${flP(K.fl)}

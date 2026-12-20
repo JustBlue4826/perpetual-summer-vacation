@@ -123,6 +123,8 @@ Claude Code declined to keep developing it, so the work happens in claude.ai cha
 
 - Dec 20: Duels moved to a main title button (pink, "Duels / 2P · Local", between Infinite Tower and Tutorial). Bottom links: Sandbox, Download Save (`svdl`: every `acnsv2_*` localStorage key into `PSV-save-YYYY-MM-DD.json`), Upload Save (`svul` -> checks `app:'perpetual-summer-vacation'` -> confirm modal -> `svulGo` wipes `acnsv2_*`, writes the file's keys, reloads), Card Art. Custom card art isn't in the save file.
 
+- Dec 20: heal scaling. Pure heal EXs use {p} at 100% (Ein now p:2 and heals {p}; Trinity Rookie, Koharu, Atsuko already did). Heals inside damage EXs use `hv(u,base)` = base + 25% of EX power gained above the unit's base p (rounded toward 0), written `{hN}` in ex text (Kotone {h3}, Nanami {h1}~{h2}, Junko {h1}, Shabby Hippie heals damage dealt up to {h2}). `hT()`/the renderers fill {hN}.
+
 ## Still to do
 0. **Click ripples:** wait for Lily's reference screenshot/clip of the Blue Archive tap effect, then rebuild it in CSS. Lily is reviewing the new kits, statuses users, upgrade rules and badge list in game. Tokens: the game already has generated TEMP cards; nothing new built. Old-game characters/cards stay in `legacy_cards/` only. **Lily: don't over-test (tokens); decide if a test is worth it first.**
 1. **Android port: do NOT start until Lily explicitly says so.** Then: Capacitor project with webDir = the game folder, landscape lock, app icon, offline assets, and click-by-click steps for Windows starting from installing Android Studio (she has a Windows PC and no Android Studio yet), building the APK and putting it on her phone.
