@@ -2212,7 +2212,8 @@ function sbUnit(uid){const u=[...B.sides[0].units,...B.sides[1].units].find(x=>x
 /* ================= duel ================= */
 const DUEL_ROSTER=['ichika','hasumi','nagisa','mika','seia','azusa','hanako','tsurugi','iori','hina','hifumi','koharu','mashiro','shizuko','izuna',...NEW_S,...NEW_P,...DECA];
 /* bans: 1 each per 8 characters in the roster, at least 1, at most 3; P1, P2, P1, P2 ... on one shared screen */
-const banN=()=>Math.min(3,Math.max(1,Math.ceil(DUEL_ROSTER.length/8)));
+/* bans per player: 1 per 16 characters (min 1, max 3); both players get the same, so the total is always even */
+const banN=()=>Math.min(3,Math.max(1,Math.floor(DUEL_ROSTER.length/16)));
 function duelSetup(){DUEL={st:'ban',nb:banN(),bans:[[],[]],sel:null,ok:[false,false],p:[null,null]};DK=null;SCREEN='duel';render()}
 const banTurn=()=>{if(!DUEL)return-1;const n=DUEL.bans[0].length+DUEL.bans[1].length;return n>=DUEL.nb*2?-1:n%2};
 const banned=id=>!!(DUEL&&DK&&DK.ctx==='duel'&&DUEL.bans.some(b=>b.includes(id)));
