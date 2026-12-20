@@ -1634,7 +1634,7 @@ const CD0={
  rapid:{n:'Rapid Shooting',c:1,t:'spell',x:'Deal 2 to a random enemy, then draw 1.',p:S=>{hitRnd(S,2);draw(S,1)}},
  rocket:{n:'Rocket Launcher',c:5,t:'spell',x:'Deal 1 to a random enemy. +1 damage for every card you play while this is in your hand.',dmg:c=>1+c.bonus,p:(S,t,c)=>hitRnd(S,1+c.bonus)},
  coco:{n:'Coconut Drop',c:7,t:'spell',x:'Deal 7 to a random enemy. +1 damage for every card you draw while this is in your hand.',dmg:c=>7+c.bonus,p:(S,t,c)=>hitRnd(S,7+c.bonus)},
- dart:{n:'Dart Throw',c:2,t:'spell',x:'Deal 3 to a random enemy. If it hits the front row, a disposable copy returns to your hand.',p:S=>{const O=foe(S);const t=pick(O.units);if(!t)return;const f=O.units[0]===t;hit(O,t,3);if(f)gen(S,'dart')}},
+ dart:{n:'Dart Throw',c:2,t:'spell',x:'Deal 3 to a random enemy. If it hits the front row, a disposable copy returns to your hand (once per phase).',p:S=>{const O=foe(S);const t=pick(O.units);if(!t)return;const f=O.units[0]===t;hit(O,t,3);if(f&&!S.dartUsed){S.dartUsed=1;gen(S,'dart')}}},
  crus:{n:'Crusader-chan Vacation Mode!',c:3,t:'spell',club:'MakeUpWork',tg:'special',x:'An allied Special\'s cooldown -2. If she is Make-Up Work, it is fully reset.',p:(S,s)=>{s.cd=UN[s.id].tags.includes('MakeUpWork')?0:Math.max(0,s.cd-2)}},
  tea:{n:'Afternoon Tea Time',c:3,t:'spell',x:'Every card in your hand costs 1 less.',p:S=>S.hand.forEach(c=>c.pm--)},
  moto:{n:'Sanctus Faction Standard Motorcycle',c:1,t:'spell',tg:'allyEq',x:'An allied striker\'s equipment recovers 2 durability.',p:(S,t)=>t.eq.forEach(e=>e.dur+=2)},
@@ -1883,7 +1883,7 @@ function startBattle(mode,A,E,extra={}){
  else{if(mode!=='duel')B.sides.forEach(x=>x.hand.forEach(c=>x.seen.add(c.id)));render();if(!PASS&&!B.pickFront)banner('My Phase','TURN 1')}
 }
 function startPhase(S){
- S.ph++;S.exDisc=0;S.beachUsed=0;S.noEx=0;S.units.forEach(u=>{u.powPh=0;u.freeEx=false});
+ S.ph++;S.exDisc=0;S.beachUsed=0;S.dartUsed=0;S.noEx=0;S.units.forEach(u=>{u.powPh=0;u.freeEx=false});
  S.max=Math.min(10,2+S.ph);S.cost=S.max;
  if(foe(S).effects.includes('motiv')){S.cost=5;S.max=5}
  if(S.ph===1&&perk('cost')&&B.mode==='run'&&S===B.sides[0])S.cost++;
