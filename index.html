@@ -199,8 +199,26 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 .bu.lrh{isolation:isolate}.bu.lrh .cw{box-shadow:0 0 0 2px #b77bff,0 0 16px #8a3cff}
 .hx.lri img{width:62%;height:62%;object-fit:contain;position:relative;z-index:1}
 .lrhp{background:linear-gradient(180deg,#1f0a38,#2a0f4a);border-radius:10px;padding:6px 8px 4px;margin:0 -4px 6px;box-shadow:0 0 0 1px #6b3fb8,0 0 14px rgba(140,60,255,.45)}.lrhp .blk{background:rgba(120,60,200,.18)}.lrhp .blk b{color:#b996f2}.lrhp p,.lrhp .fl{color:#e2d4ff}.lrhp .ty{color:#c9b2f5}
-.drp{position:fixed;z-index:46;width:88px;height:44px;margin:-22px 0 0 -44px;background:url(assets/fx/drop_purple.png) center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 0 6px rgba(150,70,255,.7))}
-.drsp{position:fixed;z-index:46;width:130px;height:65px;margin:-32px 0 0 -65px;background:url(assets/fx/drop_purple.png) center/100% 100% no-repeat;pointer-events:none}
+/* Hina EX (see hinaCharge) */
+.hxw{position:absolute;inset:0;z-index:8;pointer-events:none;border-radius:8px;background:radial-gradient(ellipse at 50% 55%,#fff 0 55%,rgba(255,240,255,.92) 75%,rgba(255,225,255,.7));box-shadow:0 0 18px 8px rgba(255,255,255,.95),0 0 40px 16px rgba(240,190,255,.6);animation:hxw calc(var(--sp)*700ms) ease-out forwards}
+@keyframes hxw{0%{opacity:0}22%{opacity:1}45%{opacity:.85}100%{opacity:0}}
+.hxf{position:fixed;z-index:47;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#fff 0 38%,rgba(255,250,255,.97) 48%,rgba(255,215,255,.75) 60%,rgba(225,150,255,.35) 70%,transparent 76%);animation:hxf calc(var(--sp)*460ms) cubic-bezier(.2,.8,.4,1) forwards}
+@keyframes hxf{0%{transform:scale(.25);opacity:1}40%{transform:scale(1);opacity:1}100%{transform:scale(1.2);opacity:0}}
+.hxr{position:absolute;left:50%;top:58%;width:330%;aspect-ratio:1;margin:-165% 0 0 -165%;z-index:7;pointer-events:none;border-radius:50%;
+ background:conic-gradient(from 0deg,transparent 0 6%,rgba(255,255,255,.98) 16%,rgba(250,238,255,.96) 26%,rgba(224,186,255,.85) 36%,transparent 46% 54%,rgba(255,255,255,.98) 66%,rgba(246,228,255,.94) 76%,rgba(215,170,255,.8) 86%,transparent 96%),
+  repeating-conic-gradient(from 3deg,rgba(255,255,255,.0) 0 5deg,rgba(255,255,255,.55) 6deg,rgba(255,255,255,0) 8deg);
+ -webkit-mask:radial-gradient(circle,transparent 40%,rgba(0,0,0,.6) 46%,#000 52% 60%,rgba(0,0,0,.5) 65%,transparent 70%);mask:radial-gradient(circle,transparent 40%,rgba(0,0,0,.6) 46%,#000 52% 60%,rgba(0,0,0,.5) 65%,transparent 70%);
+ filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px #e7b8ff);animation:hxr calc(var(--sp)*1150ms) cubic-bezier(.25,.7,.4,1) forwards}
+.hxr.b2{width:270%;margin:-135% 0 0 -135%;top:54%;animation-duration:calc(var(--sp)*1000ms);animation-direction:normal;--r0:40deg;--r1:-420deg;opacity:.85}
+@keyframes hxr{0%{transform:rotateX(68deg) rotate(var(--r0,0deg)) scale(.4);opacity:0}18%{opacity:1}75%{opacity:1}100%{transform:rotateX(68deg) rotate(var(--r1,540deg)) scale(1.12);opacity:0}}
+.hxs{position:fixed;z-index:48;pointer-events:none;background:center/100% 100% no-repeat;transform-origin:50% 100%;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px rgba(255,150,240,.85))}
+.hxrow{position:fixed;z-index:46;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse closest-side,#fff 0 35%,rgba(255,240,255,.95) 50%,rgba(255,180,245,.75) 66%,rgba(240,120,230,.35) 82%,transparent 100%);mix-blend-mode:screen;animation:hxrow calc(var(--sp)*700ms) ease-out forwards}
+@keyframes hxrow{0%{transform:scale(.55,.4);opacity:0}18%{transform:scale(1,1);opacity:1}45%{opacity:.95}100%{transform:scale(1.08,1.05);opacity:0}}
+.hxd{position:fixed;z-index:48;pointer-events:none;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:radial-gradient(circle at 35% 30%,#fff 0 22%,#ead6ff 45%,#b780f0 85%,#9a5ee0);box-shadow:0 0 4px rgba(255,170,250,.8)}
+.hxp{position:fixed;z-index:46;pointer-events:none;border-radius:50%;border:3px solid rgba(255,255,255,.95);box-shadow:0 0 8px #fff,0 0 14px rgba(220,150,255,.9),inset 0 0 10px rgba(230,180,255,.8);animation:hxp calc(var(--sp)*650ms) ease-out forwards}
+@keyframes hxp{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.25);opacity:0;border-width:1px}}
+.hxt{position:absolute;inset:0;z-index:7;pointer-events:none;border-radius:8px;background:rgba(255,80,220,.55);mix-blend-mode:screen;animation:hxt calc(var(--sp)*650ms) ease-out forwards}
+@keyframes hxt{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
 .bu{position:relative;flex:none;width:var(--cw);height:var(--ch);cursor:pointer;transition:transform .15s}
 .bu .art{position:absolute;inset:0;z-index:1;border-radius:6px;background:center/100% 100% no-repeat;filter:var(--frm,) drop-shadow(0 3px 3px rgba(84,62,40,.38))}
 /* character cards have the original game's white frame: an outline that follows the card shape (incl. the cut corner).
@@ -905,6 +923,8 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 .banner.en{background:linear-gradient(90deg,transparent 4%,rgba(130,26,46,.78) 26%,rgba(150,32,54,.85) 50%,rgba(130,26,46,.78) 74%,transparent 96%)}
 .banner.en::before{background:radial-gradient(ellipse,rgba(255,170,185,.45),transparent 70%)}
 .banner.en b{color:#ffe7e9;text-shadow:0 0 16px rgba(255,120,145,.9),0 2px 0 rgba(90,10,25,.5)}
+/* the game's own 'My Phase' / 'Enemy Phase' lettering (CCG_Img_MyPhase / EnemyPhase) */
+.banner b.bimg{line-height:0;text-shadow:none}.banner b.bimg img{display:block;height:74px;width:auto}.banner.en b.bimg img{height:60px;margin:7px 0}
 @keyframes bn{0%{opacity:0;transform:scaleY(.25)}9%{opacity:1;transform:none}86%{opacity:1;transform:none}100%{opacity:0;transform:translateX(30px)}}
 /* reward cards appear one by one */
 .ov .panel{animation:pnl calc(var(--sp)*260ms) ease-out}
@@ -914,8 +934,8 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 .picks .big:nth-child(n+4){animation-delay:calc(var(--sp)*100ms)}
 @keyframes rpop{0%{transform:perspective(600px) rotateY(80deg) scale(.7);opacity:0}100%{transform:none;opacity:1}}
 /* VS intro */
-.vsov{position:fixed;inset:0;z-index:59;background:rgba(10,30,45,.35);cursor:pointer;animation:vin calc(var(--sp)*200ms) ease-out}
-.vsov.out{animation:vout calc(var(--sp)*300ms) forwards}
+.vsov{position:fixed;inset:0;z-index:59;background:#e9dcd6 url(assets/fx/ccg_bg_intro.webp) center/cover no-repeat;cursor:pointer;animation:vin calc(var(--sp)*180ms) ease-out}
+.vsov.out{animation:vout calc(var(--sp)*220ms) forwards}
 @keyframes vin{from{opacity:0}}
 .winov{position:fixed;inset:0;z-index:45;background:#0d2a44;animation:vin calc(var(--sp)*500ms) ease-out}
 .wst{overflow:hidden;font-family:Nunito,'Noto Sans JP',sans-serif}
@@ -957,32 +977,48 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 .wgo{position:absolute;left:0;right:0;bottom:34px;text-align:center;animation:wup calc(var(--sp)*400ms) ease-out calc(var(--sp)*1900ms) both}.wgo .btn{min-width:240px;font-size:20px}
 @keyframes vout{to{opacity:0}}
 .vstage{position:absolute;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px;transform:scale(var(--k))}
-.vband{position:absolute;left:-1000px;right:-1000px;top:40px;height:640px;background:linear-gradient(180deg,#2e93ab 0%,#277f97 48%,#2a8aa3 100%);box-shadow:0 0 0 4px rgba(255,255,255,.18),inset 0 30px 60px rgba(255,255,255,.12),inset 0 -30px 60px rgba(0,30,50,.2)}
-.vtray{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:18px;animation:vtr calc(var(--sp)*320ms) cubic-bezier(.2,.8,.3,1) both}
-.vtray.en{top:78px;--vt:-60px}.vtray.me{top:452px;--vt:60px}
+.vband{position:absolute;left:-1000px;right:-1000px;top:55px;height:601px;overflow:hidden;background:linear-gradient(180deg,#78c9d4 0 3px,#3a9aae 3px 6px,#2f8ba0 6px 16px,#2b8296 16px,#287c90 55%,#2a8296 100%);box-shadow:0 2px 0 rgba(255,255,255,.25),0 -1px 0 rgba(255,255,255,.3);animation:vin calc(var(--sp)*200ms) ease-out both}
+.vband i{position:absolute;inset:16px 0 0;background:radial-gradient(120% 60% at 30% 40%,rgba(120,210,225,.18),transparent 60%),repeating-linear-gradient(162deg,transparent 0 70px,rgba(130,215,228,.07) 70px 150px,transparent 150px 240px),radial-gradient(90% 50% at 75% 75%,rgba(110,200,215,.14),transparent 65%)}
+.vtray{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:6px;animation:vtr calc(var(--sp)*230ms) cubic-bezier(.2,.8,.3,1) both}
+.vtray.en{top:78px;--vt:-34px}.vtray.me{top:429px;--vt:34px}
 @keyframes vtr{from{transform:translate(-50%,var(--vt));opacity:0}}
-.vstr,.vsp{display:flex;gap:10px;padding:12px;border-radius:8px;background:rgba(60,110,130,.55);box-shadow:inset 0 0 0 4px rgba(214,240,248,.85),0 4px 12px rgba(0,30,50,.3)}
-.vtray.en .vstr,.vtray.en .vsp{background:rgba(150,80,90,.45);box-shadow:inset 0 0 0 4px rgba(255,214,218,.85),0 4px 12px rgba(0,30,50,.3)}
-.vc,.ve{position:relative;width:var(--vw,104px);height:calc(var(--vw,104px)*1.485);border-radius:6px;flex:none}
-.ve{background:rgba(40,70,90,.45);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
-.vtray.en .ve{background:rgba(120,50,60,.35)}
-.vc{background:#e8f1f9 center/100% 100% no-repeat;box-shadow:0 0 0 3px #fff,0 3px 8px rgba(0,0,0,.3);animation:vcp calc(var(--sp)*300ms) cubic-bezier(.2,.9,.3,1.25) both;overflow:hidden}
+.vstr,.vsp{display:flex;gap:12px;height:206px;box-sizing:border-box;padding:0 20px;align-items:center;border-radius:9px;background:linear-gradient(180deg,#617f8b,#58757f);box-shadow:inset 0 0 0 2px #4f6d78,inset 0 0 0 7px #9ad9e2,inset 0 0 0 9px #c9eef2,0 3px 10px rgba(0,40,55,.3)}
+.vstr{width:553px}.vsp{width:291px}
+.vtray.en .vstr,.vtray.en .vsp{background:linear-gradient(180deg,#8a6a72,#7f6068);box-shadow:inset 0 0 0 2px #6b5158,inset 0 0 0 7px #cdd0d4,inset 0 0 0 9px #eceef0,0 3px 10px rgba(0,40,55,.3)}
+.vsl{position:relative;width:var(--vw,119px);height:177px;flex:none;border-radius:8px;background:linear-gradient(180deg,#4f6a77,#465f6b);box-shadow:inset 0 0 0 2px #6f8c98,inset 0 3px 6px rgba(0,0,0,.18)}
+.vsp .vsl{width:119px}
+.vtray.en .vsl{background:linear-gradient(180deg,#7c5b63,#6c4f57);box-shadow:inset 0 0 0 2px #a1747d,inset 0 3px 6px rgba(0,0,0,.18)}
+.vc{position:absolute;inset:7px 6px;border-radius:7px;animation:vcp calc(var(--sp)*260ms) ease-out calc(var(--sp)*(280ms + var(--i)*70ms)) both}
+.vc .cw{border-radius:7px}
+.vc .art.ca{position:absolute;background:#dfe9f1 center/cover no-repeat}
 .vc .ph{border-radius:6px}
-@keyframes vcp{from{transform:scale(.4) rotate(-6deg);opacity:0}}
+.vc.dead .cw{background:#7d2a30;box-shadow:inset 0 0 0 1px #b0454b}
+.vc.dead .art.ca{filter:grayscale(.55) brightness(.72) contrast(.9)}
+.vc.dead::after{content:'';position:absolute;inset:0;border-radius:7px;background:linear-gradient(180deg,rgba(120,18,26,.5),rgba(110,14,22,.62));box-shadow:inset 0 0 0 3px #9c3238;pointer-events:none}
+.vc.dead b{position:absolute;left:4px;right:4px;bottom:4px;z-index:2;height:24px;border-radius:0 0 4px 4px;background:#8c2a30;color:#fff;font:600 14px/24px 'Noto Sans JP',Nunito,sans-serif;text-align:center}
+@keyframes vcp{0%{opacity:0;transform:scale(1.07);filter:brightness(2.2)}60%{opacity:1}100%{opacity:1;transform:none;filter:none}}
 .vmid{position:absolute;left:0;right:0;top:300px;height:130px}
-.vlogo{position:absolute;left:50%;top:4px;transform:translateX(-50%);font:italic 700 92px/1 'Lobster Two',Georgia,serif;color:#fff4c4;text-shadow:0 0 18px rgba(255,240,170,.9),0 3px 0 #b88a1e,0 6px 14px rgba(0,0,0,.35);animation:vlg calc(var(--sp)*450ms) cubic-bezier(.2,.9,.3,1.3) calc(var(--sp)*250ms) both}
-@keyframes vlg{0%{transform:translateX(-50%) scale(2.2);opacity:0;filter:brightness(3)}100%{transform:translateX(-50%) scale(1);opacity:1;filter:none}}
-.vrs{position:absolute;left:50%;top:96px;transform:translateX(-50%);font:800 17px Nunito;color:#eafaff;white-space:nowrap;animation:vin calc(var(--sp)*300ms) calc(var(--sp)*500ms) both}
-.vtag{position:absolute;top:34px;width:230px;height:36px;padding:0 16px;display:flex;align-items:center;font:800 16px Nunito;color:#fff;border-radius:4px;white-space:nowrap;overflow:hidden;animation:vtg calc(var(--sp)*350ms) cubic-bezier(.2,.8,.3,1) calc(var(--sp)*350ms) both}
-.vtag.me{left:310px;background:linear-gradient(90deg,#174e63,#1f6278);box-shadow:inset 5px 0 0 #6fd3ec;--vx:-80px}
-.vtag.en{right:310px;justify-content:flex-end;background:linear-gradient(90deg,#7b2534,#5e1a27);box-shadow:inset -5px 0 0 #ffb3bd;--vx:80px}
-@keyframes vtg{from{transform:translateX(var(--vx));opacity:0}}
+.vlogo{position:absolute;left:50%;top:-8px;width:200px;margin-left:-100px;height:96px;display:flex;justify-content:center;align-items:flex-start}
+.vlogo img{display:block;height:84px;width:auto;animation:vlg calc(var(--sp)*320ms) cubic-bezier(.2,.8,.3,1) calc(var(--sp)*120ms) both}
+.vlogo .v1{--vx:-26px;margin-right:-10px}.vlogo .v2{--vx:26px;margin-top:1px}
+@keyframes vlg{from{transform:translateX(var(--vx));opacity:0}}
+.vorb{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-68px 0 0 -75px;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,transparent 0 300deg,rgba(150,240,255,0) 300deg,rgba(150,240,255,.85) 352deg,#fff 358deg,transparent 360deg);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px),#000 calc(100% - 1px),transparent 100%);mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px),#000 calc(100% - 1px),transparent 100%);filter:drop-shadow(0 0 4px #9ff0ff);transform:scaleY(.62) rotate(0deg);animation:vorb calc(var(--sp)*2600ms) linear calc(var(--sp)*700ms) infinite both;opacity:0}
+@keyframes vorb{0%{opacity:0;transform:scaleY(.62) rotate(-40deg)}10%{opacity:1}55%{opacity:1}75%,100%{opacity:0;transform:scaleY(.62) rotate(320deg)}}
+.vrs{position:absolute;left:50%;top:91px;transform:translateX(-50%);font:500 23px/1 'Noto Sans JP',Nunito,sans-serif;color:#f1e7bf;white-space:nowrap;text-shadow:0 1px 2px rgba(0,40,50,.35);animation:vin calc(var(--sp)*260ms) calc(var(--sp)*200ms) both}
+.vtag{position:absolute;top:39px;width:252px;height:43px;box-sizing:border-box;display:flex;align-items:center;color:#fff;border-radius:7px;overflow:hidden;animation:vtg calc(var(--sp)*300ms) cubic-bezier(.2,.8,.3,1) calc(var(--sp)*140ms) both}
+.vtag span{display:block;overflow:hidden;text-overflow:ellipsis}
+.vtag.me{left:223px;padding:0 14px 0 23px;font:400 20px/1.1 'Noto Sans JP',Nunito,sans-serif;white-space:nowrap;background:linear-gradient(180deg,#145767,#0f4b59);box-shadow:inset 0 0 0 2px #2e8395,inset 0 0 0 3px rgba(150,220,232,.25),0 2px 4px rgba(0,30,40,.25);transform-origin:100% 50%}
+.vtag.me::before{content:'';position:absolute;left:10px;top:10px;bottom:10px;width:3px;border-radius:2px;background:#8fe1ee}
+.vtag.en{left:801px;padding:0 20px 0 14px;justify-content:flex-end;text-align:right;font:400 13px/1.12 'Noto Sans JP',Nunito,sans-serif;background:linear-gradient(180deg,#77353a,#682d32);box-shadow:inset 0 0 0 2px #a86a6f,inset 0 0 0 3px rgba(240,215,218,.5),0 2px 4px rgba(0,30,40,.25);transform-origin:0 50%}
+.vtag.en::after{content:'';position:absolute;right:9px;top:10px;bottom:10px;width:3px;border-radius:2px;background:#e9d3d5}
+.vtag.en span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal}
+@keyframes vtg{from{transform:scaleX(.35);opacity:0}}
 .stx{position:absolute;left:-4px;right:-4px;bottom:24px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;z-index:6;pointer-events:none}
 .stx i{font:900 10px/14px Nunito;font-style:normal;color:#fff;background:rgba(40,52,72,.88);border-radius:4px;padding:0 4px;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.3)}
 .slashfx{position:fixed;width:calc(220px * var(--k));height:calc(220px * var(--k));margin:calc(-110px * var(--k)) 0 0 calc(-110px * var(--k));z-index:80;pointer-events:none;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #7fd8ff);animation:slashA calc(var(--sp)*560ms) ease-out forwards}
 .slashfx svg{width:100%;height:100%}
 @keyframes slashA{0%{opacity:0;transform:rotate(-70deg) scale(.6)}25%{opacity:1}70%{opacity:1;transform:rotate(25deg) scale(1.08)}100%{opacity:0;transform:rotate(40deg) scale(1.15)}}
-.vskip{position:absolute;right:40px;bottom:50px;font:800 13px Nunito;color:rgba(255,255,255,.75)}
+.vskip{position:absolute;right:40px;bottom:72px;font:800 13px Nunito;color:rgba(255,255,255,.7);animation:vin calc(var(--sp)*400ms) calc(var(--sp)*900ms) both}
 /* card body: every card is a white card with the art inset (the art files are only the picture with its notch) */
 .cw{position:absolute;inset:0;border-radius:8px;background:linear-gradient(170deg,#ffffff 0%,#f6f9fb 55%,#e9f0f4 100%);box-shadow:inset 0 0 0 1px rgba(140,175,195,.5),0 3px 7px rgba(64,46,28,.32);pointer-events:none}
 .art.ca{inset:4.6% 5.2% 3.8%;border-radius:4px;filter:none}
@@ -1120,7 +1156,7 @@ let SVUP=null;let SPD=1;try{const v=+localStorage.getItem('acnsv2_spd');SPD=v===
 const sleep=ms=>new Promise(r=>setTimeout(r,window.__FAST?0:ms/SPD));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bt=(label,act,arg='',cls='',dis=false)=>`<button class="btn ${cls}" data-act="${act}" data-arg="${esc(arg)}" ${dis?'disabled':''}><span>${label}</span></button>`;
-function banner(a,b,cls=''){if(window.__FAST||BOTSIM)return;const d=document.createElement('div');d.className='banner '+cls;d.innerHTML=`<b>${a}</b>${b?`<span>${b}</span>`:''}`;document.body.appendChild(d);setTimeout(()=>d.remove(),1300/SPD)}
+function banner(a,b,cls=''){if(window.__FAST||BOTSIM)return;const d=document.createElement('div');d.className='banner '+cls;const im={'My Phase':'ccg_ph_my','Enemy Phase':'ccg_ph_en'}[a];d.innerHTML=`${im?`<b class="bimg"><img src="assets/fx/${im}.png" alt="${a}"></b>`:`<b>${a}</b>`}${b?`<span>${b}</span>`:''}`;document.body.appendChild(d);setTimeout(()=>d.remove(),1300/SPD)}
 let BOTSIM=false;
 /* Duels: 1 minute per player phase (Dec 21). Counts only while that player can act and no popup is open; at 0 the phase ends. */
 let TMR={key:'',left:60};const tmrTxt=()=>{const l=Math.max(0,Math.ceil(TMR.left));return`${Math.floor(l/60)}:${String(l%60).padStart(2,'0')}`};
@@ -1179,14 +1215,15 @@ function shieldFX(host,txt,i){setTimeout(()=>{if(!host.isConnected)return;addTo(
 function textFX(host,txt,i){setTimeout(()=>{if(!host.isConnected)return;addTo(host,'pwf'+(/PWR|ATK/.test(txt)?'':' gry'),esc(txt))},D(i*90))}
 /* --- EX skill (player or enemy front card) --- */
 async function animEx(S,u,t){if(window.__FAST)return null;const el=elU(u.uid);if(!el)return null;
- const col=exCol(u.id),enemy=!!UN[u.id].ai;const G=ghostOf(el);G.drop=!!u.lrH;G.inner.style.setProperty('--col',col);
+ const col=exCol(u.id),enemy=!!UN[u.id].ai;const G=ghostOf(el);G.hina=u.id==='hina';G.inner.style.setProperty('--col',col);
  const targets=aimEls(S,uDef(u).ex,t);const slash=UN[u.id].anim==='slash';
  const purple=!enemy&&['#8a6bff','#c26bff'].includes(col);
  if(!enemy){
   const pose='translate(44px,-52px) rotate(-18deg) scale(1.32)';G.pose=pose;
   addTo(G.inner,'bfl');G.inner.animate([{transform:'none'},{transform:pose}],{duration:D(450),easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});await sleep(450);
   addTo(G.inner,'exdk');await sleep(110);
-  if(purple){
+  if(G.hina){await sleep(120);await hinaCharge(G,foe(S).units.map(x=>elU(x.uid)).filter(Boolean))}
+  else if(purple){
    /* purple crystal shards shoot up, a pink-purple swirl wraps the card */
    addTo(G.inner,'exsw');addTo(G.inner,'exsw b2');G.inner.classList.add('exg');
    for(let k=0;k<11;k++)addTo(G.inner,'exsh','',`--x:${12+rnd(76)}%;--a:${-38+rnd(76)}deg;--h:${48+rnd(56)}px;--dl:calc(var(--sp)*${k*40}ms)`);await sleep(700);
@@ -1206,18 +1243,38 @@ async function animEx(S,u,t){if(window.__FAST)return null;const el=elU(u.uid);if
  if(slash){const O=foe(S);G.fe=O.units[0]&&elU(O.units[0].uid);const be=backsT(O).map(x=>elU(x.uid)).filter(Boolean);G.b1=be.length?pick(be):null}
  return G}
 /* the shot(s) of a lifted EX card. Runs after the effect is applied but before the board re-renders */
-/* Hina (released): purple water droplets like the minigame's swimsuit EX (texture from the card game's FX_TEX_Water_RGB_01a, tinted) */
-async function dropShot(a,b,ms){const dx=b.x-a.x,dy=b.y-a.y,ang=Math.atan2(dy,dx)*180/Math.PI;const N=1;const ps=[];
- for(let i=0;i<N;i++){const o=document.createElement('div');o.className='drp';const off=(i-(N-1)/2)*14,ox=-Math.sin(ang*Math.PI/180)*off,oy=Math.cos(ang*Math.PI/180)*off,sc=.65+Math.random()*.45;
-  o.style.cssText=`left:${a.x}px;top:${a.y}px`;FXL.appendChild(o);
-  ps.push(o.animate([{transform:`translate(${ox*.3}px,${oy*.3}px) rotate(${ang}deg) scale(${sc*.4})`,opacity:0},{transform:`translate(${dx*.15+ox}px,${dy*.15+oy}px) rotate(${ang}deg) scale(${sc})`,opacity:1,offset:.15},{transform:`translate(${dx+ox*.4}px,${dy+oy*.4}px) rotate(${ang}deg) scale(${sc*1.1})`,opacity:1}],{duration:ms*(1+i*.12),delay:i*D(35),easing:'cubic-bezier(.4,0,.9,.6)',fill:'forwards'}).finished.then(()=>o.remove()))}
- await sleep(ms*SPD);dropSplash(b,ang)}
-function dropSplash(p,ang){for(let i=0;i<1;i++){const e=document.createElement('div');e.className='drsp';e.style.cssText=`left:${p.x}px;top:${p.y}px`;FXL.appendChild(e);const a=ang+(Math.random()-.5)*20;
-  e.animate([{transform:`rotate(${a}deg) translateX(0) scale(.3)`,opacity:1},{transform:`rotate(${a}deg) translateX(46px) scale(1)`,opacity:.9,offset:.5},{transform:`rotate(${a}deg) translateX(70px) scale(1.15)`,opacity:0}],{duration:D(420),easing:'ease-out',fill:'forwards'}).finished.then(()=>e.remove())}}
+/* Hina's EX, matched to the minigame (normal and Limit Released): the lifted card fills with white light, a white flash bursts,
+   violet water jets spray up toward the enemies while a white-lilac water swirl spins around her, then a pink-white flash
+   covers the enemy row and water splashes up on every target (hits all land together, no travelling projectile) */
+const HXS=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%239d5fe6' stop-opacity='.85'/%3E%3Cstop offset='.28' stop-color='%23d9b8ff' stop-opacity='.9'/%3E%3Cstop offset='.5' stop-color='%23fff'/%3E%3Cstop offset='.72' stop-color='%23ecd9ff' stop-opacity='.92'/%3E%3Cstop offset='1' stop-color='%23a868ea' stop-opacity='.85'/%3E%3C/linearGradient%3E%3ClinearGradient id='f' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.7' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cmask id='m'%3E%3Crect width='20' height='100' fill='url(%23f)'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23m)'%3E%3Cpath d='M10 6C15.5 6 17.5 11 16 16.5C14.6 22 14.2 30 13.6 40C13 52 12.6 70 11.6 100H8.4C7.4 70 7 52 6.4 40C5.8 30 5.4 22 4 16.5C2.5 11 4.5 6 10 6Z' fill='url(%23g)' stroke='%238a4ad6' stroke-opacity='.7' stroke-width='.7'/%3E%3Cpath d='M8.6 10.5C8.2 20 8.6 36 9.2 60' fill='none' stroke='%23fff' stroke-width='1.3' stroke-linecap='round' opacity='.9'/%3E%3C/g%3E%3Ccircle cx='10.5' cy='2.2' r='1.9' fill='%23f3e6ff' stroke='%239d5fe6' stroke-opacity='.6' stroke-width='.4'/%3E%3C/svg%3E")`;
+function hxShard(x,y,ang,len,dist,dur,delay,w=20){const k=K();const e=document.createElement('div');e.className='hxs';e.style.cssText=`left:${x}px;top:${y}px;width:${w*k}px;height:${len*k}px;margin:${-len*k}px 0 0 ${-w*k/2}px;background-image:${HXS}`;FXL.appendChild(e);
+ const r=ang*Math.PI/180,dx=Math.sin(r)*dist*k,dy=-Math.cos(r)*dist*k;
+ e.animate([{transform:`rotate(${ang}deg) scale(.5,.2)`,opacity:0},{transform:`translate(${dx*.25}px,${dy*.25}px) rotate(${ang}deg) scale(1,1)`,opacity:1,offset:.25},{transform:`translate(${dx*.85}px,${dy*.85}px) rotate(${ang}deg) scale(.95,1.05)`,opacity:1,offset:.75},{transform:`translate(${dx}px,${dy}px) rotate(${ang}deg) scale(.6,.9)`,opacity:0}],{duration:D(dur),delay:D(delay),easing:'cubic-bezier(.2,.7,.4,1)',fill:'both'}).finished.then(()=>e.remove())}
+function hxDrops(x,y,n,spread=70,up=110){const k=K();for(let i=0;i<n;i++){const e=document.createElement('div');e.className='hxd';const sz=(5+Math.random()*7)*k;e.style.cssText=`left:${x}px;top:${y}px;width:${sz}px;height:${sz*1.15}px;margin:${-sz/2}px 0 0 ${-sz/2}px`;FXL.appendChild(e);
+ const vx=(Math.random()-.5)*2*spread*k,vy=-(up*.5+Math.random()*up)*k,g=up*1.4*k;
+ e.animate([0,.25,.5,.75,1].map(t=>({transform:`translate(${vx*t}px,${vy*t+g*t*t}px) scale(${1-t*.45})`,opacity:t<.7?1:1-(t-.7)/.3})),{duration:D(520+Math.random()*200),delay:D(Math.random()*90),easing:'linear',fill:'both'}).finished.then(()=>e.remove())}}
+function hxRipple(x,y,w){const k=K();const e=document.createElement('div');e.className='hxp';e.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${w*.32}px;margin:${-w*.16}px 0 0 ${-w/2}px`;FXL.appendChild(e);setTimeout(()=>e.remove(),D(700)+100)}
+async function hinaCharge(G,targets){const k=K();
+ addTo(G.inner,'hxw');await sleep(150);
+ const c=ctr(G.inner.getBoundingClientRect());const f=document.createElement('div');f.className='hxf';f.style.cssText=`left:${c.x}px;top:${c.y}px;width:${300*k}px;height:${300*k}px;margin:${-150*k}px 0 0 ${-150*k}px`;FXL.appendChild(f);setTimeout(()=>f.remove(),D(700)+100);
+ addTo(G.inner,'hxr');addTo(G.inner,'hxr b2');G.inner.classList.add('exg');hxDrops(c.x,c.y,14,120,180);
+ const tc=targets.length?targets.map(e=>ctr(e.getBoundingClientRect())):[{x:c.x,y:c.y-300*k}];
+ for(let i=0;i<14;i++){const t=tc[i%tc.length];const base=Math.atan2(t.x-c.x,-(t.y-c.y))*180/Math.PI;const ang=Math.max(-70,Math.min(70,base+(Math.random()-.5)*46));
+  const dd=Math.hypot(t.x-c.x,t.y-c.y)/k;hxShard(c.x+(Math.random()-.5)*60*k,c.y+(Math.random()-.3)*40*k,ang,70+Math.random()*60,dd*(.75+Math.random()*.45),420+Math.random()*120,40+i*14,24+Math.random()*10)}
+ await sleep(330)}
+async function hinaImpact(els){if(!els.length)return;const k=K();const rs=els.map(e=>e.getBoundingClientRect());
+ const l=Math.min(...rs.map(r=>r.left)),t=Math.min(...rs.map(r=>r.top)),rr=Math.max(...rs.map(r=>r.right)),b=Math.max(...rs.map(r=>r.bottom));
+ const f=document.createElement('div');f.className='hxrow';const pw=90*k,ph=70*k;f.style.cssText=`left:${l-pw}px;top:${t-ph}px;width:${rr-l+pw*2}px;height:${b-t+ph*2}px`;FXL.appendChild(f);setTimeout(()=>f.remove(),D(760)+100);
+ els.forEach(e=>{const r=e.getBoundingClientRect(),bx=r.left+r.width/2,by=r.top+r.height*.82;addTo(e,'hxt');hxRipple(bx,by,r.width*1.5);
+   for(let i=0;i<6;i++){const sp=(i-2.5)/2.5;hxShard(bx+sp*r.width*.32,by,sp*38+(Math.random()-.5)*10,60+Math.random()*60*(1-Math.abs(sp)*.5),25+Math.random()*35,600,i*22,26+Math.random()*8)}
+   hxDrops(bx,by-r.height*.3,10,80,170)});
+ await sleep(170)}
+function hinaHit(p){const k=K();boom(p,'#e27bff','#fff0ff',150*k);for(let i=0;i<3;i++)hxShard(p.x+(i-1)*18*k,p.y+24*k,(i-1)*30,50+Math.random()*35,25+Math.random()*30,440,i*35,24);hxDrops(p.x,p.y,6,60,130)}
 async function exShoot(G){if(!G)return;const{targets,col,enemy,purple}=G;const from=ctr(G.inner.getBoundingClientRect());
  if(G.slash){const fe=G.fe,b1=G.b1;
   if(fe){const c=ctr(fe.getBoundingClientRect());slashFX(c)}if(b1)await shot(from,ctr(b1.getBoundingClientRect()),col,D(360),'');else await sleep(D(300));if(fe)boom(ctr(fe.getBoundingClientRect()),col,'#fff',150);return}
- if(targets.length){await Promise.all(targets.map(e=>G.drop?dropShot(from,ctr(e.getBoundingClientRect()),D(420)):shot(from,ctr(e.getBoundingClientRect()),enemy?'#ffae2a':col,D(enemy?300:420),enemy?'fire':purple?'pur':'')));
+ if(G.hina&&targets.length){await hinaImpact(targets);targets.forEach(e=>{hinaHit(ctr(e.getBoundingClientRect()));e.dataset.tint=''});await sleep(120)}
+ else if(targets.length){await Promise.all(targets.map(e=>shot(from,ctr(e.getBoundingClientRect()),enemy?'#ffae2a':col,D(enemy?300:420),enemy?'fire':purple?'pur':'')));
   targets.forEach(e=>{boom(ctr(e.getBoundingClientRect()),enemy?'#ff8a20':purple?'#c58bff':col,enemy?'#fff1b8':purple?'#ffe6ff':'#ffe1ec',enemy?190:150);e.dataset.tint=enemy||purple?'':'150deg'})}
  else{G.inner.classList.add('exg');await sleep(200)}}
 /* a skill that hits 2+ times: the card stays lifted and each hit flies and lands in turn (damage number + HP drop per hit).
@@ -1226,8 +1283,10 @@ async function seqHits(G,f0){if(!G||window.__FAST)return false;const ids=G.foeId
  const list=FX.slice(f0).filter(f=>ids.has(f.uid)&&(f.c==='dmg'||f.t==='BLOCK'));if(list.length<2)return false;
  FX=FX.filter(f=>!list.includes(f));const fin={};B.sides.forEach(X=>X.units.forEach(u=>fin[u.uid]=u.hp));const shown={};
  const {col,enemy,purple}=G;
+ if(G.hina)await hinaImpact([...new Set(list.map(f=>elU(f.uid)).filter(Boolean))]);
  for(const f of list){const el=elU(f.uid);if(!el)continue;const from=ctr(G.inner.getBoundingClientRect()),to=ctr(el.getBoundingClientRect());
-  if(G.drop)await dropShot(from,to,D(300));else await shot(from,to,enemy?'#ffae2a':col,D(enemy?240:300),enemy?'fire':purple?'pur':'');
+  if(G.hina){hinaHit(to);el.dataset.tint='';hitFX(el,f.t,0);const hb=el.querySelector('.hb b');if(hb&&f.c==='dmg'){const cur=shown[f.uid]??(+hb.textContent||0);const nv=Math.max(fin[f.uid]??0,cur-(Math.abs(parseInt(f.t,10))||0));shown[f.uid]=nv;hb.textContent=Math.max(0,nv)}await sleep(D(120));continue}
+  await shot(from,to,enemy?'#ffae2a':col,D(enemy?240:300),enemy?'fire':purple?'pur':'');
   boom(to,enemy?'#ff8a20':purple?'#c58bff':col,enemy?'#fff1b8':purple?'#ffe6ff':'#ffe1ec',enemy?170:140);el.dataset.tint=enemy||purple?'':'150deg';hitFX(el,f.t,0);
   const hb=el.querySelector('.hb b');if(hb&&f.c==='dmg'){const cur=shown[f.uid]??(+hb.textContent||0);const nv=Math.max(fin[f.uid]??0,cur-(Math.abs(parseInt(f.t,10))||0));shown[f.uid]=nv;hb.textContent=Math.max(0,nv)}
   await sleep(D(170))}
@@ -1341,16 +1400,18 @@ async function phaseIntro(S,turn){const nc=S.hand.filter(c=>!S.seen.has(c.id));n
  if(window.__FAST){nc.forEach(c=>HIDE.delete(c.id));render();return}
  B.busy=true;render();banner('My Phase','TURN '+turn);await sleep(1250);
  if(nc.length)await animDeal(nc,nc.length===1);B.busy=false;render()}
-/* VS screen before a run battle */
-function vsIntro(P,E,name){return new Promise(res=>{if(window.__FAST)return res();
- const tray=(X,en)=>{const n=Math.max(4,X.units.length),vw=n>4?Math.floor(470/n)-10:104;
-  const cs=X.units.map((u,i)=>`<div class="vc ua" style="animation-delay:calc(var(--sp)*${150+i*70}ms);${artBg('u:'+u.id)}">${hasArt('u:'+u.id)?'':phHTML(u.id)}</div>`).join('')+Array.from({length:n-X.units.length},()=>'<div class="ve"></div>').join('');
-  const sp=[...X.specials.map(s=>`<div class="vc ua" style="${artBg('u:'+s.id)}">${hasArt('u:'+s.id)?'':phHTML(s.id)}</div>`),...X.effects.map(f=>`<div class="vc" style="${artBg('e:'+f)}"></div>`)];while(sp.length<2)sp.push('<div class="ve"></div>');
-  return`<div class="vtray ${en?'en':'me'}" style="--vw:${vw}px"><div class="vstr">${cs}</div><div class="vsp" style="--vw:${vw}px">${sp.slice(0,2).join('')}</div></div>`};
+/* VS screen before a battle (matches the minigame's intro: teal band over the blurred board, enemy deck on top, yours below,
+   name tags either side of the VS. Cards pop in one column at a time; retreated students show greyed out with a red "Retreated" bar) */
+function vsIntro(P,E,name,o={}){return new Promise(res=>{if(window.__FAST)return res();
+ const card=(k,id,dead,i)=>`<div class="vsl"><div class="vc${dead?' dead':''}" style="--i:${i}"><div class="cw"></div><div class="art ca" style="${artBg(k)}">${hasArt(k)?'':phHTML(id)}</div>${dead?'<b>Retreated</b>':''}</div></div>`;
+ const tray=(X,en,roster)=>{const L=roster||X.units.map(u=>({id:u.id,dead:false}));const n=Math.max(4,L.length),vw=n>4?Math.floor((512-(n-1)*12)/n):119;
+  const cs=L.map((u,i)=>card('u:'+u.id,u.id,u.dead,i)).join('')+Array.from({length:n-L.length},()=>'<div class="vsl"></div>').join('');
+  const sp=[...X.specials.map(s=>'u:'+s.id),...X.effects.map(f=>'e:'+f)].slice(0,2).map((k,i)=>card(k,k.slice(2),false,n+i));while(sp.length<2)sp.push('<div class="vsl"></div>');
+  return`<div class="vtray ${en?'en':'me'}" style="--vw:${vw}px"><div class="vstr">${cs}</div><div class="vsp">${sp.join('')}</div></div>`};
  const d=document.createElement('div');d.className='vsov';
- d.innerHTML=`<div class="vstage"><div class="vband"></div>${tray(E,1)}<div class="vmid"><div class="vtag me">You</div><div class="vlogo">VS</div><div class="vtag en">${esc(name||'Enemy')}</div><div class="vrs">Round ${RUN.fl} Stage ${RUN.node+1}</div></div>${tray(P,0)}<div class="vskip">Tap to skip</div></div>`;
- document.body.appendChild(d);let done=false;const fin=()=>{if(done)return;done=true;d.classList.add('out');setTimeout(()=>{d.remove();res()},D(300))};
- d.addEventListener('click',fin);setTimeout(fin,D(2500))})}
+ d.innerHTML=`<div class="vstage"><div class="vband"><i></i></div>${tray(E,1)}<div class="vmid"><div class="vtag me"><span>${esc(o.me||'Player')}</span></div><div class="vlogo"><img class="v1" src="assets/fx/ccg_vs_v.png" alt="V"><img class="v2" src="assets/fx/ccg_vs_s.png" alt="S"><i class="vorb"></i></div><div class="vtag en"><span>${esc(name||'Enemy')}</span></div><div class="vrs">${esc(o.sub||(RUN?`Round ${RUN.fl} Stage ${RUN.node+1}`:''))}</div></div>${tray(P,0,o.roster)}<div class="vskip">Tap to continue</div></div>`;
+ document.body.appendChild(d);let done=false;const fin=()=>{if(done)return;done=true;d.classList.add('out');setTimeout(()=>{d.remove();res()},D(220))};
+ d.addEventListener('click',fin);setTimeout(fin,D(3200))})}
 
 
 /* ================= state & battle helpers (used by data) ================= */
@@ -2200,7 +2261,7 @@ function beginRunBattle(){const{type,enc}=RUN.fight;
  const P=mkSide('You',true,[],RUN.sp,RUN.deck);B={sides:[P]};
  P.units=RUN.st.filter(t=>t.hp>0).map(t=>{const u=mkU(t.id,{hp:t.hp,max:t.max});u.pos=t.pos??-1;if(RUN.tw)u.pow+=RUN.tw.pow[t.id]||0;return u});
  const E=mkSide(enc.n||'Enemy',false,enc.u.map(x=>{if(typeof x==='string')return mkU(x);const u=mkU(x.id,{hp:x.hp,max:x.hp});if(x.p!=null)u.pow=x.p;return u}),enc.sp||[],[],{fx:enc.fx,slots:enc.slots||4});
- vsIntro(P,E,enc.n).then(()=>startBattle('run',P,E,{kind:type}))}
+ vsIntro(P,E,enc.n,{me:'Player',roster:[...RUN.st].sort((x,y)=>(x.hp>0?(x.pos??9):99)-(y.hp>0?(y.pos??9):99)).map(t=>({id:t.id,dead:!(t.hp>0)}))}).then(()=>startBattle('run',P,E,{kind:type}))}
 function writeBack(){const P=B.sides[0];const alive=P.units.filter(u=>!u.sup);
  RUN.st.forEach(t=>{const u=alive.find(x=>x.id===t.id);t.hp=u?u.hp:0});   /* HP above max (Limit Release) is kept */
  alive.forEach(u=>{const t=RUN.st.find(x=>x.id===u.id);if(t)t.pos=u.pos});const ord=[...alive].sort((a,b)=>a.pos-b.pos).map(u=>u.id);RUN.st.sort((a,b)=>{const ia=ord.indexOf(a.id),ib=ord.indexOf(b.id);return(ia<0?99:ia)-(ib<0?99:ib)})}
@@ -2461,7 +2522,7 @@ const banned=id=>!!(DUEL&&DK&&DK.ctx==='duel'&&DUEL.bans.some(b=>b.includes(id))
 /* after the bans: Player 1 builds (or loads a saved deck and tailors it), then Player 2 */
 function duelBuild(pl){DUEL.st='build';SCREEN='deckedit';DK={ctx:'duel',pl,gate:true,ed:newEd(null),tab:'st',ft:'all'};render()}
 function duelStart(){{const D=META.duel=META.duel||{};D.played=(D.played||0)+1;D.bans=D.bans||{};D.picks=D.picks||{};DUEL.bans.flat().forEach(id=>D.bans[id]=(D.bans[id]||0)+1);DUEL.p.forEach(e=>[...e.st,...e.sp].forEach(id=>D.picks[id]=(D.picks[id]||0)+1))}DUEL.p.forEach(e=>[...e.st,...e.sp].forEach(id=>{META.col['u:'+id]=1}));saveMeta();const mk=n=>{const e=DUEL.p[n];return mkSide(DUEL.cpu?(n?'Computer':'You'):'Player '+(n+1),true,e.st.map(i=>mkU(i)),e.sp,e.cards)};
- RUN=null;B={sides:[]};const a=mk(0),b=mk(1);if(DUEL.cpu)b.bot=true;DK=null;startBattle('duel',a,b)}
+ RUN=null;B={sides:[]};const a=mk(0),b=mk(1);if(DUEL.cpu)b.bot=true;DK=null;vsIntro(a,b,DUEL.cpu?'Computer':'P2',{me:'P1',sub:'Duel'}).then(()=>startBattle('duel',a,b))}
 
 /* ================= deck builder ================= */
 /* META.decks: [{id,name,st:[striker ids],sp:[special ids],cards:[card keys],at:created ms,used:times used in a duel}] */
@@ -3668,7 +3729,7 @@ document.addEventListener('keydown',e=>{
  if(e.key===' '||e.code==='Space'){e.preventDefault();if(e.repeat)return;if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
   if(PASS)A.pass();else if(B.opening)A.ohStart();else if(B.pickFront){if(B.pfPick)A.pickfront(B.pfPick)}else A.primary();return}
  if(e.key==='Escape'&&(SEL||TGT))A.cancel()});
-window.__T={winScreen,duelEnd,cardBlock,eng:{mkSide,mkU,startBattle,runEx,startPhase,endPhaseCleanup,useSp,playCardNow,summon,exCost,foe,uDef,stChips,useEx,endPhase,swapIdx,checkEnd,validTarget,cc,setTGT:v=>{TGT=v},setPASS:v=>{PASS=v},me:()=>me(),pw,hit,retreat,botPhase:()=>botPhase(),botChoose},get SCREEN(){return SCREEN},get DK(){return DK},get DUEL(){return DUEL},get OV(){return OV},rewardScreen,rewardOptsT:rewardOpts,pickW,eventScreen,restScreen,rewardOpts,mapInfo,genFloor,fixRun,A,ENC,beginRunBattle,setRun:r=>{RUN=r},get B(){return B},get RUN(){return RUN},UN,CD,render,storeArt,ART,SLOTS,PERKS,get META(){return META},openDV:(...a)=>openDV(...a),openMC:(...a)=>openMC(...a)};
+window.__T={winScreen,vsIntro:(...a)=>vsIntro(...a),duelEnd,cardBlock,eng:{mkSide,mkU,startBattle,runEx,startPhase,endPhaseCleanup,useSp,playCardNow,summon,exCost,foe,uDef,stChips,useEx,endPhase,swapIdx,checkEnd,validTarget,cc,setTGT:v=>{TGT=v},setPASS:v=>{PASS=v},me:()=>me(),pw,hit,retreat,botPhase:()=>botPhase(),botChoose},get SCREEN(){return SCREEN},get DK(){return DK},get DUEL(){return DUEL},get OV(){return OV},rewardScreen,rewardOptsT:rewardOpts,pickW,eventScreen,restScreen,rewardOpts,mapInfo,genFloor,fixRun,A,ENC,beginRunBattle,setRun:r=>{RUN=r},get B(){return B},get RUN(){return RUN},UN,CD,render,storeArt,ART,SLOTS,PERKS,get META(){return META},openDV:(...a)=>openDV(...a),openMC:(...a)=>openMC(...a)};
 render();
 idbOpen().then(idbLoad).then(()=>{render();if(META.pkRefund){const r=META.pkRefund;delete META.pkRefund;saveMeta();setTimeout(()=>toast(`Perk tree rebuilt: ${r} pamphlets refunded`),400)}});
 }
