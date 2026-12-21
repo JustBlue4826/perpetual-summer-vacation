@@ -584,7 +584,7 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 .sbul{max-height:430px;overflow-y:auto;margin:8px 0;display:flex;flex-direction:column;gap:6px;text-align:left}.sbul h4{margin:6px 0 0;font:900 16px Nunito;color:#1f6c80}
 .sbu{display:flex;align-items:center;gap:12px;padding:6px 10px;border:0;border-radius:8px;background:#eef3f6;cursor:pointer;text-align:left;color:#23435a}
 .sbu>i{width:36px;height:53px;border-radius:5px;background:#d6dee4 center/100% 100% no-repeat;flex:none}.sbu span{display:flex;flex-direction:column}.sbu b{font:900 15px Nunito}.sbu small{font:700 12.5px Nunito;color:#5d7686}
-.tb.sbu svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.tb.sbu[disabled]{opacity:.4;pointer-events:none}
+.tb.sbur svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.tb.sbur[disabled]{opacity:.4;pointer-events:none}
 .dtmr{position:absolute;right:212px;bottom:120px;z-index:5;min-width:74px;padding:4px 10px;border-radius:10px;background:rgba(20,60,80,.85);color:#fff;font:900 20px Nunito;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,.25)}.dtmr.low{background:#d23c4c;animation:tmrp 1s ease-in-out infinite}@keyframes tmrp{50%{transform:scale(1.08)}}
 .tb.dlb b{font:900 22px Nunito;line-height:1}
 .dmode{display:flex;gap:14px;margin:14px 0}.dmode button{flex:1;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;min-height:130px;border-radius:14px;border:0;cursor:pointer;font:900 22px Nunito;color:#fff;box-shadow:0 6px 16px rgba(30,40,70,.25)}
@@ -3168,7 +3168,7 @@ function renderBattle(){
  <div class="rtag"><span class="sk">‹ ${ico('skull')} ›</span><span>${esc(tag)}</span></div>
  <div class="trb"><div class="ecnt" title="Enemies left">${ico('skull')}<b>${O.units.length}</b></div>
   <button class="tb dk ${SPD>1?'on':''} ${SPD===3?'x3':''}" data-act="spd" aria-label="Battle speed x${SPD}, tap for x${SPD%3+1}" aria-pressed="${SPD>1}"><b>x${SPD===1?2:SPD}</b><small>${SPD===3?'&#9656;&#9656;&#9656;':'&#9656;&#9656;'}</small></button>
-  ${B.sb?`<button class="tb sbw sbu" data-act="sbundo" aria-label="Undo" ${SBH.past.length?'':'disabled'}><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="tb sbw sbu" data-act="sbredo" aria-label="Redo" ${SBH.fut.length?'':'disabled'}><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button><button class="tb sbw" data-act="sbtools" aria-label="Sandbox tools">${ico('gear')}</button>`:''}
+  ${B.sb?`<button class="tb sbw sbur" data-act="sbundo" aria-label="Undo" ${SBH.past.length?'':'disabled'}><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="tb sbw sbur" data-act="sbredo" aria-label="Redo" ${SBH.fut.length?'':'disabled'}><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button><button class="tb sbw" data-act="sbtools" aria-label="Sandbox tools">${ico('gear')}</button>`:''}
   ${B.mode==='duel'&&!B.sb?`<button class="tb sbw dlb" data-act="dldraw" aria-label="Offer a draw"><b>½</b></button><button class="tb sbw dlb" data-act="dlres" aria-label="Resign">${ico('flag')}</button>`:''}
   <button class="tb" data-act="logp" aria-label="Combat log">${ico('receipt')}</button>
   <button class="tb" data-act="deck" aria-label="View deck">${ico('cards')}</button>
