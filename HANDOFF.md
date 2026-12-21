@@ -147,6 +147,8 @@ Claude Code declined to keep developing it, so the work happens in claude.ai cha
 
 - Dec 20: Hina's secret (still `LR_HINA=false`, preview v3 sent): allies no longer retreat; everyone but Hina takes 1 + 2 Flame; `B.ungodly` renames Flame to Ungodly Flame (`flN()`); `u.lrH` = damage taken halved (in `hit`), each EX hit adds 1 Flame, old foe-retreat passive off, EX doesn't end the phase; info panel swaps to `LRH_TXT` (dark purple box `.lrhp`), and allies/Specials on her side show only "That's summer for you!"; persistent aura `.lra`; EX shots are purple water droplets (`dropShot`, `assets/fx/drop_purple.png` made from the card game's FX_TEX_Water_RGB_01a).
 
+- Dec 21: scroll positions survive redraws. `render()` saves every scrolled element in #app (`scSave`, keyed by tag/class/index path) and restores it after redrawing the same screen (`scLoad`); `modal()` does the same when the popup's title stays the same.
+
 ## Still to do
 0. **Click ripples:** wait for Lily's reference screenshot/clip of the Blue Archive tap effect, then rebuild it in CSS. Lily is reviewing the new kits, statuses users, upgrade rules and badge list in game. Tokens: the game already has generated TEMP cards; nothing new built. Old-game characters/cards stay in `legacy_cards/` only. **Lily: don't over-test (tokens); decide if a test is worth it first.**
 1. **Android port: do NOT start until Lily explicitly says so.** Then: Capacitor project with webDir = the game folder, landscape lock, app icon, offline assets, and click-by-click steps for Windows starting from installing Android Studio (she has a Windows PC and no Android Studio yet), building the APK and putting it on her phone.

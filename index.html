@@ -2475,6 +2475,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',fitStage);fitS
 function phHTML(id){const d=UN[id];const c=d.ai?'#566':CL[(d.tags||[])[1]]||CL[(d.tags||[])[0]]||'#1aa0f5';return`<div class="ph" style="--c:${c}">${d.ai?'':'<span class="halo"></span>'}<b>${esc((d.s||d.n)[0])}</b></div>`}
 function cardPh(k){const d=CD[k];return`<div class="ph" style="--c:${CT[d.t].c}"><b style="font-size:16px;padding:6px;text-align:center">${esc(CT[d.t].n)}</b></div>`}
 function bigCard(k,act,arg,small){const d=CD[k];return`<button class="big" data-act="${act}" data-arg="${esc(arg)}"><div class="im" style="${artBg('c:'+k)}">${hasArt('c:'+k)?'':cardPh(k)}<div class="cc">${d.c}</div></div><b>${esc(d.n)}</b>${small?'':`<p>${esc(d.x)}</p>`}</button>`}
+let RSCR=null;
 function render(){
  sdLight();setTimeout(lrFlashApply,0);
  const bgk=SCREEN==='title'?'bg:title':SCREEN==='battle'?'bg:battle':'bg:map';const bg=ART[bgk]?`<div class="bgi" style="${artBg(bgk)}"></div>`:'';
@@ -2483,9 +2484,9 @@ function render(){
  if(SCREEN==='battle'&&!window.__FAST)DEAD.forEach(uid=>{const el=elU(uid);if(el&&!DEADG[uid])DEADG[uid]=ghostOf(el,false)});DEAD=[];
  if(OV&&!RUN)OV=null;
  if(SCREEN==='battle'&&B&&B.sb&&B.sides&&SB&&SB.cheat.cost)B.sides.forEach(X=>{if(X.human){X.cost=Math.max(X.cost,10);X.max=Math.max(X.max,10)}});
- const sk={};app.querySelectorAll('[data-sk]').forEach(e=>{sk[e.dataset.sk]=e.scrollTop});const af=document.activeElement&&document.activeElement.id;
+ const sk={};app.querySelectorAll('[data-sk]').forEach(e=>{sk[e.dataset.sk]=e.scrollTop});const af=document.activeElement&&document.activeElement.id;const scr0=SCREEN,scm=RSCR===scr0?scSave(app):null;
  app.innerHTML=(SCREEN==='art'?'':bg)+({title:renderTitle,map:renderMap,battle:renderBattle,art:renderArt,duel:renderDuel,perks:renderPerks,decks:renderDecks,deckedit:renderDeckEdit,ach:renderAch,stats:renderStats,sbx:renderSbx}[SCREEN])()+ovHTML()+mcHTML()+dvHTML();
- app.querySelectorAll('[data-sk]').forEach(e=>{if(sk[e.dataset.sk])e.scrollTop=sk[e.dataset.sk]});if(af==='dkname'){const i=$('#dkname');if(i)i.focus()}
+ scLoad(app,scm);RSCR=SCREEN;app.querySelectorAll('[data-sk]').forEach(e=>{if(sk[e.dataset.sk])e.scrollTop=sk[e.dataset.sk]});if(af==='dkname'){const i=$('#dkname');if(i)i.focus()}
  const sw=frontSwaps();slideCards(before,sw);
  if(sw.length&&!window.__FAST){const l=FX;FX=[];setTimeout(()=>{FX=l.concat(FX);flushFX()},D(780))}else flushFX();   /* a switch's passives play after the flash */
  sw.forEach(frontFX);
@@ -3193,7 +3194,12 @@ function renderArt(){const groups=[...new Set(SLOTS.map(s=>s.g))];const n=Object
 /* ================= modals ================= */
 const mod=$('#modal');
 function passHTML(t,x,btn,hide){return`<div class="pass ${hide?'hide':''}" role="dialog" aria-label="${esc(t)}"><div class="passc"><div class="passh"><h2>${esc(t)}</h2></div><div class="passb"><div>${esc(x)}</div>${btn}</div></div></div>`}
-function modal(h){mod.innerHTML=`<div class="ov"><div class="panel">${h}</div></div>`}
+/* keep every scrolled list where it was when a screen or popup is redrawn (Dec 21: buttons used to jump lists back to the top) */
+function scKey(el,root){const p=[];for(let e=el;e&&e!==root;e=e.parentElement){const c=(e.classList[0]||'');let i=0;for(let q=e.previousElementSibling;q;q=q.previousElementSibling)if(q.tagName===e.tagName&&(q.classList[0]||'')===c)i++;p.push(e.tagName+'.'+c+':'+i)}return p.reverse().join('>')}
+function scSave(root){const m={};root.querySelectorAll('*').forEach(e=>{if((e.scrollTop>0||e.scrollLeft>0))m[scKey(e,root)]=[e.scrollTop,e.scrollLeft]});return m}
+function scFind(root,k){let e=root;for(const seg of k.split('>')){const[tc,ix]=seg.split(':');const d=tc.indexOf('.'),tg=tc.slice(0,d),c=tc.slice(d+1);let i=+ix,n=null;for(const ch of e.children)if(ch.tagName===tg&&(ch.classList[0]||'')===c&&i--===0){n=ch;break}if(!n)return null;e=n}return e}
+function scLoad(root,m){if(!m)return;for(const k in m){const e=scFind(root,k);if(e){e.scrollTop=m[k][0];e.scrollLeft=m[k][1]}}}
+function modal(h){const t0=(mod.querySelector('.ttl')||{}).textContent;const m=mod.firstChild?scSave(mod):null;mod.innerHTML=`<div class="ov"><div class="panel">${h}</div></div>`;const t1=(mod.querySelector('.ttl')||{}).textContent;if(m&&t0&&t0===t1)scLoad(mod,m)}
 function closeModal(){mod.innerHTML=''}
 function modalResult(t,s,go){modal(`<div class="ttl">${esc(t)}</div><p>${esc(s)}</p>${bt('Back to title',go,'','y')}`)}
 function help(){modal(`<div class="ttl">How to play</div>
