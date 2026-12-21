@@ -174,6 +174,11 @@ Claude Code declined to keep developing it, so the work happens in claude.ai cha
 ### Sandbox top bar fix
 - Undo/redo buttons used class `sbu`, which is also the sandbox unit-list row class, so they picked up its padding/left alignment and looked skewed. Renamed to `sbur`.
 
+### Balance pass (originals buffed) + medium bot
+- Hasumi EX cost 4→3. Ichika: also heals 1 to all other allies when at ≤30% HP (rounded up). Shizuko cost 2, cooldown 1. Azusa EX cost 1; switching her to/from the front refunds the 1 cost (swFree). Tsurugi max HP 10; end of her phase heals 1 (above half) or 2 (half or below), no overheal.
+- Serika cost 2, cooldown 4. Saori base power 2, passive every 3rd phase. Chill (from any source) now also adds +1 EX cost while active (in exCost).
+- Bot: one look per move + noise (BOT_NOISE=3) so it isn't too hard.
+
 ## Still to do
 0. **Click ripples:** wait for Lily's reference screenshot/clip of the Blue Archive tap effect, then rebuild it in CSS. Lily is reviewing the new kits, statuses users, upgrade rules and badge list in game. Tokens: the game already has generated TEMP cards; nothing new built. Old-game characters/cards stay in `legacy_cards/` only. **Lily: don't over-test (tokens); decide if a test is worth it first.**
 1. **Android port: do NOT start until Lily explicitly says so.** Then: Capacitor project with webDir = the game folder, landscape lock, app icon, offline assets, and click-by-click steps for Windows starting from installing Android Studio (she has a Windows PC and no Android Studio yet), building the APK and putting it on her phone.

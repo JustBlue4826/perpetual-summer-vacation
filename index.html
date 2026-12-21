@@ -1424,6 +1424,7 @@ function eqHook(S,u,ev,...a){const pe=EQNO;EQNO=!!u.lrH;try{eqHook0(S,u,ev,...a)
 function eqHook0(S,u,ev,...a){for(const e of [...u.eq]){const ed=CD[e.k];if(ed.on&&ed.on[ev]&&ed.on[ev](S,u,e,...a)){e.dur--;if(e.dur<=0){u.eq.splice(u.eq.indexOf(e),1);log(`${ed.n} broke.`)}}}}
 /* run a passive / equipment hook; if it did anything (an effect number or a log line), its owner gets the yellow swirl first */
 function psv(u,f){const f0=FX.length,l0=B?B.logN||0:0;const r=f();if(u&&(FX.length>f0||(B&&(B.logN||0)!==l0)))FX.splice(f0,0,{uid:u.uid,t:'',c:'psv'});return r}
+const swFree=(S,i)=>[S.units[i],S.units[0]].find(u=>u&&u.id==='azusa'&&!u.sup)||null;
 function emit(S,ev,...a){
  for(const u of [...S.units]){if(!S.units.includes(u))continue;const d=UN[u.id];if(d.on&&d.on[ev])psv(u,()=>d.on[ev](S,u,...a));if(S.units.includes(u))psv(u,()=>eqHook(S,u,ev,...a))}
  for(const s of S.specials){const d=UN[s.id];if(d.on&&d.on[ev])psv(s,()=>d.on[ev](S,s,...a))}
@@ -1453,8 +1454,8 @@ const flP=s=>s?`<p class="fl">${esc(flq(s))}</p>`:'';
 const CL={TeaParty:'#f2a33a',Justice:'#e2384f',MakeUpWork:'#3fb27f',PrefectTeam:'#4b55b8',Hyakkiyako:'#9b6bd6',Gehenna:'#4b55b8',Trinity:'#e8b84a',Countermeasure:'#3a8fd6',AriusSquad:'#5a6577',Hyakkaryouran:'#d64a6b',DivingClub:'#1fa5b9',LibraryCommittee:'#b98a4a',YinYang:'#7a5bd6',Genryumon:'#c9a227',SevenPrisoners:'#4a6a8a',Decagrammaton:'#8a6fb8'};
 const UN={
  ichika:{n:'Ichika (Swimsuit)',s:'Ichika',jp:'イチカ（水着）',hp:8,c:2,p:3,tags:['Trinity','Justice'],ex:'Deal {p} to the front enemy.',exf:(S,u)=>hitFront(S,pw(u)),
-  ps:"At the start of user's Phase: Recovers HP by {s} if HP is at {t} or below.",sub:()=>ichSub()[0],subT:()=>ichSub()[1],on:{start:(S,u)=>{const[a,t]=ichSub();if(a&&u.hp<=t)heal(u,ichAmt(a))}}},
- hasumi:{n:'Hasumi (Swimsuit)',s:'Hasumi',jp:'ハスミ（水着）',hp:11,c:4,p:5,tags:['Trinity','Justice'],ex:'Deal {p} to the front enemy.',exf:(S,u)=>hitFront(S,pw(u)),
+  ps:"At the start of user's Phase: Recovers HP by {s} if HP is at {t} or below. If HP is at 30% or below (rounded up), also recovers 1 HP for all other allies.",sub:()=>ichSub()[0],subT:()=>ichSub()[1],on:{start:(S,u)=>{const[a,t]=ichSub(),low=u.hp<=Math.ceil(u.max*.3);if(a&&u.hp<=t)heal(u,ichAmt(a));if(low)S.units.forEach(x=>{if(x!==u&&!x.sup)heal(x,1)})}}},
+ hasumi:{n:'Hasumi (Swimsuit)',s:'Hasumi',jp:'ハスミ（水着）',hp:11,c:3,p:5,tags:['Trinity','Justice'],ex:'Deal {p} to the front enemy.',exf:(S,u)=>hitFront(S,pw(u)),
   ps:'After you play an Equipment card: +1 EX power this phase.',on:{equipPlayed:(S,u)=>{u.powPh++;fx(u,'+1 PWR','blk')}}},
  nagisa:{n:'Nagisa (Swimsuit)',s:'Nagisa',jp:'ナギサ（水着）',hp:9,c:7,p:4,tags:['Trinity','TeaParty'],ex:'Deal {p} to every enemy in the back row, then switch with a random ally.',exf:(S,u)=>{hitBacks(S,pw(u));switchRandom(S,u)},
   ps:"After another Tea Party Striker's EX Skill is activated: Deals 1 damage to a random enemy. (Repeats for every ally Tea Party student, including the user.) \"Mika (Swimsuit)\" and \"Seia (Swimsuit)\" allies each individually increase the damage dealt by this skill by 1.",
@@ -1464,12 +1465,12 @@ const UN={
  seia:{n:'Seia (Swimsuit)',s:'Seia',jp:'セイア（水着）',hp:11,c:1,p:0,tags:['Trinity','TeaParty'],tg:'allyOther',ex:'Give another ally +1 EX power and switch places with her.',
   exf:(S,u,t)=>{if(!t)return;buff(t,1);const i=S.units.indexOf(u),j=S.units.indexOf(t);[S.units[i],S.units[j]]=[S.units[j],S.units[i]];onFront(S,S.units[0])},
   ps:"After another Tea Party Striker's EX Skill is activated: Increases Front ally Striker's EX Skill Power by 1.",on:{afterEx:(S,u,a)=>{if(a!==u&&has(a,'TeaParty')&&S.units[0])buff(S.units[0],1)}}},
- azusa:{n:'Azusa (Swimsuit)',s:'Azusa',jp:'アズサ（水着）',hp:10,c:2,p:2,tags:['Trinity','MakeUpWork'],ex:'Deal {p} to the front enemy, then draw 1.',exf:(S,u)=>{hitFront(S,pw(u));draw(S,1)},
-  ps:'After another Make-Up Work student uses EX or SP: draw 1.',on:{afterEx:(S,u,a)=>{if(a!==u&&has(a,'MakeUpWork'))draw(S,1)},afterSp:(S,u,s)=>{if((UN[s.id].tags||[]).includes('MakeUpWork'))draw(S,1)}}},
+ azusa:{n:'Azusa (Swimsuit)',s:'Azusa',jp:'アズサ（水着）',hp:10,c:1,p:2,tags:['Trinity','MakeUpWork'],ex:'Deal {p} to the front enemy, then draw 1.',exf:(S,u)=>{hitFront(S,pw(u));draw(S,1)},
+  ps:'After another Make-Up Work student uses EX or SP: draw 1. Switching her to or from the front: recover 1 cost.',on:{afterEx:(S,u,a)=>{if(a!==u&&has(a,'MakeUpWork'))draw(S,1)},afterSp:(S,u,s)=>{if((UN[s.id].tags||[]).includes('MakeUpWork'))draw(S,1)}}},
  hanako:{n:'Hanako (Swimsuit)',s:'Hanako',jp:'ハナコ（水着）',hp:11,c:3,p:4,tags:['Trinity','MakeUpWork'],ex:'Deal {p} to the front enemy.',exf:(S,u)=>hitFront(S,pw(u)),
   ps:"At the start of user's Phase: Reduces the Cost of 1 random card(s) by 1.",on:{start:(S,u)=>{const c=rndHand(S,c=>cc(S,c)>0);if(c)c.pm--}}},
- tsurugi:{n:'Tsurugi (Swimsuit)',s:'Tsurugi',jp:'ツルギ（水着）',hp:9,c:3,p:4,tags:['Trinity','Justice'],ex:'Deal {p} to the front enemy.',exf:(S,u)=>hitFront(S,pw(u)),
-  ps:'While in the front row, when an enemy is knocked out: recover 2 HP.',on:{foeRetreat:(S,u)=>{if(S.units[0]===u)heal(u,2)}}},
+ tsurugi:{n:'Tsurugi (Swimsuit)',s:'Tsurugi',jp:'ツルギ（水着）',hp:10,c:3,p:4,tags:['Trinity','Justice'],ex:'Deal {p} to the front enemy.',exf:(S,u)=>hitFront(S,pw(u)),
+  ps:'While in the front row, when an enemy is knocked out: recover 2 HP. At the end of your phase: recover 1 HP if above half HP, 2 HP if at half or below (cannot overheal).',on:{foeRetreat:(S,u)=>{if(S.units[0]===u)heal(u,2)},end:(S,u)=>{const v=Math.min(u.hp*2>u.max?1:2,Math.max(0,u.max-u.hp));if(v>0)heal(u,v)}}},
  iori:{n:'Iori (Swimsuit)',s:'Iori',jp:'イオリ（水着）',hp:11,c:4,p:4,tags:['Gehenna','PrefectTeam'],ex:'Deal {p} to the front enemy, then 1 fixed damage to a random enemy, twice.',exf:(S,u)=>{hitFront(S,pw(u));hitRnd(S,1);hitRnd(S,1)},
   ps:"After taking damage: Increases EX Skill Power by 1.",on:{damaged:(S,u)=>buff(u,1)}},
  hina:{n:'Hina (Swimsuit)',s:'Hina',jp:'ヒナ（水着）',hp:10,c:6,p:2,tags:['Gehenna','PrefectTeam'],ex:'Deal {p} damage several times: 2-4 hits with 1 enemy, 3-5 with 2, 4-6 with 3, 5-7 with 4. Each hit goes to the enemy hit the fewest times so far.',
@@ -1493,7 +1494,7 @@ const UN={
   ps:'After another Special uses SP: cooldown -1.',on:{afterSp:(S,s,o)=>{if(o!==s)s.cd=Math.max(0,s.cd-1)}}},
  mashiro:{n:'Mashiro (Swimsuit)',s:'Mashiro',jp:'マシロ（水着）',sp:1,c:2,cd:3,p:1,tags:['Trinity','Justice'],ex:'Your front striker gets +1 EX power (+2 if Justice).',exf:(S,s)=>{const f=S.units[0];if(f)buff(f,has(f,'Justice')?2:1)},
   ps:'After an allied striker uses EX: deal 1 to a random enemy.',on:{afterEx:(S,s)=>hitRnd(S,1)}},
- shizuko:{n:'Shizuko (Swimsuit)',s:'Shizuko',jp:'シズコ（水着）',sp:1,c:3,cd:2,p:1,tags:['Hyakkiyako', 'FestivalOperations'],ex:'Copy a random card in your hand as a free disposable card. It is discarded at the end of your phase.',
+ shizuko:{n:'Shizuko (Swimsuit)',s:'Shizuko',jp:'シズコ（水着）',sp:1,c:2,cd:1,p:1,tags:['Hyakkiyako', 'FestivalOperations'],ex:'Copy a random card in your hand as a free disposable card. It is discarded at the end of your phase.',
   exf:(S,s)=>{const c=rndHand(S);if(c)gen(S,c.k,{zero:true,endDisc:1})},
   ps:"At the start of user's Phase: Reduces the Cost of 1 random card(s) in hand by 1. The card(s) are discarded at end of the user's Phase.",on:{start:(S,s)=>{const c=rndHand(S,c=>cc(S,c)>0);if(c){c.ph--;c.endDp=1}}}},
  izuna:{n:'Izuna (Swimsuit)',s:'Izuna',jp:'イズナ（水着）',sp:1,c:3,cd:2,p:2,tags:['Hyakkiyako', 'NinjutsuResearch'],ex:'Deal {p} to a random enemy, once per Hyakkiyako student and Ninpero Doll on your side.',
@@ -1590,9 +1591,9 @@ const UN={
   forms:{banzai:{c:0,exn:'Practice: Banzai Calisthenics',ex:'Your next phase starts with +1 cost. After 2 uses, this changes back to Announcement: Closed Today.',
    exf:(S,u)=>{nextCost(S,1);u.bz=(u.bz||1)-1;if(u.bz<=0)u.form=null}}},
   ps:'Every 8 hits your side deals: recover 2 HP.',on:{dealtHit:(S,u)=>{u.kzN=(u.kzN||0)+1;if(u.kzN%8===0)heal(u,2)}},badge:u=>u.form==='banzai'?`BANZAI ${u.bz}`:''},
- saori_sw:{n:'Saori (Swimsuit)',s:'Saori',jp:'サオリ（水着）',hp:10,c:4,p:3,tags:['Arius','AriusSquad'],ex:'Deal {p} to the front enemy and Chill it (1 damage at the start of each of its phases, 3 times), then deal 1 to every back-row enemy.',
+ saori_sw:{n:'Saori (Swimsuit)',s:'Saori',jp:'サオリ（水着）',hp:10,c:4,p:2,tags:['Arius','AriusSquad'],ex:'Deal {p} to the front enemy and Chill it (1 damage at the start of each of its phases and +1 EX cost, 3 times), then deal 1 to every back-row enemy.',
   exf:(S,u)=>{const O=foe(S),f=O.units[0];hit(O,f,pw(u));if(O.units.includes(f))chill(f,3);hitBacks(S,1)},
-  ps:"Every 2nd phase of yours: +2 EX power this phase.",on:{start:(S,u)=>{if(S.ph%2===0){u.powPh+=2;fx(u,'+2 PWR','blk')}}}},
+  ps:"Every 3rd phase of yours: +2 EX power this phase.",on:{start:(S,u)=>{if(S.ph%3===0){u.powPh+=2;fx(u,'+2 PWR','blk')}}}},
  hiyori_sw:{n:'Hiyori (Swimsuit)',s:'Hiyori',jp:'ヒヨリ（水着）',hp:8,c:5,p:1,tags:['Arius','AriusSquad'],ex:'Fire 5 shots that each deal {p} to a random enemy. If all 5 hit the same enemy, deal 3 more to it.',
   exf:(S,u)=>{const O=foe(S);const hitL=[];for(let i=0;i<5;i++){const t=pick(O.units);if(!t)break;hitL.push(t);hit(O,t,pw(u))}if(hitL.length===5&&hitL.every(x=>x===hitL[0]))hit(O,hitL[0],3);
    if(u.chg){u.chg=0;u.keepPh=1;log('Hiyori uses her Charge: the phase goes on!')}},
@@ -1614,7 +1615,7 @@ const UN={
  shiroko_sw:{n:'Shiroko (Swimsuit)',s:'Shiroko',jp:'シロコ（水着）',sp:1,c:3,cd:3,p:3,tags:['Abydos','Countermeasure'],tg:'enemyAny',ex:'Deal {p} to a chosen enemy. It is Exposed (takes +1 damage from every hit) until your next phase.',
   exf:(S,s,t)=>{const O=foe(S);t=t&&O.units.includes(t)?t:pick(O.units);if(!t)return;hit(O,t,s.pow);if(O.units.includes(t))expose(t,S)},
   ps:"Battle start: each allied striker's first EX Skill costs 1 less.",on:{gameStart:S=>S.units.forEach(u=>{u.exRed=(u.exRed||0)+1})}},
- serika_sw:{n:'Serika (Swimsuit)',s:'Serika',jp:'セリカ（水着）',sp:1,c:3,cd:3,p:2,tags:['Abydos','Countermeasure'],ex:'Deal {p} to ALL enemies.',exf:(S,s)=>hitAll(S,s.pow),
+ serika_sw:{n:'Serika (Swimsuit)',s:'Serika',jp:'セリカ（水着）',sp:1,c:2,cd:4,p:2,tags:['Abydos','Countermeasure'],ex:'Deal {p} to ALL enemies.',exf:(S,s)=>hitAll(S,s.pow),
   ps:'Every 3rd phase of yours: deal 1 to ALL enemies.',on:{start:(S,s)=>{if(S.ph%3===0)hitAll(S,1)}}},
  ayane_sw:{n:'Ayane (Swimsuit)',s:'Ayane',jp:'アヤネ（水着）',sp:1,c:2,cd:4,p:2,tags:['Abydos','Countermeasure'],ex:'Summon a support Water Cloud (4 HP, its EX Skill deals 2 to the front enemy) into an empty space.',
   exf:(S,s)=>{const w=summon(S,'wcloud');if(w){w.pow=s.pow}else toast('No empty space')},
@@ -2058,7 +2059,7 @@ function checkEnd(){if(BOTSIM)return false;
   if(!E.units.length){B.over=true;setTimeout(winBattle,window.__FAST?0:800);return true}
  }else{const l=B.sides.findIndex(s=>!s.units.some(u=>!u.sup));if(l>=0){B.over=true;if(B.sb){setTimeout(()=>sbOver(l===1?'You win!':'The enemy side wins'),window.__FAST?0:600);return true}battleStats(1-l);META.duel=META.duel||{};META.duel['p'+(2-l)]=(META.duel['p'+(2-l)]||0)+1;saveMeta();setTimeout(()=>duelEnd(1-l),800);return true}}
  return false}
-const exCost=(S,u)=>u.freeEx?0:Math.max(0,(u.lrH?7:(uDef(u).c||0))+(u.exc||0)-S.exDisc-(u.exRed||0));
+const exCost=(S,u)=>u.freeEx?0:Math.max(0,(u.lrH?7:(uDef(u).c||0))+(u.exc||0)+(u.chill>0?1:0)-S.exDisc-(u.exRed||0));
 /* ===== Deck bot (Dec 21): plays a side that has a hand and deck (Duels vs Computer, sandbox custom team on AI).
    Greedy: cost cards first, then draw, locations, equipment, the rest; Specials when ready; then the front EX if affordable. */
 const BOT_P={smile:100,parttime:100,sales:100,stroll:80,tea:80,leisure:80,wide:80,fsa:70,body:70,diva:70,radio:70,treasure:70,overdue:70,whim:70,lunch:70,icebox:70,memo:70,gunm:70,shootp:70,salvage:70};
@@ -2083,22 +2084,24 @@ function botTgts(S,need){if(!need)return[undefined];if(need==='special')return S
  const c=[...S.units,...O.units].filter(u=>{TGT={need};const v=validTarget(u);TGT=null;return v});return c.length?c:[]}
 const uRef=u=>{for(let a=0;a<2;a++){const X=B.sides[a];let i=X.units.indexOf(u);if(i>=0)return{a,i,k:'u'};i=X.specials.indexOf(u);if(i>=0)return{a,i,k:'s'}}return null};
 const uGet=r=>r?(r.k==='s'?B.sides[r.a].specials[r.i]:B.sides[r.a].units[r.i]):undefined;
-function botChoose(si){const S=B.sides[si];const samp=(fn)=>(botTry(si,fn,true)+botTry(si,fn,true))/2;
+/* medium difficulty: one look per move plus a little noise, so it plays sensibly but makes human-like misreads */
+const BOT_NOISE=3;
+function botChoose(si){const S=B.sides[si];const nz=()=>(Math.random()-.5)*BOT_NOISE,samp=fn=>botTry(si,fn,true)+nz();
  const base=Math.max(botTry(si,()=>{},false),botTry(si,()=>{},true));let best={v:base+.4,a:{t:'end'}};
  S.hand.forEach((c,i)=>{if(cc(S,c)>S.cost||cardBlock(S,c))return;const d=CD[c.k];const need=d.t==='equip'?'ally':d.tg;
   botTgts(S,need).forEach(t=>{const r=t===undefined?null:uRef(t);const v=samp(X=>{X.hand[i]&&playCardNow(i,uGet(r))});if(v>best.v)best={v,a:{t:'card',i,r}}})});
  S.specials.forEach((sp,k)=>{const d=UN[sp.id];if(sp.cd>0||d.c>S.cost||(d.ready&&!d.ready(sp)))return;botTgts(S,d.tg).forEach(t=>{const r=t===undefined?null:uRef(t);
   const v=samp(X=>{const s2=X.specials[k];X.cost-=d.c;d.exf(X,s2,uGet(r));s2.cd=d.cd;exUsed(X,s2,true)});if(v>best.v)best={v,a:{t:'sp',k,r}}})});
- if(S.cost>=1&&!(B.standoff&&!(S.units[0]&&S.units[0].lrH)))S.units.forEach((u,i)=>{if(i<1||u.noSw)return;const v=samp(X=>{X.cost-=1;swapIdx(X,i)});if(v>best.v+.6)best={v,a:{t:'swap',i}}});
+ if(S.cost>=1&&!(B.standoff&&!(S.units[0]&&S.units[0].lrH)))S.units.forEach((u,i)=>{if(i<1||u.noSw)return;const v=samp(X=>{X.cost-=1;if(swFree(X,i))X.cost+=1;swapIdx(X,i)});if(v>best.v+.6)best={v,a:{t:'swap',i}}});
  if(best.a.t==='end'){const u=S.units[0];if(u&&!S.noEx&&!(u.bld>0)&&exCost(S,u)<=S.cost){const d=uDef(u);if(!(d.lock&&d.lock(S,u)&&!u.lrH)){
-  let bt=null,bv=-1e9;botTgts(S,d.tg).forEach(t=>{const r=t===undefined?null:uRef(t);const v=(botTry(si,X=>{const uu=X.units[0];X.cost-=exCost(X,uu);runEx(X,uu,uGet(r));exUsed(X,uu,false)},false)+botTry(si,X=>{const uu=X.units[0];X.cost-=exCost(X,uu);runEx(X,uu,uGet(r));exUsed(X,uu,false)},false))/2;if(v>bv){bv=v;bt=r}});
+  let bt=null,bv=-1e9;botTgts(S,d.tg).forEach(t=>{const r=t===undefined?null:uRef(t);const v=botTry(si,X=>{const uu=X.units[0];X.cost-=exCost(X,uu);runEx(X,uu,uGet(r));exUsed(X,uu,false)},false)+nz();if(v>bv){bv=v;bt=r}});
   if(bv>botTry(si,()=>{},false))best={v:bv,a:{t:'ex',r:bt}}}}}
  return best.a}
 async function botPhase(){const si=B.act;if(!B.sides[si]||!B.sides[si].bot||B.over)return;B.busy=true;render();await phaseIntro(B.sides[si],B.sides[si].ph);await sleep(D(500));
  for(let g=0;g<60;g++){if(B.over||B.act!==si)return;const S=B.sides[si];const a=botChoose(si);
   if(a.t==='card'){const c=S.hand[a.i];if(!c)break;B.busy=true;playCardNow(a.i,uGet(a.r));if(afterAction()){B.busy=false;return}await sleep(D(700));continue}
   if(a.t==='sp'){B.busy=false;const sp=S.specials[a.k];if(!sp)break;await useSp(sp.uid,uGet(a.r));await sleep(D(450));continue}
-  if(a.t==='swap'){S.cost-=1;S.mull=false;log(`${UN[S.units[a.i].id].s||UN[S.units[a.i].id].n} moves to the front.`);swapIdx(S,a.i);if(afterAction()){B.busy=false;return}await sleep(D(550));continue}
+  if(a.t==='swap'){S.cost-=1;if(swFree(S,a.i))S.cost+=1;S.mull=false;log(`${UN[S.units[a.i].id].s||UN[S.units[a.i].id].n} moves to the front.`);swapIdx(S,a.i);if(afterAction()){B.busy=false;return}await sleep(D(550));continue}
   if(a.t==='ex'){B.busy=false;await useEx(uGet(a.r));if(B.over)return;if(B.busy||B.act!==si)return;await sleep(D(350));continue}   /* EX that keeps the phase (Hiyori's Charge, released Hina): keep going */
   break}
  B.busy=false;if(!B.over&&B.act===si)endPhase()}
@@ -3543,7 +3546,7 @@ const A={
  pile:w=>{if(!B)return;const S=me();const l=w==='deck'?S.deck:w==='disc'?S.disc:[...S.deck,...S.hand,...S.disc];openMC({title:w==='deck'?'Draw Pile':w==='disc'?'Discard Pile':'All Cards',cards:l.map(c=>c.k),team:w==='all'&&!!RUN})},
  spd:()=>{SPD=SPD%3+1;if(SPD===3&&!META.st.x3){META.st.x3=1;saveMeta()}setSp();toast(`Battle speed x${SPD}`);try{localStorage.setItem('acnsv2_spd',SPD)}catch(e){}render()},
  pfsel:uid=>{if(!B||!B.pickFront)return;B.pfPick=+uid;render()},
- swap:uid=>{if(!canAct())return;const S=me();const i=S.units.findIndex(x=>x.uid===+uid);const imm=i>0&&(S.units[i].lrH||(S.units[0]&&S.units[0].lrH));if(B.standoff&&!imm)return toast('Standoff! Front-row characters can\'t switch.');if(i<1||S.cost<1)return;if(S.units[i].noSw&&!S.units[i].lrH)return toast('Cannot switch');{const of=foe(S).units[0];if(of&&of.sdn)return toast(`Standoff! ${UN[of.id].s||UN[of.id].n} won't let you switch`)}S.cost-=1;S.mull=false;log(`${UN[S.units[i].id].s} moves to the front.`);swapIdx(S,i);SEL=null;afterAction()},
+ swap:uid=>{if(!canAct())return;const S=me();const i=S.units.findIndex(x=>x.uid===+uid);const imm=i>0&&(S.units[i].lrH||(S.units[0]&&S.units[0].lrH));if(B.standoff&&!imm)return toast('Standoff! Front-row characters can\'t switch.');if(i<1||S.cost<1)return;if(S.units[i].noSw&&!S.units[i].lrH)return toast('Cannot switch');{const of=foe(S).units[0];if(of&&of.sdn)return toast(`Standoff! ${UN[of.id].s||UN[of.id].n} won't let you switch`)}S.cost-=1;const az=swFree(S,i);S.mull=false;log(`${UN[S.units[i].id].s} moves to the front.`);swapIdx(S,i);if(az){S.cost+=1;fx(az,'+1 COST','blk')}SEL=null;afterAction()},
  ex:()=>{if(!canAct())return;const S=me(),u=S.units[0];if(!u)return;if(u.bld>0)return toast('Blinded: no EX Skill this phase');if(exCost(S,u)>S.cost)return toast('Not enough cost');if(S.noEx)return toast('Closed for Inspection: no EX Skills this phase');const d=uDef(u),tg=d.tg;if(d.lock&&d.lock(S,u))return toast('Can\'t use that EX yet');if(tg){if(!needTarget(tg)){if(d.tgOpt)return useEx();return toast('No valid target')}TGT={t:'ex',need:tg};SEL=null;render()}else useEx()},
  end:()=>{if(canAct())endPhase()},
  mull:()=>{const S=me();if(!canAct()||!S.mull)return;const n=S.hand.length;S.deck.push(...S.hand);S.hand=[];shuffle(S.deck);draw(S,n);S.mull=false;log('Redrew your hand.');SEL=null;render()},
