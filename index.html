@@ -102,12 +102,24 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 #sdl{position:fixed;inset:0;z-index:30;pointer-events:none}#sdl i{position:absolute;inset:0;opacity:0;transition:opacity 4s ease;mix-blend-mode:multiply}
 #sdl .sdsun{background:linear-gradient(180deg,rgba(255,150,90,.55),rgba(255,190,120,.35) 55%,rgba(200,110,140,.45))}#sdl .sdngt{background:linear-gradient(180deg,rgba(30,40,110,.75),rgba(50,60,130,.6) 60%,rgba(20,25,70,.7))}
 #sdl.s1 .sdsun{opacity:1}#sdl.s2 .sdsun{opacity:.35}#sdl.s2 .sdngt{opacity:1}
+/* sunset light: low sun off the top-left (like the game's Beachside Sunset backgrounds). A warm directional wash that fades across
+   the board, plus a few broad, very faint, blurred light shafts that drift and breathe slowly. No hard beams. */
+#sdl .sdray{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 4s ease}
+#sdl.s1 .sdray{opacity:1}#sdl.s2 .sdray{opacity:0}
+#sdl .sdray::after{content:'';position:absolute;inset:0;background:radial-gradient(80% 90% at 108% 112%,rgba(120,50,90,.16),rgba(120,50,90,0) 70%)}
+#sdl .sdray s{position:absolute;inset:0;background:radial-gradient(75% 95% at -6% -12%,rgba(255,226,165,.45),rgba(255,204,135,.2) 42%,rgba(255,190,120,0) 78%),linear-gradient(118deg,rgba(255,215,150,.10),rgba(255,215,150,0) 55%);mix-blend-mode:screen;animation:sdlit 9s ease-in-out infinite alternate}
+#sdl .sdray u{position:absolute;left:-12%;top:-30%;width:22%;height:170%;transform-origin:50% 0;background:linear-gradient(90deg,rgba(255,228,175,0),rgba(255,228,175,.2) 42%,rgba(255,238,200,.26) 55%,rgba(255,228,175,0));-webkit-mask:linear-gradient(180deg,#000 0,rgba(0,0,0,.75) 35%,transparent 85%);mask:linear-gradient(180deg,#000 0,rgba(0,0,0,.75) 35%,transparent 85%);filter:blur(10px);mix-blend-mode:screen;--a:-38deg;transform:rotate(var(--a));animation:sdshaft 13s ease-in-out infinite alternate}
+#sdl .sdray u.r2{left:8%;width:12%;--a:-42deg;animation-duration:10s;animation-delay:-4s;opacity:.8}
+#sdl .sdray u.r3{left:22%;width:30%;--a:-46deg;animation-duration:16s;animation-delay:-9s;opacity:.6}
+@keyframes sdshaft{0%{transform:rotate(calc(var(--a) - 1.5deg));opacity:.45}50%{opacity:1}100%{transform:rotate(calc(var(--a) + 1.5deg));opacity:.6}}
+@keyframes sdlit{from{opacity:.85}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#sdl .sdray u,#sdl .sdray s{animation:none}}
 @keyframes tin{0%{opacity:0;transform:translate(-50%,-8px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 </style>
 <div id="safe"></div>
 <div id="rot" role="alert"><div class="ph"></div><b>Turn your device sideways</b><div>Perpetual Summer Vacation is played in landscape.</div></div>
 <div id="app"></div>
-<div id="sdl" aria-hidden="true"><i class="sdsun"></i><i class="sdngt"></i></div>
+<div id="sdl" aria-hidden="true"><i class="sdsun"></i><b class="sdray"><s></s><u></u><u class="r2"></u><u class="r3"></u></b><i class="sdngt"></i></div>
 <div id="modal"></div>
 
 <style>

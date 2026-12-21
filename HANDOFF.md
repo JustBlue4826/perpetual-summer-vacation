@@ -186,7 +186,7 @@ Claude Code declined to keep developing it, so the work happens in claude.ai cha
 - VS screen rebuilt to match the minigame intro: real CCG_Img_IntroVS_V/S letters and CCG_Bg_BattleIntro background (from kivo.wiki gallery 79, saved in assets/fx/ccg_*), teal band, enemy deck top / yours bottom, name tags, retreated students greyed red with a "Retreated" bar, cards pop in column by column, cyan light orbiting the VS. Names: Player vs enemy (runs), P1 vs P2/Computer with "Duel" (duels now show it too).
 - Phase banners use the real CCG_Img_MyPhase / CCG_Img_EnemyPhase lettering.
 - Hina's EX (normal and Limit Released) copied from the video: white card glow, white flash, purple water jets + droplets fanning up, white-lilac swirl, pink-white flash over the enemy row with a water splash and ripple on each target. Replaces the water-ball projectile (drop_purple.png removed).
-- Not yet: sunset sun rays (being reworked, more subtle).
+- Sunset light (#sdl .sdray): subtle warm directional light from a low sun off the top-left, faint blurred drifting shafts, slightly darker bottom-right. Based on BA's Beachside Sunset background.
 
 ### Faster Limit Release effects
 - LR_FAST=true: Hina's Limit Release sequence plays at double speed, other Limit Release flashes are shorter.
