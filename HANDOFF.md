@@ -216,6 +216,11 @@ Claude Code declined to keep developing it, so the work happens in claude.ai cha
 ### Sudden death: no more % HP loss
 - Removed the night (round 80+) 10% HP loss each phase. Night now only cracks shields harder; rising damage from round 100 still ends stalls.
 
+### Midnight + sunset/night tints
+- Round 150+: Midnight. All sudden death effects stop (no shield loss, no healing cut, no rising damage) and all damage is x1.5 rounded up. No notification.
+- Look: very dark wash (readable), 3 silver-lilac moonlight shafts from the top-left widening downward (inline SVG .sdmn), the darkness masked away where they land so the board is lit, faint beam above, fading at the far end, slow SMIL drift; body.mnt gives cards hard drop shadows down-right.
+- Sunset tint halved; night tint greyer/lighter colour but still darker.
+
 ## Still to do
 0. **Click ripples:** wait for Lily's reference screenshot/clip of the Blue Archive tap effect, then rebuild it in CSS. Lily is reviewing the new kits, statuses users, upgrade rules and badge list in game. Tokens: the game already has generated TEMP cards; nothing new built. Old-game characters/cards stay in `legacy_cards/` only. **Lily: don't over-test (tokens); decide if a test is worth it first.**
 1. **Android port: do NOT start until Lily explicitly says so.** Then: Capacitor project with webDir = the game folder, landscape lock, app icon, offline assets, and click-by-click steps for Windows starting from installing Android Studio (she has a Windows PC and no Android Studio yet), building the APK and putting it on her phone.
