@@ -2049,7 +2049,7 @@ function sdTick(S){if(!sdOn())return;const r=sdRound(S);if(r<50)return;
 const flN=()=>B&&B.ungodly?'Ungodly Flame':'Flame';
 const LRH_TXT={exq:"Let's get this over with.",psn:'The strongest of humanity',ps:'All received damage is halved. Immune to Flame, Chill, Standoff and locks. Cannot use Regen or Counter.',psq:'Not often do you find people going to such lengths by themselves.',hush:"That's summer for you!"};
 /* Dec 21: Limit Release effects twice as fast; waiting for Lily to see it before it goes live */
-const LR_FAST=false;document.documentElement.style.setProperty('--lrs',LR_FAST?.5:1);
+const LR_FAST=true;document.documentElement.style.setProperty('--lrs',LR_FAST?.5:1);
 const LR_HINA=true; /* Hina's secret: approved by Lily Dec 21 (preview v4) */
 const LR_KEEP=['sh','chill','exp','expBy','rg','rgt','ctr','rbd','bld','flm','sdn','noSw','nx','powPh','eq','sub'];
 function lrApply(S){let f=S.units[0];if(!f)return;

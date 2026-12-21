@@ -188,6 +188,9 @@ Claude Code declined to keep developing it, so the work happens in claude.ai cha
 - Hina's EX (normal and Limit Released) copied from the video: white card glow, white flash, purple water jets + droplets fanning up, white-lilac swirl, pink-white flash over the enemy row with a water splash and ripple on each target. Replaces the water-ball projectile (drop_purple.png removed).
 - Not yet: sunset sun rays (being reworked, more subtle).
 
+### Faster Limit Release effects
+- LR_FAST=true: Hina's Limit Release sequence plays at double speed, other Limit Release flashes are shorter.
+
 ## Still to do
 0. **Click ripples:** wait for Lily's reference screenshot/clip of the Blue Archive tap effect, then rebuild it in CSS. Lily is reviewing the new kits, statuses users, upgrade rules and badge list in game. Tokens: the game already has generated TEMP cards; nothing new built. Old-game characters/cards stay in `legacy_cards/` only. **Lily: don't over-test (tokens); decide if a test is worth it first.**
 1. **Android port: do NOT start until Lily explicitly says so.** Then: Capacitor project with webDir = the game folder, landscape lock, app icon, offline assets, and click-by-click steps for Windows starting from installing Android Studio (she has a Windows PC and no Android Studio yet), building the APK and putting it on her phone.
