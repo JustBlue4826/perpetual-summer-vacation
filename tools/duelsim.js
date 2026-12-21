@@ -11,10 +11,11 @@
   const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   function randTeam(fix) {
     fix = fix || {};
-    const st = fix.st || shuf(STR).slice(0, 4), sp = fix.sp || shuf(SPS).slice(0, 2);
+    const PST = fix.pool ? fix.pool.filter(i => !UN[i].sp) : STR, PSP = fix.pool ? fix.pool.filter(i => UN[i].sp) : SPS;
+    const st = fix.st || shuf(PST).slice(0, 4), sp = fix.sp || shuf(PSP).slice(0, 2);
     if (fix.cards) return { st, sp, cards: fix.cards };
     const tags = new Set(); [...st, ...sp].forEach(i => (UN[i].tags || []).forEach(t => tags.add(t)));
-    const ok = POOL.filter(k => !CD[k].club || tags.has(CD[k].club));
+    const ok = (fix.cardPool || POOL).filter(k => CD[k] && (!CD[k].club || tags.has(CD[k].club)) && k !== 'revert');
     const cards = [], cnt = {};
     while (cards.length < 30) { const k = R(ok); if ((cnt[k] || 0) >= 3) continue; cnt[k] = (cnt[k] || 0) + 1; cards.push(k); }
     return { st, sp, cards };
@@ -47,7 +48,7 @@
       if (B().over) return acts;
       const front = S.units[0];
       const exc = front ? E.exCost(S, front) : 99;
-      const opts = S.hand.map((c, i) => ({ c, i, cost: E.cc(S, c) })).filter(o => o.cost <= S.cost && !skip.has(o.c.id)).filter(o => {
+      const opts = S.hand.map((c, i) => ({ c, i, cost: E.cc(S, c) })).filter(o => o.cost <= S.cost && !skip.has(o.c.id) && !(T.cardBlock && T.cardBlock(S, o.c))).filter(o => {
         const k = o.c.k;
         if (k === 'closed') return S.cost - o.cost < exc; // only if we can't EX anyway
         if (k === 'limit') return Math.random() < .5;
@@ -87,6 +88,7 @@
   async function duel(p1, p2, opts = {}) {
     window.__FAST = 1;
     const a = E.mkSide('Player 1', true, p1.st.map(i => E.mkU(i)), p1.sp, p1.cards), b = E.mkSide('Player 2', true, p2.st.map(i => E.mkU(i)), p2.sp, p2.cards);
+    const sm = opts.smart || [];if (sm[0]) a.bot = true;if (sm[1]) b.bot = true;
     E.startBattle('duel', a, b); E.setPASS(false);
     const info = { phases: 0, maxActs: 0, burst: [0, 0], loops: [] };
     let hp0;
@@ -95,7 +97,9 @@
       E.setPASS(false);
       const S = E.me(), O = E.foe(S), i = B().sides.indexOf(S);
       hp0 = tot(O); const log = [];
-      const acts = await playPhase(S, log);
+      let acts = 0;
+      if (S.bot) { const act0 = B().act, ph0 = S.ph; if (ph === 0) E.botPhase(); for (let w = 0; w < 4000 && !B().over && B().act === act0 && S.ph === ph0; w++) await wait(0); }
+      else acts = await playPhase(S, log);
       await idle();
       info.phases++; info.maxActs = Math.max(info.maxActs, acts);
       const dealt = hp0 - (B().over ? 0 : tot(O)); info.burst[i] = Math.max(info.burst[i], B().over ? Math.max(dealt, hp0) : dealt);
@@ -116,7 +120,7 @@
       let sides = [randTeam(fx[0]), randTeam(fx[1])], flip = false;
       if (opts.seat === 'rand' && Math.random() < .5) { sides = [sides[1], sides[0]]; flip = true; }
       let r;
-      try { r = await duel(sides[0], sides[1], opts); } catch (e) { st.err = (st.err || 0) + 1; st.lastErr = String(e && e.stack || e).slice(0, 300); continue; }
+      try { const sm = opts.smart ? (flip ? [opts.smart[1], opts.smart[0]] : opts.smart) : []; r = await duel(sides[0], sides[1], Object.assign({}, opts, { smart: sm })); } catch (e) { st.err = (st.err || 0) + 1; st.lastErr = String(e && e.stack || e).slice(0, 300); continue; }
       st.games++; st.len.push(r.phases);
       if (r.winner < 0) { st.draws++; if (r.left) (st.drawLeft = st.drawLeft || []).push(r.left.join(' VS ')); continue; }
       if (r.winner === 0) st.p1++;

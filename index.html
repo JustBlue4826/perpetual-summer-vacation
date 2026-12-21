@@ -585,6 +585,7 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 .sbu{display:flex;align-items:center;gap:12px;padding:6px 10px;border:0;border-radius:8px;background:#eef3f6;cursor:pointer;text-align:left;color:#23435a}
 .sbu>i{width:36px;height:53px;border-radius:5px;background:#d6dee4 center/100% 100% no-repeat;flex:none}.sbu span{display:flex;flex-direction:column}.sbu b{font:900 15px Nunito}.sbu small{font:700 12.5px Nunito;color:#5d7686}
 .tb.sbu svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.tb.sbu[disabled]{opacity:.4;pointer-events:none}
+.dtmr{position:absolute;right:212px;bottom:120px;z-index:5;min-width:74px;padding:4px 10px;border-radius:10px;background:rgba(20,60,80,.85);color:#fff;font:900 20px Nunito;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,.25)}.dtmr.low{background:#d23c4c;animation:tmrp 1s ease-in-out infinite}@keyframes tmrp{50%{transform:scale(1.08)}}
 .tb.dlb b{font:900 22px Nunito;line-height:1}
 .dmode{display:flex;gap:14px;margin:14px 0}.dmode button{flex:1;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;min-height:130px;border-radius:14px;border:0;cursor:pointer;font:900 22px Nunito;color:#fff;box-shadow:0 6px 16px rgba(30,40,70,.25)}
 .dmode button:first-child{background:linear-gradient(180deg,#5ec8ff,#2a7fd6)}.dmode button:last-child{background:linear-gradient(180deg,#ff8fb4,#e0507f)}.dmode small{font:700 14px Nunito;opacity:.9}
@@ -1119,8 +1120,14 @@ let SVUP=null;let SPD=1;try{const v=+localStorage.getItem('acnsv2_spd');SPD=v===
 const sleep=ms=>new Promise(r=>setTimeout(r,window.__FAST?0:ms/SPD));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bt=(label,act,arg='',cls='',dis=false)=>`<button class="btn ${cls}" data-act="${act}" data-arg="${esc(arg)}" ${dis?'disabled':''}><span>${label}</span></button>`;
-function banner(a,b,cls=''){if(window.__FAST)return;const d=document.createElement('div');d.className='banner '+cls;d.innerHTML=`<b>${a}</b>${b?`<span>${b}</span>`:''}`;document.body.appendChild(d);setTimeout(()=>d.remove(),1300/SPD)}
-function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
+function banner(a,b,cls=''){if(window.__FAST||BOTSIM)return;const d=document.createElement('div');d.className='banner '+cls;d.innerHTML=`<b>${a}</b>${b?`<span>${b}</span>`:''}`;document.body.appendChild(d);setTimeout(()=>d.remove(),1300/SPD)}
+let BOTSIM=false;
+/* Duels: 1 minute per player phase (Dec 21). Counts only while that player can act and no popup is open; at 0 the phase ends. */
+let TMR={key:'',left:60};const tmrTxt=()=>{const l=Math.max(0,Math.ceil(TMR.left));return`${Math.floor(l/60)}:${String(l%60).padStart(2,'0')}`};
+setInterval(()=>{if(SCREEN!=='battle'||!B||!B.sides||B.mode!=='duel'||B.sb||B.over)return;const S=me();if(!S||S.bot||!S.human)return;const k=B.act+':'+S.ph;if(TMR.key!==k)TMR={key:k,left:60};
+ if(PASS||B.busy||(mod&&mod.firstChild))return;TMR.left-=.25;const el=document.getElementById('dtmr');if(el){el.textContent=tmrTxt();el.classList.toggle('low',TMR.left<=10)}
+ if(TMR.left<=0&&canAct()){TMR.left=0;toast("Time's up!");SEL=null;TGT=null;endPhase()}},250);
+function toast(t){if(BOTSIM)return;const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
 /* ================= animation helpers (EFFECTS.md) ================= */
 const D=ms=>window.__FAST?0:ms/SPD;
 const setSp=()=>document.documentElement.style.setProperty('--sp',(1/SPD).toFixed(3));
@@ -1998,7 +2005,7 @@ function lrApply(S){let f=S.units[0];if(!f)return;
  if(f.id==='ichika'){up(5,15);others();lrFlash(f.uid,'red');return}
  up(10,10);others();if(f.id==='mika')lrFlash(f.uid,'pink')}
 let LRF=null;
-function lrFlash(uid,k){LRF={uid,k,t:Date.now()};setTimeout(lrFlashApply,30)}
+function lrFlash(uid,k){if(BOTSIM)return;LRF={uid,k,t:Date.now()};setTimeout(lrFlashApply,30)}
 function lrFlashApply(){if(!LRF||Date.now()-LRF.t>(LRF.k==='hina'?2200:1600)*(LR_FAST?.5:1))return;const el=app.querySelector(`.bu[data-uid="${LRF.uid}"]`);if(el&&!el.classList.contains('lrf-'+LRF.k)){el.classList.add('lrf-'+LRF.k);el.style.setProperty('--lrd',-(Date.now()-LRF.t)+'ms')}}
 /* Hina's Limit Release FX, drawn on a canvas after anime lightning references: sharp jagged forks that taper from the source,
    black "black flash" cores with a purple rim + glow (some lavender-white cores), re-struck every ~100 ms instead of drawn on,
@@ -2044,7 +2051,7 @@ function endPhaseCleanup(S){
  S.units.forEach(u=>{u.noSw=false});
 }
 function loseCheck(S){return B.mode==='run'&&S===B.sides[0]?!S.units.some(u=>!u.sup):!S.units.length}
-function checkEnd(){
+function checkEnd(){if(BOTSIM)return false;
  if(B.over)return true;const[A,E]=B.sides;
  if(B.mode==='run'){
   if(loseCheck(A)){B.over=true;setTimeout(loseBattle,window.__FAST?0:800);return true}
@@ -2061,15 +2068,40 @@ function botTarget(S,need){if(!need)return undefined;if(need==='special')return 
  const en=c.filter(u=>O.units.includes(u));if(['enemyAny','front','anyStriker','enemyBack'].includes(need)&&en.length)return en.reduce((a,b)=>b.hp<a.hp?b:a);return c.includes(S.units[0])?S.units[0]:c[Math.floor(Math.random()*c.length)]}
 function botWants(S,c,exc){const k=baseK(c.k);if(cardBlock(S,c))return false;if(k==='closed')return S.cost-cc(S,c)<exc;if(k==='breakoff')return !!B.standoff&&Math.random()<.5;if(k==='standoff')return !B.standoff&&Math.random()<.4;
  if(k==='limit')return Math.random()<.5;if(k==='rocket'&&(c.bonus||0)<4&&S.hand.length>2)return false;if(k==='coco'&&(c.bonus||0)<2&&S.hand.length>3)return false;return true}
-async function botPhase(){const S=me();if(!S||!S.bot||B.over)return;B.busy=true;render();await phaseIntro(S,S.ph);await sleep(D(500));const skip=new Set();
- for(let n=0;n<40&&!B.over&&me()===S;n++){const f=S.units[0];const exc=f?exCost(S,f):99;
-  const o=S.hand.map((c,i)=>({c,i})).filter(x=>!skip.has(x.c.id)&&cc(S,x.c)<=S.cost&&botWants(S,x.c,exc)).sort((a,b)=>botPrio(S,b.c)-botPrio(S,a.c)+(Math.random()-.5)*30)[0];
-  if(!o)break;const d=CD[o.c.k];const t=botTarget(S,d.t==='equip'?'ally':d.tg);if(t===false){skip.add(o.c.id);continue}
-  playCardNow(o.i,t);if(afterAction())return void(B.busy=false);await sleep(D(650))}
- for(const sp of [...S.specials]){if(B.over||me()!==S)break;const d=UN[sp.id];if(sp.cd>0||d.c>S.cost||(d.ready&&!d.ready(sp)))continue;const t=botTarget(S,d.tg);if(t===false)continue;B.busy=false;await useSp(sp.uid,t);await sleep(D(450));if(B.over)return}
- if(B.over||me()!==S)return;B.busy=false;const u=S.units[0];
- if(u&&!S.noEx&&!(u.bld>0)&&exCost(S,u)<=S.cost){const d=uDef(u);if(!(d.lock&&d.lock(S,u))){const t=botTarget(S,d.tg);if(t!==false||d.tgOpt){await useEx(t===false?undefined:t);if(!B.over&&me()===S&&u.lrH){for(let k=0;k<6&&!B.over&&me()===S&&S.units[0]===u&&exCost(S,u)<=S.cost;k++)await useEx(botTarget(S,d.tg)||undefined);if(!B.over&&me()===S)endPhase()}return}}}
- endPhase()}
+/* ===== Smarter bot (Dec 21): tries every legal move on a copy of the battle (cards with each target, Specials, switches, EX),
+   scores the result, and plays the best one; a move is also scored as "then use EX" when the EX would still be affordable. */
+const botSnap=()=>JSON.stringify(B,(k,v)=>v instanceof Set?{__set:[...v]}:v);
+const botLoad=s=>{B=JSON.parse(s,(k,v)=>v&&v.__set?new Set(v.__set):v)};
+function botScore(si){const S=B.sides[si],O=B.sides[1-si];const L=X=>X.units.filter(u=>!u.sup);
+ const val=X=>L(X).reduce((a,u)=>a+Math.min(u.hp,u.max*1.6)+(u.sh||0)*.8+pw(u)*1.3+(u.eq||[]).length*1.5-(u.flm||0)*.6-(u.chill||0)*.4,0)+L(X).length*14;
+ let sc=val(S)-val(O)*1.2;if(!L(O).length)sc+=5000;if(!L(S).length)sc-=5000;const of=O.units[0];if(of)sc-=Math.min(of.hp,30)*.15;
+ return sc+S.cost*.45+S.hand.length*.7}
+function botTry(si,fn,ex){const live=B,fxn=FX.length,dn=DEAD.length,pf=window.__FAST,pc=CUR,ps=SEL,pt=TGT;let sc=-1e9;BOTSIM=true;window.__FAST=1;botLoad(botSnap());   /* play on a copy; the real battle object is put back untouched */
+ try{const S=B.sides[si];if(fn(S)!==false){sc=botScore(si);if(ex){const u=S.units[0];if(u&&!S.noEx&&!(u.bld>0)&&exCost(S,u)<=S.cost){const d=uDef(u);if(!(d.lock&&d.lock(S,u)&&!u.lrH)){const t=botTgts(S,d.tg)[0];S.cost-=exCost(S,u);runEx(S,u,t);exUsed(S,u,false);sc=Math.max(sc,botScore(si))}}}}}
+ catch(e){sc=-1e9}finally{B=live;FX.length=fxn;DEAD.length=dn;window.__FAST=pf;CUR=pc;SEL=ps;TGT=pt;BOTSIM=false}return sc}
+function botTgts(S,need){if(!need)return[undefined];if(need==='special')return S.specials.slice(0,2);const O=foe(S);
+ const c=[...S.units,...O.units].filter(u=>{TGT={need};const v=validTarget(u);TGT=null;return v});return c.length?c:[]}
+const uRef=u=>{for(let a=0;a<2;a++){const X=B.sides[a];let i=X.units.indexOf(u);if(i>=0)return{a,i,k:'u'};i=X.specials.indexOf(u);if(i>=0)return{a,i,k:'s'}}return null};
+const uGet=r=>r?(r.k==='s'?B.sides[r.a].specials[r.i]:B.sides[r.a].units[r.i]):undefined;
+function botChoose(si){const S=B.sides[si];const samp=(fn)=>(botTry(si,fn,true)+botTry(si,fn,true))/2;
+ const base=Math.max(botTry(si,()=>{},false),botTry(si,()=>{},true));let best={v:base+.4,a:{t:'end'}};
+ S.hand.forEach((c,i)=>{if(cc(S,c)>S.cost||cardBlock(S,c))return;const d=CD[c.k];const need=d.t==='equip'?'ally':d.tg;
+  botTgts(S,need).forEach(t=>{const r=t===undefined?null:uRef(t);const v=samp(X=>{X.hand[i]&&playCardNow(i,uGet(r))});if(v>best.v)best={v,a:{t:'card',i,r}}})});
+ S.specials.forEach((sp,k)=>{const d=UN[sp.id];if(sp.cd>0||d.c>S.cost||(d.ready&&!d.ready(sp)))return;botTgts(S,d.tg).forEach(t=>{const r=t===undefined?null:uRef(t);
+  const v=samp(X=>{const s2=X.specials[k];X.cost-=d.c;d.exf(X,s2,uGet(r));s2.cd=d.cd;exUsed(X,s2,true)});if(v>best.v)best={v,a:{t:'sp',k,r}}})});
+ if(S.cost>=1&&!(B.standoff&&!(S.units[0]&&S.units[0].lrH)))S.units.forEach((u,i)=>{if(i<1||u.noSw)return;const v=samp(X=>{X.cost-=1;swapIdx(X,i)});if(v>best.v+.6)best={v,a:{t:'swap',i}}});
+ if(best.a.t==='end'){const u=S.units[0];if(u&&!S.noEx&&!(u.bld>0)&&exCost(S,u)<=S.cost){const d=uDef(u);if(!(d.lock&&d.lock(S,u)&&!u.lrH)){
+  let bt=null,bv=-1e9;botTgts(S,d.tg).forEach(t=>{const r=t===undefined?null:uRef(t);const v=(botTry(si,X=>{const uu=X.units[0];X.cost-=exCost(X,uu);runEx(X,uu,uGet(r));exUsed(X,uu,false)},false)+botTry(si,X=>{const uu=X.units[0];X.cost-=exCost(X,uu);runEx(X,uu,uGet(r));exUsed(X,uu,false)},false))/2;if(v>bv){bv=v;bt=r}});
+  if(bv>botTry(si,()=>{},false))best={v:bv,a:{t:'ex',r:bt}}}}}
+ return best.a}
+async function botPhase(){const si=B.act;if(!B.sides[si]||!B.sides[si].bot||B.over)return;B.busy=true;render();await phaseIntro(B.sides[si],B.sides[si].ph);await sleep(D(500));
+ for(let g=0;g<60;g++){if(B.over||B.act!==si)return;const S=B.sides[si];const a=botChoose(si);
+  if(a.t==='card'){const c=S.hand[a.i];if(!c)break;B.busy=true;playCardNow(a.i,uGet(a.r));if(afterAction()){B.busy=false;return}await sleep(D(700));continue}
+  if(a.t==='sp'){B.busy=false;const sp=S.specials[a.k];if(!sp)break;await useSp(sp.uid,uGet(a.r));await sleep(D(450));continue}
+  if(a.t==='swap'){S.cost-=1;S.mull=false;log(`${UN[S.units[a.i].id].s||UN[S.units[a.i].id].n} moves to the front.`);swapIdx(S,a.i);if(afterAction()){B.busy=false;return}await sleep(D(550));continue}
+  if(a.t==='ex'){B.busy=false;await useEx(uGet(a.r));if(B.over)return;if(B.busy||B.act!==si)return;await sleep(D(350));continue}   /* EX that keeps the phase (Hiyori's Charge, released Hina): keep going */
+  break}
+ B.busy=false;if(!B.over&&B.act===si)endPhase()}
 function afterAction(){if(checkEnd()){render();return true}render();return false}
 
 async function playCard(i,t){
@@ -2533,7 +2565,7 @@ const sbSnap=()=>JSON.stringify(B,(k,v)=>v instanceof Set?{__set:[...v]}:v);
 function sbTrack(){if(SCREEN!=='battle'||!B||!B.sb||!B.sides)return;if(B!==SBH.b){SBH.past=[];SBH.fut=[];SBH.last=null;SBH.b=B}
  if(SBH.hold||B.busy||B.dealing||B.opening||B.pickFront||PASS||(!B.over&&!(B.sides[B.act]&&B.sides[B.act].human)))return;const s=sbSnap();if(s===SBH.last)return;if(SBH.last){SBH.past.push(SBH.last);if(SBH.past.length>80)SBH.past.shift();SBH.fut=[]}SBH.last=s}
 function sbRestore(s){B=JSON.parse(s,(k,v)=>v&&v.__set?new Set(v.__set):v);SBH.b=B;SBH.last=s;SEL=null;TGT=null;CUR=null;closeModal();render()}
-function render(){
+function render(){if(BOTSIM)return;
  sbTrack();
  sdLight();setTimeout(lrFlashApply,0);
  const bgk=SCREEN==='title'?'bg:title':SCREEN==='battle'?'bg:battle':'bg:map';const bg=ART[bgk]?`<div class="bgi" style="${artBg(bgk)}"></div>`:'';
@@ -3150,7 +3182,7 @@ function renderBattle(){
  ${TGT?'<div class="dimv" data-act="cancel"></div>':''}
  ${pill?`<div class="pill"><span class="px">!</span><span>${pill}</span>${TGT?'<button class="pcx" data-act="cancel">Cancel</button>':''}</div>`:''}
  ${panelHTML(S,O)}
- <button class="pbtn ${p.y?'y':''}" data-act="primary" ${p.dis?'disabled':''}>${ico(p.ic)}<span>${p.l}</span></button><div class="kbd">Space</div>
+ ${B.mode==='duel'&&!B.sb&&!me().bot?`<div class="dtmr" id="dtmr">${tmrTxt()}</div>`:''}<button class="pbtn ${p.y?'y':''}" data-act="primary" ${p.dis?'disabled':''}>${ico(p.ic)}<span>${p.l}</span></button><div class="kbd">Space</div>
  ${B.opening?`<div class="oh"><div class="ohr">${S.hand.map((c,i)=>`<div class="ohc ${B.ohNew?'nw':''}" data-cid="${c.id}" data-act="ohinfo" data-arg="${i}" style="--i:${i}${B.dealing?';visibility:hidden':''}">${cardFace(S,c)}</div>`).join('')}</div>
   <div class="ohband">Don't like your opening hand? You can draw again.</div>
   <button class="ohb" data-act="ohDraw" ${B.dealing||B.ohUsed?'disabled':''}><span>Draw Again</span></button>
@@ -3633,7 +3665,7 @@ document.addEventListener('keydown',e=>{
  if(e.key===' '||e.code==='Space'){e.preventDefault();if(e.repeat)return;if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
   if(PASS)A.pass();else if(B.opening)A.ohStart();else if(B.pickFront){if(B.pfPick)A.pickfront(B.pfPick)}else A.primary();return}
  if(e.key==='Escape'&&(SEL||TGT))A.cancel()});
-window.__T={winScreen,duelEnd,cardBlock,eng:{mkSide,mkU,startBattle,runEx,startPhase,endPhaseCleanup,useSp,playCardNow,summon,exCost,foe,uDef,stChips,useEx,endPhase,swapIdx,checkEnd,validTarget,cc,setTGT:v=>{TGT=v},setPASS:v=>{PASS=v},me:()=>me(),pw,hit,retreat},get SCREEN(){return SCREEN},get DK(){return DK},get DUEL(){return DUEL},get OV(){return OV},rewardScreen,rewardOptsT:rewardOpts,pickW,eventScreen,restScreen,rewardOpts,mapInfo,genFloor,fixRun,A,ENC,beginRunBattle,setRun:r=>{RUN=r},get B(){return B},get RUN(){return RUN},UN,CD,render,storeArt,ART,SLOTS,PERKS,get META(){return META},openDV:(...a)=>openDV(...a),openMC:(...a)=>openMC(...a)};
+window.__T={winScreen,duelEnd,cardBlock,eng:{mkSide,mkU,startBattle,runEx,startPhase,endPhaseCleanup,useSp,playCardNow,summon,exCost,foe,uDef,stChips,useEx,endPhase,swapIdx,checkEnd,validTarget,cc,setTGT:v=>{TGT=v},setPASS:v=>{PASS=v},me:()=>me(),pw,hit,retreat,botPhase:()=>botPhase(),botChoose},get SCREEN(){return SCREEN},get DK(){return DK},get DUEL(){return DUEL},get OV(){return OV},rewardScreen,rewardOptsT:rewardOpts,pickW,eventScreen,restScreen,rewardOpts,mapInfo,genFloor,fixRun,A,ENC,beginRunBattle,setRun:r=>{RUN=r},get B(){return B},get RUN(){return RUN},UN,CD,render,storeArt,ART,SLOTS,PERKS,get META(){return META},openDV:(...a)=>openDV(...a),openMC:(...a)=>openMC(...a)};
 render();
 idbOpen().then(idbLoad).then(()=>{render();if(META.pkRefund){const r=META.pkRefund;delete META.pkRefund;saveMeta();setTimeout(()=>toast(`Perk tree rebuilt: ${r} pamphlets refunded`),400)}});
 }
