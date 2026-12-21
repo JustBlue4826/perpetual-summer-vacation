@@ -134,6 +134,7 @@
       });
       if (r.loops.length) st.loops.push(...r.loops.slice(0, 2));
     }
+    st.lenMax = Math.max(0, ...st.len); st.lenOver200 = st.len.filter(x => x > 200).length;
     st.len = st.len.reduce((a, b) => a + b, 0) / Math.max(1, st.len.length);
     st.loops = st.loops.slice(0, 15); if (st.drawLeft) st.drawLeft = st.drawLeft.slice(0, 25);
     return st;
