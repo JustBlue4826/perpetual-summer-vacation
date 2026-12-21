@@ -149,6 +149,9 @@ Claude Code declined to keep developing it, so the work happens in claude.ai cha
 
 - Dec 21: scroll positions survive redraws. `render()` saves every scrolled element in #app (`scSave`, keyed by tag/class/index path) and restores it after redrawing the same screen (`scLoad`); `modal()` does the same when the popup's title stays the same.
 
+- Dec 21: sandbox Undo/Redo (top bar arrows + 'Undo last move' on the sandbox result popup). `sbTrack()` in render snapshots `B` (JSON, Sets kept) whenever a human side can act; Play all / Pick & play count as one step (`SBH.hold`). `sbRestore` swaps `B`.
+- Dec 21: updates now apply without closing the app twice: sw.js calls skipWaiting on install; the page reloads on `controllerchange` if it's on the title screen, otherwise reloads on the next Title press (`UPD`), and checks for updates whenever the app comes back to the front. Malkuth replacing a sister now keeps the sister's slot (`m.pos=f.pos`).
+
 ## Still to do
 0. **Click ripples:** wait for Lily's reference screenshot/clip of the Blue Archive tap effect, then rebuild it in CSS. Lily is reviewing the new kits, statuses users, upgrade rules and badge list in game. Tokens: the game already has generated TEMP cards; nothing new built. Old-game characters/cards stay in `legacy_cards/` only. **Lily: don't over-test (tokens); decide if a test is worth it first.**
 1. **Android port: do NOT start until Lily explicitly says so.** Then: Capacitor project with webDir = the game folder, landscape lock, app icon, offline assets, and click-by-click steps for Windows starting from installing Android Studio (she has a Windows PC and no Android Studio yet), building the APK and putting it on her phone.

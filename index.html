@@ -583,6 +583,7 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 .sbul{max-height:430px;overflow-y:auto;margin:8px 0;display:flex;flex-direction:column;gap:6px;text-align:left}.sbul h4{margin:6px 0 0;font:900 16px Nunito;color:#1f6c80}
 .sbu{display:flex;align-items:center;gap:12px;padding:6px 10px;border:0;border-radius:8px;background:#eef3f6;cursor:pointer;text-align:left;color:#23435a}
 .sbu>i{width:36px;height:53px;border-radius:5px;background:#d6dee4 center/100% 100% no-repeat;flex:none}.sbu span{display:flex;flex-direction:column}.sbu b{font:900 15px Nunito}.sbu small{font:700 12.5px Nunito;color:#5d7686}
+.tb.sbu svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.tb.sbu[disabled]{opacity:.4;pointer-events:none}
 .sbrw{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:8px;background:#eef3f6;font:800 15px Nunito;color:#33505e}.sbrw>span{flex:1;text-align:left}.sbrw label{display:flex;align-items:center;gap:6px;font-size:13px}
 .sbrw input,.sbf input{width:64px;height:32px;border:2px solid #c6d7e0;border-radius:7px;text-align:center;font:900 17px Nunito;color:#1f6c80;background:#fff}.sbrw .btn{min-width:90px;height:34px}
 .sbcf{max-height:400px;overflow-y:auto;display:flex;flex-wrap:wrap;gap:14px 12px;padding:12px 10px;margin:6px 0;justify-content:center}.sbh{margin:4px 0 0;font:700 14px Nunito;color:#5b6b82}
@@ -1967,7 +1968,7 @@ function lrApply(S){let f=S.units[0];if(!f)return;
  const up=(h,p)=>{f.max+=h;f.hp+=h;buff(f,p)};
  if(['ein','sof','ohr'].includes(f.id)){const mi=S.units.findIndex(x=>x.id==='malkuth');
   if(mi>0){swapIdx(S,mi);f=S.units[0];log('Malkuth steps in to take the Limit Release!')}
-  else{const m=mkU('malkuth');const over=Math.max(0,f.hp-f.max);m.hp+=over;LR_KEEP.forEach(k=>{if(f[k]!==undefined)m[k]=f[k]});m.pow=Math.max(0,UN.malkuth.p+(f.pow-(UN[f.id].p||0)));
+  else{const m=mkU('malkuth');m.pos=f.pos;const over=Math.max(0,f.hp-f.max);m.hp+=over;LR_KEEP.forEach(k=>{if(f[k]!==undefined)m[k]=f[k]});m.pow=Math.max(0,UN.malkuth.p+(f.pow-(UN[f.id].p||0)));
    S.units[0]=m;log(`${UN[f.id].s} gives way. Malkuth takes the Limit Release!`);fx(m,'MALKUTH','heal');f=m}
   up(10,10);others();lrFlash(f.uid,'dk');return}
  if(f.id==='hina'&&LR_HINA){up(1,1);f.lrH=1;B.ungodly=1;B.sdForce=1;B.sdOff=Math.max(B.sdOff||0,50-S.ph);
@@ -2338,7 +2339,7 @@ function tutSync(){const c=document.getElementById('coach');if(!TUT||!c)return;
  else{ring.style.display='none';const bw=Math.min(380,vw-20);bub.style.width=bw+'px';bub.style.left=(vw-bw)/2+'px';bub.style.top=Math.max(10,vh*.22)+'px'}}
 function tutOver(t){const win=/win/i.test(t);tutEnd();if(win){META.tutDone=1;saveMeta()}
  modal(`<div class="ttl">${win?'Tutorial complete!':'Practice over'}</div><p>${win?'You know the basics now. Start a <b>New</b> run, or build your own team in the <b>Deck Builder</b>.':'Everyone retreated, but that is fine: it was just practice. Try again any time.'}</p><div style="display:grid;gap:10px;margin-top:10px">${bt('Play the tutorial again','tutorial','','b')}${bt('Back to title','title','','y')}</div>`)}
-function sbOver(t){if(RUN&&RUN.tut)return tutOver(t);const S=B&&B.sides;modal(`<div class="ttl">${esc(t)}</div><p>Sandbox battle over. Nothing was recorded.</p><div style="display:grid;gap:10px;margin-top:10px">${bt('Play again','sbgo','','y')}${bt('Change the setup','sbsetup','','b')}${bt('Back to title','title')}</div>`)}
+function sbOver(t){if(RUN&&RUN.tut)return tutOver(t);const S=B&&B.sides;modal(`<div class="ttl">${esc(t)}</div><p>Sandbox battle over. Nothing was recorded.</p><div style="display:grid;gap:10px;margin-top:10px">${SBH.past.length||SBH.last?bt('Undo last move','sbundo','','b'):''}${bt('Play again','sbgo','','y')}${bt('Change the setup','sbsetup','','b')}${bt('Back to title','title')}</div>`)}
 function sbTools(){if(!B||!B.sb)return;const C=SB.cheat;
  modal(`<div class="ttl">Sandbox tools</div><div style="display:grid;gap:10px;margin-top:10px">
   ${bt(`Infinite cost: ${C.cost?'ON':'OFF'}`,'sbcost','',C.cost?'y':'')}${bt(`God mode: ${C.god?'ON':'OFF'}`,'sbgod','',C.god?'y':'')}
@@ -2475,8 +2476,15 @@ if(window.visualViewport)visualViewport.addEventListener('resize',fitStage);fitS
 function phHTML(id){const d=UN[id];const c=d.ai?'#566':CL[(d.tags||[])[1]]||CL[(d.tags||[])[0]]||'#1aa0f5';return`<div class="ph" style="--c:${c}">${d.ai?'':'<span class="halo"></span>'}<b>${esc((d.s||d.n)[0])}</b></div>`}
 function cardPh(k){const d=CD[k];return`<div class="ph" style="--c:${CT[d.t].c}"><b style="font-size:16px;padding:6px;text-align:center">${esc(CT[d.t].n)}</b></div>`}
 function bigCard(k,act,arg,small){const d=CD[k];return`<button class="big" data-act="${act}" data-arg="${esc(arg)}"><div class="im" style="${artBg('c:'+k)}">${hasArt('c:'+k)?'':cardPh(k)}<div class="cc">${d.c}</div></div><b>${esc(d.n)}</b>${small?'':`<p>${esc(d.x)}</p>`}</button>`}
-let RSCR=null;
+let RSCR=null,UPD=false;
+/* sandbox undo/redo (Dec 21): every settled game state is snapshotted; Undo/Redo step through them */
+const SBH={past:[],fut:[],last:null,b:null};
+const sbSnap=()=>JSON.stringify(B,(k,v)=>v instanceof Set?{__set:[...v]}:v);
+function sbTrack(){if(SCREEN!=='battle'||!B||!B.sb||!B.sides)return;if(B!==SBH.b){SBH.past=[];SBH.fut=[];SBH.last=null;SBH.b=B}
+ if(SBH.hold||B.busy||B.dealing||B.opening||B.pickFront||PASS||(!B.over&&!(B.sides[B.act]&&B.sides[B.act].human)))return;const s=sbSnap();if(s===SBH.last)return;if(SBH.last){SBH.past.push(SBH.last);if(SBH.past.length>80)SBH.past.shift();SBH.fut=[]}SBH.last=s}
+function sbRestore(s){B=JSON.parse(s,(k,v)=>v&&v.__set?new Set(v.__set):v);SBH.b=B;SBH.last=s;SEL=null;TGT=null;CUR=null;closeModal();render()}
 function render(){
+ sbTrack();
  sdLight();setTimeout(lrFlashApply,0);
  const bgk=SCREEN==='title'?'bg:title':SCREEN==='battle'?'bg:battle':'bg:map';const bg=ART[bgk]?`<div class="bgi" style="${artBg(bgk)}"></div>`:'';
  app.classList.toggle('land',['battle','map','title','perks','duel','decks','deckedit','ach','stats','sbx'].includes(SCREEN));app.classList.toggle('mapv',SCREEN==='map');
@@ -3078,7 +3086,7 @@ function renderBattle(){
  <div class="rtag"><span class="sk">‹ ${ico('skull')} ›</span><span>${esc(tag)}</span></div>
  <div class="trb"><div class="ecnt" title="Enemies left">${ico('skull')}<b>${O.units.length}</b></div>
   <button class="tb dk ${SPD>1?'on':''} ${SPD===3?'x3':''}" data-act="spd" aria-label="Battle speed x${SPD}, tap for x${SPD%3+1}" aria-pressed="${SPD>1}"><b>x${SPD===1?2:SPD}</b><small>${SPD===3?'&#9656;&#9656;&#9656;':'&#9656;&#9656;'}</small></button>
-  ${B.sb?`<button class="tb sbw" data-act="sbtools" aria-label="Sandbox tools">${ico('gear')}</button>`:''}
+  ${B.sb?`<button class="tb sbw sbu" data-act="sbundo" aria-label="Undo" ${SBH.past.length?'':'disabled'}><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="tb sbw sbu" data-act="sbredo" aria-label="Redo" ${SBH.fut.length?'':'disabled'}><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button><button class="tb sbw" data-act="sbtools" aria-label="Sandbox tools">${ico('gear')}</button>`:''}
   <button class="tb" data-act="logp" aria-label="Combat log">${ico('receipt')}</button>
   <button class="tb" data-act="deck" aria-label="View deck">${ico('cards')}</button>
   <button class="tb" data-act="bmenu" aria-label="Pause">${ico('pause')}</button></div>
@@ -3238,7 +3246,7 @@ fileIn.addEventListener('change',async()=>{const files=[...fileIn.files];fileIn.
 
 function needTarget(need){const M=me(),O=opp();const any=[...M.units,...O.units].some(u=>{TGT={need};const v=validTarget(u);TGT=null;return v});return any}
 const A={
- title:()=>{if(TUT)tutEnd();closeModal();DUEL=null;DK=null;MAPPAN=null;MAPBUSY=false;MAPX=null;OV=null;SCREEN='title';B=null;render()},
+ title:()=>{if(UPD){location.reload();return}if(TUT)tutEnd();closeModal();DUEL=null;DK=null;MAPPAN=null;MAPBUSY=false;MAPX=null;OV=null;SCREEN='title';B=null;render()},
  album:d=>{ALBUM+=+d;render()},
  albdet:i=>{const all=albumList(),x=all[+i];if(!x)return;const L=all.filter(y=>META.col[y.key]||y===x);openDV(L.map(y=>y.u?{u:y.u}:{k:y.k}),Math.max(0,L.findIndex(y=>y.key===x.key)))},
  tasks:()=>tasksModal(),
@@ -3265,10 +3273,12 @@ const A={
  sbinfo:k=>sbInfo(k),
  sbdrawn:()=>{if(!B||!B.sb)return;const S=me(),n=Math.max(1,Math.min(30,SBN.draw|0));const h=S.hand.length;draw(S,n);toast(`Drew ${S.hand.length-h}`);render();sbTools()},
  sbcd:()=>{if(!B||!B.sb)return;B.sides.forEach(X=>X.specials.forEach(s=>s.cd=0));toast('Special cooldowns reset');render();sbTools()},
- sbplayall:()=>{if(!B||!B.sb||!canAct())return;closeModal();let n=0,guard=0;while(guard++<60&&!B.over){const S=me();const c=S.hand.find(x=>cc(S,x)<=S.cost&&sbAutoTarget(S,CD[x.k].t==='equip'?'ally':CD[x.k].tg)!==false);if(!c||!sbPlayCard(c))break;n++}toast(n?`Played ${n} card${n===1?'':'s'}`:'Nothing playable');render()},
+ sbplayall:()=>{if(!B||!B.sb||!canAct())return;closeModal();let n=0,guard=0;SBH.hold=1;try{while(guard++<60&&!B.over){const S=me();const c=S.hand.find(x=>cc(S,x)<=S.cost&&sbAutoTarget(S,CD[x.k].t==='equip'?'ally':CD[x.k].tg)!==false);if(!c||!sbPlayCard(c))break;n++}}finally{SBH.hold=0}toast(n?`Played ${n} card${n===1?'':'s'}`:'Nothing playable');render()},
+ sbundo:()=>{if(!B||!B.sb||B.busy)return;const cur=sbSnap();if(B.over&&SBH.last&&cur!==SBH.last){SBH.fut.push(cur);sbRestore(SBH.last);toast('Undone');return}if(!SBH.past.length)return;SBH.fut.push(SBH.last);sbRestore(SBH.past.pop());toast('Undone')},
+ sbredo:()=>{if(!B||!B.sb||B.busy||!SBH.fut.length)return;SBH.past.push(SBH.last);sbRestore(SBH.fut.pop());toast('Redone')},
  sbpick:()=>{if(!B||!B.sb)return;SBPK=[];sbPick()},
  sbpk:i=>{const c=me().hand[+i];if(!c)return;const j=SBPK.indexOf(c);if(j>=0)SBPK.splice(j,1);else SBPK.push(c);sbPick()},
- sbpkgo:()=>{if(!B||!B.sb||!canAct())return;closeModal();let n=0;for(const c of SBPK){if(B.over)break;if(sbPlayCard(c))n++}SBPK=[];toast(`Played ${n} card${n===1?'':'s'}`);render()},
+ sbpkgo:()=>{if(!B||!B.sb||!canAct())return;closeModal();let n=0;SBH.hold=1;try{for(const c of SBPK){if(B.over)break;if(sbPlayCard(c))n++}}finally{SBH.hold=0}SBPK=[];toast(`Played ${n} card${n===1?'':'s'}`);render()},
  ach:()=>{closeModal();SCREEN='ach';render()},stats:()=>{closeModal();SCREEN='stats';render()},
  achtab:k=>{ACHT=k;render()},sttab:k=>{STT=k;render()},
  achcl:k=>{const a=ACH.find(x=>x.k===k);META.ach=META.ach||{};if(!a||!a.p||!achDone(a)||META.ach[k])return;META.ach[k]=1;META.pam=(META.pam||0)+a.p;saveMeta();toast(`${a.n}: +${a.p} pamphlets`);render()},
@@ -3546,9 +3556,11 @@ window.addEventListener('click',e=>{if(e.isTrusted&&Date.now()<NEARSUP){NEARSUP=
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 /* offline app: service worker (only over https / localhost) */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
- addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(reg=>{
-  reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{
-   if(w.state==='installed'&&navigator.serviceWorker.controller)try{toast('Update downloaded. It will load next time you open the game.')}catch(e){}})})}).catch(()=>{}))}
+ /* Dec 21: new versions take over right away (skipWaiting in sw.js). On the title screen the game reloads itself;
+    elsewhere it says so and reloads the next time you go back to the title. Also checks for updates whenever the app comes back to the front. */
+ const hadSW=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadSW||UPD)return;UPD=true;if(SCREEN==='title'&&!B)location.reload();else try{toast('Update downloaded. It loads when you go back to the title screen.')}catch(e){}});
+ addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(reg=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{}))}
 document.addEventListener('keydown',e=>{
  if(e.target&&e.target.id==='dkname'){if(e.key==='Enter'||e.key==='Escape')e.target.blur();return}
  if(e.key==='Enter'&&e.target.matches('[data-act][tabindex]')){e.preventDefault();e.target.click();return}
@@ -3562,7 +3574,7 @@ document.addEventListener('keydown',e=>{
  if(e.key===' '||e.code==='Space'){e.preventDefault();if(e.repeat)return;if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
   if(PASS)A.pass();else if(B.opening)A.ohStart();else if(B.pickFront){if(B.pfPick)A.pickfront(B.pfPick)}else A.primary();return}
  if(e.key==='Escape'&&(SEL||TGT))A.cancel()});
-window.__T={winScreen,duelEnd,eng:{mkSide,mkU,startBattle,runEx,startPhase,endPhaseCleanup,useSp,playCardNow,summon,exCost,foe,uDef,stChips,useEx,endPhase,swapIdx,checkEnd,validTarget,cc,setTGT:v=>{TGT=v},setPASS:v=>{PASS=v},me:()=>me(),pw},get SCREEN(){return SCREEN},get DK(){return DK},get DUEL(){return DUEL},get OV(){return OV},rewardScreen,rewardOptsT:rewardOpts,pickW,eventScreen,restScreen,rewardOpts,mapInfo,genFloor,fixRun,A,ENC,beginRunBattle,setRun:r=>{RUN=r},get B(){return B},get RUN(){return RUN},UN,CD,render,storeArt,ART,SLOTS,PERKS,get META(){return META},openDV:(...a)=>openDV(...a),openMC:(...a)=>openMC(...a)};
+window.__T={winScreen,duelEnd,eng:{mkSide,mkU,startBattle,runEx,startPhase,endPhaseCleanup,useSp,playCardNow,summon,exCost,foe,uDef,stChips,useEx,endPhase,swapIdx,checkEnd,validTarget,cc,setTGT:v=>{TGT=v},setPASS:v=>{PASS=v},me:()=>me(),pw,hit,retreat},get SCREEN(){return SCREEN},get DK(){return DK},get DUEL(){return DUEL},get OV(){return OV},rewardScreen,rewardOptsT:rewardOpts,pickW,eventScreen,restScreen,rewardOpts,mapInfo,genFloor,fixRun,A,ENC,beginRunBattle,setRun:r=>{RUN=r},get B(){return B},get RUN(){return RUN},UN,CD,render,storeArt,ART,SLOTS,PERKS,get META(){return META},openDV:(...a)=>openDV(...a),openMC:(...a)=>openMC(...a)};
 render();
 idbOpen().then(idbLoad).then(()=>{render();if(META.pkRefund){const r=META.pkRefund;delete META.pkRefund;saveMeta();setTimeout(()=>toast(`Perk tree rebuilt: ${r} pamphlets refunded`),400)}});
 }

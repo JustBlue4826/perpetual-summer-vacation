@@ -20,7 +20,7 @@ const VERSION = '__VERSION__';
 const CACHE = 'psv-' + VERSION, FONTS = 'psv-fonts';
 const FILES = __FILES__;
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('psv-') && k !== CACHE && k !== FONTS).map(k => caches.delete(k))))
