@@ -2116,10 +2116,8 @@ function lrHinaFX(uid){if(window.__FAST)return;lrFlash(uid,'hina');setTimeout(()
   app.style.transform=t<520?`translate(${R(-1,1)*7*(1-t/520)}px,${R(-1,1)*7*(1-t/520)}px)`:'';
   requestAnimationFrame(frame)}
  requestAnimationFrame(frame)},40)}
-/* a side down to one striker that dealt no damage during its phase hits the front enemy for 1 (stops endless stalls) */
-function loneHit(S){const O=foe(S);const L=S.units.filter(u=>!u.sup);if(L.length!==1||(O.tookPh||0)>0||!O.units[0])return;log(`${UN[L[0].id].s||UN[L[0].id].n} deals 1 (last one standing).`);const pc=CUR;CUR={S,id:L[0].id,u:L[0]};try{hit(O,O.units[0],1)}finally{CUR=pc}}
 function endPhaseCleanup(S){
- emit(S,'end');loneHit(S);
+ emit(S,'end');
  S.hand.filter(c=>c.endDp&&!c.endDisc).forEach(c=>{c.endDp=0;S.disc.push(c)});S.hand=S.hand.filter(c=>!c.endDisc&&!S.disc.includes(c));S.hand.forEach(c=>{c.ph=0});S.mull=false;
  S.units.forEach(u=>{u.powPh=0;u.freeEx=false;if(u.bld>0)u.bld--});
  S.units.forEach(u=>{u.noSw=false});
