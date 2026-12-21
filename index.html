@@ -2412,11 +2412,12 @@ const DUEL_ROSTER=['ichika','hasumi','nagisa','mika','seia','azusa','hanako','ts
 /* bans per player: 1 per 16 characters (min 1, max 3); both players get the same, so the total is always even */
 const banN=()=>Math.min(3,Math.max(1,Math.floor(DUEL_ROSTER.length/16)));
 function duelSetup(cpu){DUEL={st:'ban',nb:banN(),bans:[[],[]],sel:null,ok:[false,false],p:[null,null],cpu:!!cpu};DK=null;SCREEN='duel';render();cpuBan()}
-/* vs Computer: it bans at random, confirms with you, and gets a random legal team + deck (or one of your saved decks that the bans allow) */
+/* vs Computer: it bans at random, confirms with you, and builds a random legal team + deck (75%) or takes one of your saved decks that the bans allow (25%) */
 function cpuBan(){if(!DUEL||!DUEL.cpu)return;setTimeout(()=>{if(!DUEL||SCREEN!=='duel')return;const t=banTurn();if(t===1){const ok=DUEL_ROSTER.filter(id=>!DUEL.bans.some(b=>b.includes(id)));DUEL.bans[1].push(ok[Math.floor(Math.random()*ok.length)]);DUEL.ok=[false,true];render();cpuBan()}else if(t<0&&!DUEL.ok[1]){DUEL.ok[1]=true;render()}},D(700))}
 function cpuDeck(){const isB=id=>DUEL.bans.some(b=>b.includes(id));const rnd=a=>a[Math.floor(Math.random()*a.length)];
  const saved=decks().filter(d=>d.st&&d.st.length&&![...d.st,...d.sp].some(isB)&&d.cards.length>=DK_MIN&&d.cards.length<=DK_MAX&&d.cards.every(k=>CD[k]&&k!=='revert'&&cardOk(k,edTags(d))));
- if(saved.length&&Math.random()<.5){const d=rnd(saved);return{st:[...d.st],sp:[...d.sp],cards:[...d.cards],name:d.name}}
+ if(saved.length&&Math.random()<.25){   /* Dec 21: builds its own 75% of the time */
+ const d=rnd(saved);return{st:[...d.st],sp:[...d.sp],cards:[...d.cards],name:d.name}}
  const pool=a=>a.filter(id=>!isB(id)).sort(()=>Math.random()-.5);const st=pool(DUEL_ROSTER.filter(i=>!UN[i].sp)).slice(0,4),sp=pool(DUEL_ROSTER.filter(i=>UN[i].sp)).slice(0,2);
  const tg=edTags({st,sp});const ks=Object.keys(CD).filter(k=>CD[k].t!=='supply'&&k!=='revert'&&k!=='rapid'&&cardOk(k,tg));const cards=[],n={};let g=0;
  while(cards.length<DK_MAX&&g++<2000){const k=rnd(ks);if((n[k]||0)>=3)continue;n[k]=(n[k]||0)+1;cards.push(k)}return{st,sp,cards}}

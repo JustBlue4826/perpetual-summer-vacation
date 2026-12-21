@@ -154,7 +154,7 @@ Claude Code declined to keep developing it, so the work happens in claude.ai cha
 
 - Dec 21 batch:
   - Deck bot `botPhase()` (greedy: cost cards, draw, locations, equipment, rest; Specials; front EX; Hina-released keeps attacking) plays any side with `S.bot`. Used by Duels vs Computer and the sandbox custom team when "Controlled by: AI". `canAct()` is false on bot sides; no pass screen when a bot plays.
-  - Duels button opens a popup: Play vs Computer (`duelSetup(true)`: CPU bans at random via `cpuBan`, auto-confirms, gets `cpuDeck()` = 50% one of your saved decks that the bans allow, else a random legal 4+2 team and 30 cards, max 3 copies) / 2-Player. Duel end shows You / Computer.
+  - Duels button opens a popup: Play vs Computer (`duelSetup(true)`: CPU bans at random via `cpuBan`, auto-confirms, gets `cpuDeck()` = 25% one of your saved decks that the bans allow (was 50%, changed Dec 21), else a random legal 4+2 team and 30 cards, max 3 copies) / 2-Player. Duel end shows You / Computer.
   - Sandbox: hand is unlimited unless the "Limit hand to 10 cards" cheat is on (`handCap`).
   - Showdown renamed Standoff. New spells `standoff` (It's a standoff!, 2: `B.standoff`, nobody's front can switch; `swapIdx` refuses unless forced, `switchRandom` skips the front) and `breakoff` (Break standoff, 3). Art: `c__standoff`/`c__breakoff` = mint spell template with the game's brush "VS" textures (ch0280 FX_TEX_Versus_03/04), broken version greyed and cracked.
   - Ungodly Flame (when `B.ungodly`): no damage; -1 shield, or -2 EX power if no shield. Normal Flame unchanged.
