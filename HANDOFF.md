@@ -179,6 +179,9 @@ Claude Code declined to keep developing it, so the work happens in claude.ai cha
 - Serika cost 2, cooldown 4. Saori base power 2, passive every 3rd phase. Chill (from any source) now also adds +1 EX cost while active (in exCost).
 - Bot: one look per move + noise (BOT_NOISE=3) so it isn't too hard.
 
+### Standoff ends on front-row retreat
+- retreat(): if the retreating unit is in the front slot while B.standoff is on, the Standoff ends.
+
 ## Still to do
 0. **Click ripples:** wait for Lily's reference screenshot/clip of the Blue Archive tap effect, then rebuild it in CSS. Lily is reviewing the new kits, statuses users, upgrade rules and badge list in game. Tokens: the game already has generated TEMP cards; nothing new built. Old-game characters/cards stay in `legacy_cards/` only. **Lily: don't over-test (tokens); decide if a test is worth it first.**
 1. **Android port: do NOT start until Lily explicitly says so.** Then: Capacitor project with webDir = the game folder, landscape lock, app icon, offline assets, and click-by-click steps for Windows starting from installing Android Studio (she has a Windows PC and no Android Studio yet), building the APK and putting it on her phone.

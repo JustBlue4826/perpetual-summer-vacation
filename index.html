@@ -1407,7 +1407,7 @@ const debuffed=u=>!!(u.chill>0||u.exp||u.noSw);
 const uDef=u=>{const d=UN[u.id];return d.forms&&u.form&&d.forms[u.form]?{...d,...d.forms[u.form]}:d};
 const exName=u=>{const f=uDef(u);return f.exn||(SKN[u.id]||{}).exn};
 const hitAll=(S,v,o)=>{const O=foe(S);[...O.units].forEach(t=>hit(O,t,v,o))};
-function retreat(T,u,byD){const i=T.units.indexOf(u);if(i<0)return;T.units.splice(i,1);DEAD.push(u.uid);u.hp=Math.max(0,u.hp);log(`${UN[u.id].n} retreats!`);
+function retreat(T,u,byD){const i=T.units.indexOf(u);if(i<0)return;if(i===0&&B&&B.standoff){B.standoff=0;B.soLock=null;log('The Standoff ends: a front-row character retreated.')}T.units.splice(i,1);DEAD.push(u.uid);u.hp=Math.max(0,u.hp);log(`${UN[u.id].n} retreats!`);
  if(byD){const d=UN[u.id];if(d.on&&d.on.dead)psv(u,()=>d.on.dead(T,u));emit(foe(T),'foeRetreat',u)}
  if(i===0&&T.units[0])onFront(T,T.units[0])}
 function mkU(id,o={}){const d=UN[id];return{uid:++UID,id,pos:0,hp:o.hp??d.hp,max:o.max??d.hp,sh:0,pow:d.p||0,powPh:0,eq:[],sup:!!o.sup,once:{},noSw:false,freeEx:false,nx:0,nxLive:0,exRed:0,exp:0,chill:0,sub:0,form:null}}
