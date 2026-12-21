@@ -2042,7 +2042,7 @@ function startPhase(S){
  sdTick(S);
 }
 /* ===== Sudden death (Dec 20, Lily): duels only (or forced). Rounds = a side's own phase count (+ offset when forced).
-   50: sunset, shields -10 each own phase. 70: also shields -10%, healing halved. 80: night, also shields -40%, everyone loses 10% HP
+   50: sunset, shields -10 each own phase. 70: also shields -10%, healing halved. 80: night, also shields -40% (the 10% HP loss was removed Dec 21)
    (at 1 HP they retreat). 100+: also (round-99) damage to every striker each own phase. Effects stack. */
 const sdOn=()=>!!(B&&B.sides&&(B.sdForce||B.mode==='duel'));
 const sdRound=S=>S?(S.ph||0)+(B.sdOff||0):0;
@@ -2050,10 +2050,9 @@ const sdMax=()=>sdOn()?Math.max(...B.sides.map(sdRound)):0;
 function sdLight(){const el=document.getElementById('sdl');if(!el)return;const r=SCREEN==='battle'&&B&&!B.over?sdMax():0;el.className=r>=80?'s2':r>=50?'s1':''}
 function sdTick(S){if(!sdOn())return;const r=sdRound(S);if(r<50)return;
  const st=[50,70,80,100].filter(x=>r>=x).pop();B.sdSeen=B.sdSeen||{};
- if(!B.sdSeen[st]){B.sdSeen[st]=1;const m={50:'Sudden death: sunset. Shields crack (-10 each phase).',70:'Sudden death: shields -10% more, healing halved.',80:'Sudden death: night. Shields -40%, everyone loses 10% HP each phase.',100:'Sudden death: everyone takes more damage every phase.'}[st];log(m);toast(m)}
+ if(!B.sdSeen[st]){B.sdSeen[st]=1;const m={50:'Sudden death: sunset. Shields crack (-10 each phase).',70:'Sudden death: shields -10% more, healing halved.',80:'Sudden death: night. Shields -40%.',100:'Sudden death: everyone takes more damage every phase.'}[st];log(m);toast(m)}
  [...S.units].forEach(u=>{if(!S.units.includes(u))return;
   if(u.sh>0){u.sh=Math.max(0,u.sh-10);if(r>=70)u.sh-=Math.ceil(u.sh*.1);if(r>=80)u.sh-=Math.ceil(u.sh*.4);u.sh=Math.max(0,u.sh)}
-  if(r>=80){if(u.hp<=1){log(`${UN[u.id].s||UN[u.id].n} is worn out.`);retreat(S,u,true);return}const l=Math.max(1,Math.ceil(u.hp*.1));u.hp-=l;fx(u,'-'+l,'dmg');if(u.hp<=0){retreat(S,u,true);return}}
   if(r>=100)hit(S,u,r-99,{ign:1})})}
 /* ===== Limit Release secrets (Dec 20, Lily; NOT in the card text on purpose).
    Hina: +1/+1, black flash + purple lightning, 1 dmg and 2 Flame to every other character, all Special cooldowns at least 3, sudden death on,
