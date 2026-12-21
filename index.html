@@ -220,16 +220,16 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
  background:conic-gradient(from 0deg,transparent 0 6%,rgba(255,255,255,.98) 16%,rgba(250,238,255,.96) 26%,rgba(224,186,255,.85) 36%,transparent 46% 54%,rgba(255,255,255,.98) 66%,rgba(246,228,255,.94) 76%,rgba(215,170,255,.8) 86%,transparent 96%),
   repeating-conic-gradient(from 3deg,rgba(255,255,255,.0) 0 5deg,rgba(255,255,255,.55) 6deg,rgba(255,255,255,0) 8deg);
  -webkit-mask:radial-gradient(circle,transparent 40%,rgba(0,0,0,.6) 46%,#000 52% 60%,rgba(0,0,0,.5) 65%,transparent 70%);mask:radial-gradient(circle,transparent 40%,rgba(0,0,0,.6) 46%,#000 52% 60%,rgba(0,0,0,.5) 65%,transparent 70%);
- filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px #e7b8ff);animation:hxr calc(var(--sp)*1150ms) cubic-bezier(.25,.7,.4,1) forwards}
-.hxr.b2{width:270%;margin:-135% 0 0 -135%;top:54%;animation-duration:calc(var(--sp)*1000ms);animation-direction:normal;--r0:40deg;--r1:-420deg;opacity:.85}
+ filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px #e7b8ff);animation:hxr calc(var(--sp)*1550ms) cubic-bezier(.25,.7,.4,1) forwards}
+.hxr.b2{width:270%;margin:-135% 0 0 -135%;top:54%;animation-duration:calc(var(--sp)*1450ms);animation-direction:normal;--r0:40deg;--r1:-420deg;opacity:.85}
 @keyframes hxr{0%{transform:rotateX(68deg) rotate(var(--r0,0deg)) scale(.4);opacity:0}18%{opacity:1}75%{opacity:1}100%{transform:rotateX(68deg) rotate(var(--r1,540deg)) scale(1.12);opacity:0}}
 .hxs{position:fixed;z-index:48;pointer-events:none;background:center/100% 100% no-repeat;transform-origin:50% 100%;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px rgba(255,150,240,.85))}
-.hxrow{position:fixed;z-index:46;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse closest-side,#fff 0 35%,rgba(255,240,255,.95) 50%,rgba(255,180,245,.75) 66%,rgba(240,120,230,.35) 82%,transparent 100%);mix-blend-mode:screen;animation:hxrow calc(var(--sp)*700ms) ease-out forwards}
+.hxrow{position:fixed;z-index:46;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse closest-side,#fff 0 35%,rgba(255,240,255,.95) 50%,rgba(255,180,245,.75) 66%,rgba(240,120,230,.35) 82%,transparent 100%);mix-blend-mode:screen;animation:hxrow calc(var(--sp)*950ms) ease-out forwards}
 @keyframes hxrow{0%{transform:scale(.55,.4);opacity:0}18%{transform:scale(1,1);opacity:1}45%{opacity:.95}100%{transform:scale(1.08,1.05);opacity:0}}
 .hxd{position:fixed;z-index:48;pointer-events:none;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:radial-gradient(circle at 35% 30%,#fff 0 22%,#ead6ff 45%,#b780f0 85%,#9a5ee0);box-shadow:0 0 4px rgba(255,170,250,.8)}
-.hxp{position:fixed;z-index:46;pointer-events:none;border-radius:50%;border:3px solid rgba(255,255,255,.95);box-shadow:0 0 8px #fff,0 0 14px rgba(220,150,255,.9),inset 0 0 10px rgba(230,180,255,.8);animation:hxp calc(var(--sp)*650ms) ease-out forwards}
+.hxp{position:fixed;z-index:46;pointer-events:none;border-radius:50%;border:3px solid rgba(255,255,255,.95);box-shadow:0 0 8px #fff,0 0 14px rgba(220,150,255,.9),inset 0 0 10px rgba(230,180,255,.8);animation:hxp calc(var(--sp)*850ms) ease-out forwards}
 @keyframes hxp{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.25);opacity:0;border-width:1px}}
-.hxt{position:absolute;inset:0;z-index:7;pointer-events:none;border-radius:8px;background:rgba(255,80,220,.55);mix-blend-mode:screen;animation:hxt calc(var(--sp)*650ms) ease-out forwards}
+.hxt{position:absolute;inset:0;z-index:7;pointer-events:none;border-radius:8px;background:rgba(255,80,220,.55);mix-blend-mode:screen;animation:hxt calc(var(--sp)*900ms) ease-out forwards}
 @keyframes hxt{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
 .bu{position:relative;flex:none;width:var(--cw);height:var(--ch);cursor:pointer;transition:transform .15s}
 .bu .art{position:absolute;inset:0;z-index:1;border-radius:6px;background:center/100% 100% no-repeat;filter:var(--frm,) drop-shadow(0 3px 3px rgba(84,62,40,.38))}
@@ -1264,8 +1264,8 @@ function hxShard(x,y,ang,len,dist,dur,delay,w=20){const k=K();const e=document.c
  e.animate([{transform:`rotate(${ang}deg) scale(.5,.2)`,opacity:0},{transform:`translate(${dx*.25}px,${dy*.25}px) rotate(${ang}deg) scale(1,1)`,opacity:1,offset:.25},{transform:`translate(${dx*.85}px,${dy*.85}px) rotate(${ang}deg) scale(.95,1.05)`,opacity:1,offset:.75},{transform:`translate(${dx}px,${dy}px) rotate(${ang}deg) scale(.6,.9)`,opacity:0}],{duration:D(dur),delay:D(delay),easing:'cubic-bezier(.2,.7,.4,1)',fill:'both'}).finished.then(()=>e.remove())}
 function hxDrops(x,y,n,spread=70,up=110){const k=K();for(let i=0;i<n;i++){const e=document.createElement('div');e.className='hxd';const sz=(5+Math.random()*7)*k;e.style.cssText=`left:${x}px;top:${y}px;width:${sz}px;height:${sz*1.15}px;margin:${-sz/2}px 0 0 ${-sz/2}px`;FXL.appendChild(e);
  const vx=(Math.random()-.5)*2*spread*k,vy=-(up*.5+Math.random()*up)*k,g=up*1.4*k;
- e.animate([0,.25,.5,.75,1].map(t=>({transform:`translate(${vx*t}px,${vy*t+g*t*t}px) scale(${1-t*.45})`,opacity:t<.7?1:1-(t-.7)/.3})),{duration:D(520+Math.random()*200),delay:D(Math.random()*90),easing:'linear',fill:'both'}).finished.then(()=>e.remove())}}
-function hxRipple(x,y,w){const k=K();const e=document.createElement('div');e.className='hxp';e.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${w*.32}px;margin:${-w*.16}px 0 0 ${-w/2}px`;FXL.appendChild(e);setTimeout(()=>e.remove(),D(700)+100)}
+ e.animate([0,.25,.5,.75,1].map(t=>({transform:`translate(${vx*t}px,${vy*t+g*t*t}px) scale(${1-t*.45})`,opacity:t<.7?1:1-(t-.7)/.3})),{duration:D(700+Math.random()*250),delay:D(Math.random()*90),easing:'linear',fill:'both'}).finished.then(()=>e.remove())}}
+function hxRipple(x,y,w){const k=K();const e=document.createElement('div');e.className='hxp';e.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${w*.32}px;margin:${-w*.16}px 0 0 ${-w/2}px`;FXL.appendChild(e);setTimeout(()=>e.remove(),D(900)+100)}
 async function hinaCharge(G,targets){const k=K();
  addTo(G.inner,'hxw');await sleep(150);
  const c=ctr(G.inner.getBoundingClientRect());const f=document.createElement('div');f.className='hxf';f.style.cssText=`left:${c.x}px;top:${c.y}px;width:${300*k}px;height:${300*k}px;margin:${-150*k}px 0 0 ${-150*k}px`;FXL.appendChild(f);setTimeout(()=>f.remove(),D(700)+100);
@@ -1276,16 +1276,16 @@ async function hinaCharge(G,targets){const k=K();
  await sleep(330)}
 async function hinaImpact(els){if(!els.length)return;const k=K();const rs=els.map(e=>e.getBoundingClientRect());
  const l=Math.min(...rs.map(r=>r.left)),t=Math.min(...rs.map(r=>r.top)),rr=Math.max(...rs.map(r=>r.right)),b=Math.max(...rs.map(r=>r.bottom));
- const f=document.createElement('div');f.className='hxrow';const pw=90*k,ph=70*k;f.style.cssText=`left:${l-pw}px;top:${t-ph}px;width:${rr-l+pw*2}px;height:${b-t+ph*2}px`;FXL.appendChild(f);setTimeout(()=>f.remove(),D(760)+100);
+ const f=document.createElement('div');f.className='hxrow';const pw=90*k,ph=70*k;f.style.cssText=`left:${l-pw}px;top:${t-ph}px;width:${rr-l+pw*2}px;height:${b-t+ph*2}px`;FXL.appendChild(f);setTimeout(()=>f.remove(),D(1000)+100);
  els.forEach(e=>{const r=e.getBoundingClientRect(),bx=r.left+r.width/2,by=r.top+r.height*.82;addTo(e,'hxt');hxRipple(bx,by,r.width*1.5);
-   for(let i=0;i<6;i++){const sp=(i-2.5)/2.5;hxShard(bx+sp*r.width*.32,by,sp*38+(Math.random()-.5)*10,60+Math.random()*60*(1-Math.abs(sp)*.5),25+Math.random()*35,600,i*22,26+Math.random()*8)}
+   for(let i=0;i<6;i++){const sp=(i-2.5)/2.5;hxShard(bx+sp*r.width*.32,by,sp*38+(Math.random()-.5)*10,60+Math.random()*60*(1-Math.abs(sp)*.5),25+Math.random()*35,800,i*22,26+Math.random()*8)}
    hxDrops(bx,by-r.height*.3,10,80,170)});
  await sleep(170)}
 function hinaHit(p){const k=K();boom(p,'#e27bff','#fff0ff',150*k);for(let i=0;i<3;i++)hxShard(p.x+(i-1)*18*k,p.y+24*k,(i-1)*30,50+Math.random()*35,25+Math.random()*30,440,i*35,24);hxDrops(p.x,p.y,6,60,130)}
 async function exShoot(G){if(!G)return;const{targets,col,enemy,purple}=G;const from=ctr(G.inner.getBoundingClientRect());
  if(G.slash){const fe=G.fe,b1=G.b1;
   if(fe){const c=ctr(fe.getBoundingClientRect());slashFX(c)}if(b1)await shot(from,ctr(b1.getBoundingClientRect()),col,D(360),'');else await sleep(D(300));if(fe)boom(ctr(fe.getBoundingClientRect()),col,'#fff',150);return}
- if(G.hina&&targets.length){await hinaImpact(targets);targets.forEach(e=>{hinaHit(ctr(e.getBoundingClientRect()));e.dataset.tint=''});await sleep(120)}
+ if(G.hina&&targets.length){await hinaImpact(targets);targets.forEach(e=>{hinaHit(ctr(e.getBoundingClientRect()));e.dataset.tint=''});await sleep(750)}
  else if(targets.length){await Promise.all(targets.map(e=>shot(from,ctr(e.getBoundingClientRect()),enemy?'#ffae2a':col,D(enemy?300:420),enemy?'fire':purple?'pur':'')));
   targets.forEach(e=>{boom(ctr(e.getBoundingClientRect()),enemy?'#ff8a20':purple?'#c58bff':col,enemy?'#fff1b8':purple?'#ffe6ff':'#ffe1ec',enemy?190:150);e.dataset.tint=enemy||purple?'':'150deg'})}
  else{G.inner.classList.add('exg');await sleep(200)}}
@@ -1302,7 +1302,7 @@ async function seqHits(G,f0){if(!G||window.__FAST)return false;const ids=G.foeId
   boom(to,enemy?'#ff8a20':purple?'#c58bff':col,enemy?'#fff1b8':purple?'#ffe6ff':'#ffe1ec',enemy?170:140);el.dataset.tint=enemy||purple?'':'150deg';hitFX(el,f.t,0);
   const hb=el.querySelector('.hb b');if(hb&&f.c==='dmg'){const cur=shown[f.uid]??(+hb.textContent||0);const nv=Math.max(fin[f.uid]??0,cur-(Math.abs(parseInt(f.t,10))||0));shown[f.uid]=nv;hb.textContent=Math.max(0,nv)}
   await sleep(D(170))}
- await sleep(D(200));return true}
+ await sleep(D(200));if(G.hina)await sleep(650);return true}
 /* after the effect has been applied and the board re-rendered: drop the lifted card back into its slot */
 async function landEx(G,uid){if(!G)return;const nel=elU(uid);if(nel)nel.style.visibility='hidden';G.inner.classList.remove('exg','eog');
  if(G.pose)G.inner.animate([{transform:G.pose},{transform:'none'}],{duration:D(260),easing:'ease-in-out',fill:'forwards'});await sleep(260);
