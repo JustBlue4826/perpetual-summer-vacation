@@ -203,6 +203,9 @@ Claude Code declined to keep developing it, so the work happens in claude.ai cha
 ### Removed lone-striker 1 damage
 - loneHit (last striker that dealt no damage hits the front enemy for 1) is gone; sudden death handles stalls.
 
+### Lock fix
+- swLocked(S,i): a switch is blocked if the incoming striker OR the current front striker has noSw (Lock). Before, a locked front striker could still be switched out. Used by the swap button, bot, and allyBack/allyOther targeting.
+
 ## Still to do
 0. **Click ripples:** wait for Lily's reference screenshot/clip of the Blue Archive tap effect, then rebuild it in CSS. Lily is reviewing the new kits, statuses users, upgrade rules and badge list in game. Tokens: the game already has generated TEMP cards; nothing new built. Old-game characters/cards stay in `legacy_cards/` only. **Lily: don't over-test (tokens); decide if a test is worth it first.**
 1. **Android port: do NOT start until Lily explicitly says so.** Then: Capacitor project with webDir = the game folder, landscape lock, app icon, offline assets, and click-by-click steps for Windows starting from installing Android Studio (she has a Windows PC and no Android Studio yet), building the APK and putting it on her phone.

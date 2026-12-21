@@ -1475,6 +1475,7 @@ function giveSt(u,k,n=1,t=1){if(!u)return;if(u.lrH&&['flame','regen','counter','
  else if(k==='blind')u.bld=(u.bld||0)+t;else if(k==='flame')u.flm=(u.flm||0)+t;else if(k==='showdown')u.sdn=1;
  log(`${nm}: ${{regen:'Regen',counter:'Counter',rebound:'Rebound',blind:'Blinded',flame:flN(),showdown:'Standoff'}[k]}`)}
 function chill(u,n){if(!u)return;if(u.lrH){fx(u,'IMMUNE','blk');return}u.chill=(u.chill||0)+n;fx(u,'CHILL','blk')}
+const swLocked=(S,i)=>{const a=S.units[i],f=S.units[0];return !!((a&&a.noSw&&!a.lrH)||(f&&f!==a&&f.noSw&&!f.lrH))};
 const debuffed=u=>!!(u.chill>0||u.exp||u.noSw);
 /* form-changing EX skills (Kisaki, Kokoro): u.form picks d.forms[form], which overrides ex/c/exf/tg/exn */
 const uDef=u=>{const d=UN[u.id];return d.forms&&u.form&&d.forms[u.form]?{...d,...d.forms[u.form]}:d};
@@ -2163,7 +2164,7 @@ function botChoose(si){const S=B.sides[si];const nz=()=>(Math.random()-.5)*BOT_N
   botTgts(S,need).forEach(t=>{const r=t===undefined?null:uRef(t);const v=samp(X=>{X.hand[i]&&playCardNow(i,uGet(r))});if(v>best.v)best={v,a:{t:'card',i,r}}})});
  S.specials.forEach((sp,k)=>{const d=UN[sp.id];if(sp.cd>0||d.c>S.cost||(d.ready&&!d.ready(sp)))return;botTgts(S,d.tg).forEach(t=>{const r=t===undefined?null:uRef(t);
   const v=samp(X=>{const s2=X.specials[k];X.cost-=d.c;d.exf(X,s2,uGet(r));s2.cd=d.cd;exUsed(X,s2,true)});if(v>best.v)best={v,a:{t:'sp',k,r}}})});
- if(S.cost>=1&&!(B.standoff&&!(S.units[0]&&S.units[0].lrH)))S.units.forEach((u,i)=>{if(i<1||u.noSw)return;const v=samp(X=>{X.cost-=1;if(swFree(X,i))X.cost+=1;swapIdx(X,i)});if(v>best.v+.6)best={v,a:{t:'swap',i}}});
+ if(S.cost>=1&&!(B.standoff&&!(S.units[0]&&S.units[0].lrH)))S.units.forEach((u,i)=>{if(i<1||swLocked(S,i))return;const v=samp(X=>{X.cost-=1;if(swFree(X,i))X.cost+=1;swapIdx(X,i)});if(v>best.v+.6)best={v,a:{t:'swap',i}}});
  if(best.a.t==='end'){const u=S.units[0];if(u&&!S.noEx&&!(u.bld>0)&&exCost(S,u)<=S.cost){const d=uDef(u);if(!(d.lock&&d.lock(S,u)&&!u.lrH)){
   let bt=null,bv=-1e9;botTgts(S,d.tg).forEach(t=>{const r=t===undefined?null:uRef(t);const v=botTry(si,X=>{const uu=X.units[0];X.cost-=exCost(X,uu);runEx(X,uu,uGet(r));exUsed(X,uu,false)},false)+nz();if(v>bv){bv=v;bt=r}});
   if(bv>botTry(si,()=>{},false))best={v:bv,a:{t:'ex',r:bt}}}}}
@@ -3144,7 +3145,7 @@ const WATER=`<div class="water" aria-hidden="true"><svg viewBox="0 0 2560 690" p
 
 /* ---- battle board pieces ---- */
 function validTarget(u){if(!TGT)return false;const n=TGT.need,M=me(),O=opp();
- if(n==='ally')return M.units.includes(u);if(n==='allyBack')return M.units.indexOf(u)>0&&!u.noSw;if(n==='allyOther')return M.units.includes(u)&&u!==M.units[0]&&!u.noSw;
+ if(n==='ally')return M.units.includes(u);if(n==='allyBack')return M.units.indexOf(u)>0&&!swLocked(M,M.units.indexOf(u));if(n==='allyOther')return M.units.includes(u)&&u!==M.units[0]&&!swLocked(M,M.units.indexOf(u));
  if(n==='allyEq')return M.units.includes(u)&&u.eq.length>0;if(n==='enemyBack')return O.units.indexOf(u)>0;if(n==='front')return M.units[0]===u||O.units[0]===u;
  if(n==='anyStriker')return M.units.includes(u)||O.units.includes(u);if(n==='enemyAny')return O.units.includes(u);return false}
 const picked=(k,uid)=>!!(TGT&&TGT.pick&&TGT.pick.k===k&&TGT.pick.uid===uid);
@@ -3222,7 +3223,7 @@ function primaryOf(){const S=me(),act=canAct();
  if(SEL&&SEL.t==='card'&&S.hand[SEL.i])return{l:'Use Card',a:'use',ic:'check',y:1,dis:!act||cc(S,S.hand[SEL.i])>S.cost};
  if(SEL&&SEL.t==='unit'){const i=S.units.findIndex(x=>x.uid===SEL.uid);
   if(i===0){const u=S.units[0],d=uDef(u);return{l:`Use EX · ${exCost(S,u)}`,a:'ex',ic:'check',y:1,dis:!act||exCost(S,u)>S.cost||!!S.noEx||!!(d.lock&&d.lock(S,u))}}
-  if(i>0){const u=S.units[i];return{l:'Replace',a:'swap',arg:u.uid,ic:'swap',y:1,dis:!act||S.cost<1||u.noSw}}}
+  if(i>0){const u=S.units[i];return{l:'Replace',a:'swap',arg:u.uid,ic:'swap',y:1,dis:!act||S.cost<1||swLocked(S,i)}}}
  if(SEL&&SEL.t==='sp'){const s=S.specials.find(x=>x.uid===SEL.uid);if(s){const d=UN[s.id];return{l:`Use SP · ${d.c}`,a:'spuse',arg:s.uid,ic:'check',y:1,dis:!act||s.cd>0||d.c>S.cost}}}
  return{l:'End Phase',a:'end',ic:'refresh',dis:!act}}
 function renderBattle(){
@@ -3617,7 +3618,7 @@ const A={
  pile:w=>{if(!B)return;const S=me();const l=w==='deck'?S.deck:w==='disc'?S.disc:[...S.deck,...S.hand,...S.disc];openMC({title:w==='deck'?'Draw Pile':w==='disc'?'Discard Pile':'All Cards',cards:l.map(c=>c.k),team:w==='all'&&!!RUN})},
  spd:()=>{SPD=SPD%3+1;if(SPD===3&&!META.st.x3){META.st.x3=1;saveMeta()}setSp();toast(`Battle speed x${SPD}`);try{localStorage.setItem('acnsv2_spd',SPD)}catch(e){}render()},
  pfsel:uid=>{if(!B||!B.pickFront)return;B.pfPick=+uid;render()},
- swap:uid=>{if(!canAct())return;const S=me();const i=S.units.findIndex(x=>x.uid===+uid);const imm=i>0&&(S.units[i].lrH||(S.units[0]&&S.units[0].lrH));if(B.standoff&&!imm)return toast('Standoff! Front-row characters can\'t switch.');if(i<1||S.cost<1)return;if(S.units[i].noSw&&!S.units[i].lrH)return toast('Cannot switch');{const of=foe(S).units[0];if(of&&of.sdn)return toast(`Standoff! ${UN[of.id].s||UN[of.id].n} won't let you switch`)}S.cost-=1;const az=swFree(S,i);S.mull=false;log(`${UN[S.units[i].id].s} moves to the front.`);swapIdx(S,i);if(az){S.cost+=1;fx(az,'+1 COST','blk')}SEL=null;afterAction()},
+ swap:uid=>{if(!canAct())return;const S=me();const i=S.units.findIndex(x=>x.uid===+uid);const imm=i>0&&(S.units[i].lrH||(S.units[0]&&S.units[0].lrH));if(B.standoff&&!imm)return toast('Standoff! Front-row characters can\'t switch.');if(i<1||S.cost<1)return;if(swLocked(S,i))return toast(S.units[i].noSw?'Cannot switch':`${UN[S.units[0].id].s||UN[S.units[0].id].n} is locked: can't switch`);{const of=foe(S).units[0];if(of&&of.sdn)return toast(`Standoff! ${UN[of.id].s||UN[of.id].n} won't let you switch`)}S.cost-=1;const az=swFree(S,i);S.mull=false;log(`${UN[S.units[i].id].s} moves to the front.`);swapIdx(S,i);if(az){S.cost+=1;fx(az,'+1 COST','blk')}SEL=null;afterAction()},
  ex:()=>{if(!canAct())return;const S=me(),u=S.units[0];if(!u)return;if(u.bld>0)return toast('Blinded: no EX Skill this phase');if(exCost(S,u)>S.cost)return toast('Not enough cost');if(S.noEx)return toast('Closed for Inspection: no EX Skills this phase');const d=uDef(u),tg=d.tg;if(d.lock&&d.lock(S,u))return toast('Can\'t use that EX yet');if(tg){if(!needTarget(tg)){if(d.tgOpt)return useEx();return toast('No valid target')}TGT={t:'ex',need:tg};SEL=null;render()}else useEx()},
  end:()=>{if(canAct())endPhase()},
  mull:()=>{const S=me();if(!canAct()||!S.mull)return;const n=S.hand.length;S.deck.push(...S.hand);S.hand=[];shuffle(S.deck);draw(S,n);S.mull=false;log('Redrew your hand.');SEL=null;render()},
