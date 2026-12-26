@@ -58,7 +58,7 @@ window.__botStep = function () {
     return r || 'map-stuck';
   }
   if (scr === 'battle') {
-    if (!B || B.over || B.busy) return 'wait';
+    if (!B || B.over || B.busy || B.sides.length < 2) return 'wait';   /* one side: the VS intro is still playing */
     window.__bSteps = (window.__bSteps || 0) + 1;
     const S = B.sides[0];
     if (window.__botGod && !B.god) { B.god = 1; B.sides[0].units.forEach(u => { u.hp = u.max = 40; }); }

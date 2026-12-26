@@ -1,14 +1,14 @@
-/* Hina's Limit Release (Dec 26 version, per Lily): a black and purple swirl is pulled INTO her card, then one faint shockwave
-   spreads from its centre and fades, with the big black and purple bolts (the ones from the first version) striking out over the board.
+/* Hina's Limit Release (Dec 26 version, per Lily): a black and purple swirl is pulled INTO her card, a star flashes, and the
+   big black and purple bolts (the ones from the first version) strike out over the board three times; one faint shockwave goes with the third.
    No small bolts around the card, no smoke, no white flash. The swirl is a small WebGL shader drawn at reduced size;
    the particles are comets that ride the same spiral. RELEASE.play(host, x, y, u, scale) - host: element to draw in, x/y: centre in px,
    u: card height in px, scale: .7 for the Wrath of Hell card. Lasts RELEASE.MS. */
 window.RELEASE=(()=>{
-const MS=2500,PULL=980,STAR=1000,WAVE=1040,STRIKE=[1040,1430,1820];   /* new bolts at these times: under 3 a second */
-/* swirl 0..PULL, a little four-pointed star at STAR as it closes, and 40 ms later the shockwave and the first bolts, at full strength,
-   while the star is still opening. The bolts are drawn ahead of time (a few per frame, during the swirl) on their own canvases, and only
+const MS=3250,PULL=980,STAR=1000,WAVE=2080,STRIKE=[1300,1690,2080];   /* new bolts at these times: under 3 a second */
+/* Order (Lily, Dec 26): swirl 0..PULL, a little four-pointed star at STAR as it closes, 300 ms later the first bolts, then the second,
+   and the shockwave (WAVE) goes out together with the third. The bolts are drawn ahead of time (a few per frame, during the swirl) on their own canvases, and only
    switched on with the same kind of animation as the star, started together with it: drawing them on the frame they had to appear made
-   them late on real devices, which showed as a gap after the star. */
+   them late by a different amount on every device. */
 const FS=`precision highp float;uniform vec2 r,c;uniform float u,t,w,o;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
@@ -38,7 +38,7 @@ function star(host,x,y,u){const z=u*1.5,q=Math.min(2,devicePixelRatio||1),c=docu
  const g=c.getContext('2d'),h=c.width/2;g.translate(h,h);const gl=g.createRadialGradient(0,0,0,0,0,h*.62);gl.addColorStop(0,'rgba(214,180,255,.7)');gl.addColorStop(.22,'rgba(160,90,248,.38)');gl.addColorStop(1,'rgba(120,50,230,0)');g.fillStyle=gl;g.fillRect(-h,-h,2*h,2*h);
  const sp=(v,w,k)=>{const e=k*.35;g.beginPath();g.moveTo(0,-v);[[1,-1],[1,1],[-1,1],[-1,-1]].forEach(([a,b],i)=>{if(i%2)/* side tip -> up/down tip */{g.quadraticCurveTo(a*w*.3,b*e,a*k,b*k);g.quadraticCurveTo(a*e,b*v*.3,0,b*v)}else{g.quadraticCurveTo(a*e,b*v*.3,a*k,b*k);g.quadraticCurveTo(a*w*.3,b*e,a*w,0)}});g.fill()};
  g.shadowColor='#8b3cf5';g.shadowBlur=h*.13;g.fillStyle='#c79bff';sp(h*.97,h*.68,h*.085);g.shadowBlur=0;g.fillStyle='#f6efff';sp(h*.86,h*.57,h*.055);
- host.appendChild(c);c.animate([{transform:'rotate(-14deg) scale(.1)',opacity:0},{transform:'rotate(0deg) scale(1)',opacity:1,offset:.22},{transform:'rotate(5deg) scale(.9)',opacity:.95,offset:.6},{transform:'rotate(16deg) scale(.12)',opacity:0}],{duration:260,delay:STAR,easing:'ease-out',fill:'both'});return c}
+ host.appendChild(c);c.animate([{transform:'rotate(-14deg) scale(.1)',opacity:0},{transform:'rotate(0deg) scale(1)',opacity:1,offset:.24},{transform:'rotate(5deg) scale(.88)',opacity:.95,offset:.55},{transform:'rotate(16deg) scale(.12)',opacity:0}],{duration:300,delay:STAR,easing:'ease-out',fill:'both'});return c}
 const R=(a,b)=>a+Math.random()*(b-a),COL=['#b27bff','#8e45f2','#d3adff','#6d2be0'];
 function play(host,x,y,u,sc=1){u*=sc;const W=innerWidth,H=innerHeight,dpr=Math.min(1.5,devicePixelRatio||1),k2=Math.min(.6,820/W);
  const G=init();if(G){cv.width=Math.round(W*k2);cv.height=Math.round(H*k2);cv.style.cssText='position:absolute;inset:0;width:100%;height:100%';host.prepend(cv);G.viewport(0,0,cv.width,cv.height)}
