@@ -2,10 +2,11 @@
    spreads from its centre and fades, with the big black and purple bolts (the ones from the first version) striking out over the board.
    No small bolts around the card, no smoke, no white flash. The swirl is a small WebGL shader drawn at reduced size;
    the particles are comets that ride the same spiral. RELEASE.play(host, x, y, u, scale) - host: element to draw in, x/y: centre in px,
-   u: card height in px, scale: .7 for the Last Resort card. Lasts RELEASE.MS. */
+   u: card height in px, scale: .7 for the Wrath of Hell card. Lasts RELEASE.MS. */
 window.RELEASE=(()=>{
-const MS=2620,PULL=980,STAR=1000,WAVE=1160,STRIKE=[1160,1550,1940];   /* new bolts at these times: under 3 a second */
-/* swirl 0..PULL, a little four-pointed star at STAR as it closes, then the shockwave and the first bolts at WAVE */
+const MS=2540,PULL=980,STAR=1000,WAVE=1078,STRIKE=[1078,1468,1858];   /* new bolts at these times: under 3 a second */
+/* swirl 0..PULL, a little four-pointed star at STAR as it closes, then the shockwave and the first bolts at WAVE,
+   which is the moment the star is biggest: the lightning bursts straight out of it */
 const FS=`precision highp float;uniform vec2 r,c;uniform float u,t,w,o;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}

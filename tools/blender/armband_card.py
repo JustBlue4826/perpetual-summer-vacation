@@ -1,4 +1,4 @@
-# Card art for "Last Resort": an armband modelled in Blender over a painted swirl with bolts. Original design, no emblem.
+# Card art for "Wrath of Hell": an armband modelled in Blender over a painted swirl with bolts. Original design, no emblem.
 # pip install bpy numpy opencv-python-headless pillow ; python tools/blender/armband_card.py OUT.webp
 import bpy,sys,math,random,numpy as np,cv2,os
 from mathutils import Vector,noise

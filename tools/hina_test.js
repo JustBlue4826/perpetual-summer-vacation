@@ -29,7 +29,8 @@
           E.setPASS(false); const S = B.sides[B.act], act = B.act, ph = S.ph;
           if (S === H && !/noLR/i.test(only || '')) {
             const k = S.hand.findIndex(c => c.k === CARD), i = S.units.findIndex(u => u.id === 'hina');
-            if (k >= 0 && i >= 0 && !S.units[i].lrH) { const cost = E.cc(S, S.hand[k]); if (i > 0 && S.cost >= cost + 1 && !B.standoff) { S.cost -= 1; E.swapIdx(S, i); }
+            if (k >= 0 && i >= 0 && (CARD === 'lastresort' || !S.units[i].lrH)) {   /* Wrath of Hell can be used again and again */
+              const cost = E.cc(S, S.hand[k]); if (i > 0 && S.cost >= cost + 1 && !B.standoff) { S.cost -= 1; E.swapIdx(S, i); }
               if (S.units[0] && S.units[0].id === 'hina' && S.cost >= E.cc(S, S.hand[k])) { E.playCardNow(k); row.lr++; row.lrPh = row.lrPh || S.ph; } }
           }
           if (B.over) break; const released = S === H && S.units[0] && S.units[0].lrH, hp0 = B.sides[1 - act].units.reduce((a, u) => a + u.hp + u.sh, 0);
