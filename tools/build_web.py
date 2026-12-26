@@ -5,7 +5,7 @@ changes whenever any of them changes. Run it after every edit, before uploading:
 import hashlib, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = ['./', 'index.html', 'manifest.webmanifest', 'assets/manifest.js']
-for sub in ('assets/cards', 'assets/icons', 'assets/win', 'assets/duel', 'assets/fx'):
+for sub in ('assets/cards', 'assets/icons', 'assets/win', 'assets/duel', 'assets/fx', 'assets/bg'):
     for f in sorted(os.listdir(os.path.join(ROOT, sub))):
         if not f.startswith('.'):
             FILES.append(f'{sub}/{f}')

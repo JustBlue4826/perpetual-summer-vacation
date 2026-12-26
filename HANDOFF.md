@@ -232,3 +232,8 @@ Claude Code declined to keep developing it, so the work happens in claude.ai cha
 
 ## Still guessed
 Perk names/effects other than Damage Boost Lv3, Recovery Boost Lv3, Tactical Inventory and Optimization (layout, icons, costs and parents are real); which level of each perk is which (Lv1/Lv2 effects invented, Lv3 matches the perked clip). The stage-7 "+0" yellow sweep in the clip is read as game-start perks firing. Most enemy power numbers and the exact enemy pools per stage. Pamphlets 10 per battle / 40 per boss, Tasks list, Sweep = once a day collect your best clear, the album holds every student/card you've owned in a run. Event cards are 2 cards of the student's club (else random); Draw Again works once.
+
+### Dec 26: rendered beach (graphics pass, step 1: battle board)
+- The SVG beach (`DECO`, `WATER`) is gone. `#beach` (outside `#app`, toggled by `beachBg()`) shows `assets/bg/board_sand.webp` + `wave.webp`; class `hitide` (Round 3 / bosses) brings the waves further in. Draw / discard piles are `assets/bg/pile_*.webp`.
+- Sources: `tools/blender/beach.py`, `piles.py` (Blender: `pip install bpy`), `wave.py`. All original models. `build_web.py` now includes `assets/bg`.
+- Next: map, title/album, VS screen, panels, effects. Reference recording: Dec 26, 52 min.
