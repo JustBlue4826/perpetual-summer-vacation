@@ -140,4 +140,5 @@
     return st;
   };
   window.__randTeam = randTeam;
+  window.__duelPools = { STR, SPS, POOL };
 })();
