@@ -1,7 +1,7 @@
 # Renders the battle board's beach (assets/bg/board_sand.png) with Blender.
 # pip install bpy numpy ; python beach.py out.png [scale=1.5] [samples=64]
 # 1 unit = 100 stage px. The picture covers 1680x960 stage px, centred on the 1280x720 stage.
-import bpy,sys,math,numpy as np
+import bpy,sys,os,math,numpy as np
 from mathutils import Matrix,Vector,Euler
 OUT=sys.argv[1]; SC=float(sys.argv[2]) if len(sys.argv)>2 else 1.5; SPP=int(sys.argv[3]) if len(sys.argv)>3 else 64
 ROLL=float(sys.argv[4]) if len(sys.argv)>4 else 180; CROP=len(sys.argv)>5
@@ -34,12 +34,14 @@ def material(name,rough=.4,sss=0,spec=.4,bump=0,bscale=30,kind='noise'):
   return m
 # ---- props: x, y, size in stage px
 PROPS=dict(whelk=(226,178,58),clam1=(1134,212,36),scal=(1086,334,46),red=(224,460,46),white=(1066,548,66),clam2=(164,676,30))
-PEB=[(256,268,10),(270,276,5),(1212,150,9),(98,452,11),(1012,282,7),(316,640,6),(1180,440,5),(20,250,9),(-60,560,10),(1330,250,9),(60,60,6),(560,40,5),(860,24,6)]
+TITLE=os.environ.get('SCENE')=='title'   # the title screen's version: calmer sand, a card binder and different props
+if TITLE: PROPS=dict(whelk=(832,40,40),clam1=(1240,300,28),scal=(808,560,38),red=(800,662,40),white=(1262,664,54),clam2=(560,58,24))
+PEB=[(700,60,6),(1230,90,8),(820,300,7),(1252,470,6),(-60,300,9),(-120,600,10),(1380,300,10),(1420,560,8),(770,120,5)] if TITLE else [(256,268,10),(270,276,5),(1212,150,9),(98,452,11),(1012,282,7),(316,640,6),(1180,440,5),(20,250,9),(-60,560,10),(1330,250,9),(60,60,6),(560,40,5),(860,24,6)]
 # ---- sand
 nx,ny=1500,858; X,Y=np.meshgrid(np.linspace(-8.4,8.4,nx),np.linspace(-4.8,4.8,ny))
 warp=noise(ny,nx,3,4)*.35; big=noise(ny,nx,2.2,5,rot=8); mid=noise(ny,nx,5,15,rot=8); lump=noise(ny,nx,46,60)
 ph=(Y+.16*X+warp)*5.2+.35*mid; rip=(np.sin(ph)*.5+.5)**1.6; mask=np.clip(.5+.5*noise(ny,nx,3,4),0,1)
-Z=.052*big+.0085*mid+.015*rip*mask+.0028*lump
+Z=(.55 if TITLE else 1)*(.052*big+.0085*mid+.015*rip*mask)+.0028*lump
 for k,(x,y,r) in list(PROPS.items())+[('p%d'%i,p) for i,p in enumerate(PEB)]:
   cx,cy=P(x,y); R=r/100; d=np.hypot(X-cx,Y-cy)/R; base=Z[(d<1)].mean()
   w=np.exp(-(d/1.05)**4); Z=Z*(1-w)+(base-.03*min(1,R*2))*w; Z+=.05*min(.6,R)*np.exp(-((d-1.25)/.28)**2)*(1+.35*lump*.6)
@@ -101,6 +103,7 @@ for i,(x,y,r) in enumerate(PEB):
   bpy.ops.mesh.primitive_uv_sphere_add(segments=40,ring_count=22,radius=1); o=bpy.context.object; me=o.data; col=[hx('#cfc3b4'),hx('#a99c8f'),hx('#e6dccb'),hx('#b98f76')][i%4]
   at=me.color_attributes.new('Col','FLOAT_COLOR','POINT'); at.data.foreach_set('color',np.tile(np.append(col,1),len(me.vertices)).astype(np.float32)); me.polygons.foreach_set('use_smooth',[True]*len(me.polygons)); me.materials.append(pm)
   R=r/100; cx,cy=P(x,y); o.scale=(R,R*rng.uniform(.6,.85),R*.5); o.rotation_euler=(0,0,rng.uniform(0,3)); o.location=(cx,cy,zat(x,y)+R*.12)
+if TITLE: exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'title_props.py')).read())
 # ---- light + camera
 su=bpy.data.lights.new('sun','SUN'); su.energy=2.75; su.angle=math.radians(7); su.color=(1,.94,.84); so=bpy.data.objects.new('sun',su); so.rotation_euler=Vector((-.62,.60,.66)).to_track_quat('Z','Y').to_euler(); S.collection.objects.link(so)
 wd=bpy.data.worlds.new('w'); S.world=wd; wd.use_nodes=True; bg=wd.node_tree.nodes['Background']; bg.inputs[0].default_value=(.80,.88,1,1); bg.inputs[1].default_value=.80

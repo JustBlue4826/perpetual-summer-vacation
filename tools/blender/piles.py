@@ -38,7 +38,13 @@ def card(x,y,z,rot,th=.012,e=edge,tx=0,ty=0):
   me.materials.append(top); me.materials.append(e)
   for p in me.polygons[1:]: p.material_index=1
   o=bpy.data.objects.new('c',me); S.collection.objects.link(o); o.location=(x,y,z); o.rotation_euler=(tx,ty,math.radians(rot)); b=o.modifiers.new('b','BEVEL'); b.width=.004; b.segments=2; return o
-if KIND=='deck':
+if KIND=='binder':   # the closed album in the map's bottom bar
+  cv_=mat('cv',(.20,.24,.46),rough=.55);wh=mat('wh',(.92,.95,1),rough=.4)
+  def bx(x,y,z,w,h,t,m,rot=-8,bev=.03):
+    bpy.ops.mesh.primitive_cube_add(size=1);o=bpy.context.object;o.scale=(w,h,t);bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);a=math.radians(rot);o.location=(x*math.cos(a)-y*math.sin(a),x*math.sin(a)+y*math.cos(a),z);o.rotation_euler=(0,0,a);o.data.materials.append(m);b=o.modifiers.new('b','BEVEL');b.width=bev;b.segments=4;return o
+  bx(0,0,.03,1.20,1.62,.06,cv_);bx(.03,0,.13,1.12,1.52,.14,wh,bev=.01);bx(0,0,.24,1.20,1.62,.06,cv_);bx(-.6,0,.13,.10,1.62,.26,cv_,bev=.05)
+  bx(.05,0,.273,.92,1.32,.006,wh,bev=.003);bx(.05,0,.277,.86,1.26,.006,top,bev=.003)
+elif KIND=='deck':
   n=22
   for i in range(n): card(random.gauss(0,.007),random.gauss(0,.007),i*.0165,-4+random.gauss(0,.45),.015,edge2 if i%6==0 else edge)
 else:

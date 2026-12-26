@@ -1,0 +1,40 @@
+SCOPE OF THIS LICENSE
+
+The MIT License below covers only the original work in this repository:
+  - the source code (index.html, sw.js, assets/fx/fx.js, everything in tools/)
+  - the original artwork made by the scripts in tools/blender and tools/art
+    (everything in assets/bg, and assets/fx/atlas.webp)
+
+It does NOT cover any Blue Archive material, including but not limited to
+assets/cards, assets/duel, assets/win, assets/icons, the images in assets/fx
+other than atlas.webp, legacy_cards, data/, and the character names, logos and
+game text that appear in the code. That material belongs to its respective
+owners (NEXON Games Co., Ltd., NEXON Korea Corp., Yostar, Inc.). No license to
+it is granted or implied here, and you may not reuse it on the basis of this file.
+
+The fonts in assets/fonts are licensed under the SIL Open Font License 1.1
+(see assets/fonts/OFL.txt).
+
+------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 JustBlue4826
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
