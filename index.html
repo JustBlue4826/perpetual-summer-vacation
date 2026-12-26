@@ -96,7 +96,7 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 .lrfx{position:fixed;inset:0;z-index:95;pointer-events:none}.lrbk{position:absolute;inset:0;background:#07000d;opacity:0}.lrfx canvas{position:absolute;inset:0;width:100%;height:100%}
 .lrfx .lrbk{background:#0a0416;animation:lrbkN var(--lrt) ease-in-out both}@keyframes lrbkN{0%{opacity:0}20%{opacity:.5}42%,76%{opacity:.68}97%,100%{opacity:0}}
 .lrcl{position:absolute;pointer-events:none;animation:lrclN var(--lrt) ease-in-out both}.lrcl>*{pointer-events:none}
-@keyframes lrclN{0%{filter:none;opacity:1}36%{filter:brightness(.62) saturate(1.15) drop-shadow(0 0 9px #6a25d8)}43%{filter:brightness(1.06) drop-shadow(0 0 13px #b88cff)}100%{filter:drop-shadow(0 0 7px #8a4bf0);opacity:1}}
+@keyframes lrclN{0%{filter:none;opacity:1}40%{filter:brightness(.62) saturate(1.15) drop-shadow(0 0 9px #6a25d8)}42%{filter:brightness(1.06) drop-shadow(0 0 13px #b88cff)}100%{filter:drop-shadow(0 0 7px #8a4bf0);opacity:1}}
 .bu.lrf-red,.bu.lrf-dk,.bu.lrf-pink,.bu.lrf-hina{animation-delay:var(--lrd,0ms)!important}
 .bu.lrf-red .cf,.bu.lrf-red>div:first-child{animation:lrred calc(1.6s*var(--lrs,1)) ease-out var(--lrd,0ms) both}
 .bu.lrf-red{animation:lrred calc(1.6s*var(--lrs,1)) ease-out both}@keyframes lrred{0%{filter:none}15%{filter:brightness(.25) sepia(1) saturate(9) hue-rotate(-40deg) drop-shadow(0 0 14px #ff1a1a)}35%{filter:brightness(.5) drop-shadow(0 0 18px #000)}55%{filter:brightness(.3) sepia(1) saturate(9) hue-rotate(-40deg) drop-shadow(0 0 16px #ff2020)}100%{filter:none}}
@@ -1982,9 +1982,9 @@ const CD0={
  plsin:{n:"Prefect Leader's Sincerity",c:2,t:'spell',x:'Draw 2. Equipment drawn this way costs 0.',p:S=>{S.drawHook=c=>{if(CD[c.k].t==='equip')c.zero=true};draw(S,2);S.drawHook=null}},
  gunm:{n:'Gun Maintenance',c:1,t:'spell',x:'Add a random disposable Equipment card to your hand.',p:S=>gen(S,pick(EQUIPS))},
  lastresort:{n:'Wrath of Hell',c:4,t:'spell',club:'PrefectTeam',x:'"Nanomachines, son!"',dur:3,
-  /* Hina in front: her release (lrApply). Any other Gehenna student in front: worn like the Justice Committee Armband (3 uses) */
-  p:S=>{const f=S.units[0];if(!f)return;if(f.id==='hina')return lrApply(S,true);f.eq.push({k:'lastresort',dur:3});fx(f,'EQUIP','shd');emit(S,'equipPlayed',f)},
-  on:{start:(S,u)=>{if(S.units[0]!==u)return;buff(u,1);return 1}}},
+  /* Hina in front: her release (lrApply). Any other Gehenna student in front (never anyone else): worn like the Justice Committee Armband (3 uses) */
+  p:S=>{const f=S.units[0];if(!has(f,'Gehenna'))return;if(f.id==='hina')return lrApply(S,true);f.eq.push({k:'lastresort',dur:3});fx(f,'EQUIP','shd');emit(S,'equipPlayed',f)},
+  on:{start:(S,u)=>{if(S.units[0]!==u||!has(u,'Gehenna'))return;buff(u,1);return 1}}},
  limit:{n:'Limit Release',c:10,t:'spell',x:'Your front striker gets +10 max HP and +10 EX power. All other allied strikers retreat.',p:S=>lrApply(S)},
  leisure:{n:'Leisure Time',c:1,t:'spell',x:'A random Equipment card in your hand costs 0.',p:S=>{const c=rndHand(S,c=>CD[c.k].t==='equip');if(c)c.zero=true}},
  tiger:{n:"Treading on the Tiger's Tail",c:1,t:'spell',tg:'front',x:'Deal 2 to a front-row striker (either side), then it gets +2 EX power.',p:(S,t)=>{const T=S.units.includes(t)?S:foe(S);hit(T,t,2);if(T.units.includes(t))buff(t,2)}},
