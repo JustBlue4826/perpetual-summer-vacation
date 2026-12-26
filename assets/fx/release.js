@@ -4,8 +4,8 @@
    the particles are comets that ride the same spiral. RELEASE.play(host, x, y, u, scale) - host: element to draw in, x/y: centre in px,
    u: card height in px, scale: .7 for the Last Resort card. Lasts RELEASE.MS. */
 window.RELEASE=(()=>{
-const MS=2500,PULL=980,WAVE=1040,STRIKE=[1040,1430,1820];   /* new bolts at these times: under 3 a second */
-/* swirl 0..PULL, shockwave from WAVE */
+const MS=2620,PULL=980,STAR=1000,WAVE=1160,STRIKE=[1160,1550,1940];   /* new bolts at these times: under 3 a second */
+/* swirl 0..PULL, a little four-pointed star at STAR as it closes, then the shockwave and the first bolts at WAVE */
 const FS=`precision highp float;uniform vec2 r,c;uniform float u,t,w,o;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
@@ -30,10 +30,17 @@ function init(){if(cv)return gl;cv=document.createElement('canvas');gl=cv.getCon
  U={};for(const k of ['r','c','u','t','w','o'])U[k]=gl.getUniformLocation(P,k);cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cv=null;gl=null});return gl}
 /* one glow sprite, tinted once per colour */
 const GL={};function glow(c){if(GL[c])return GL[c];const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'#f3eaff');q.addColorStop(.16,c);q.addColorStop(.45,c+'66');q.addColorStop(1,c+'00');g.fillStyle=q;g.fillRect(0,0,64,64);return GL[c]=s}
+/* the star: four thin spikes (the upright pair longer) with a soft violet glow, drawn once and animated on top of her card */
+function star(host,x,y,u){const z=u*1.5,q=Math.min(2,devicePixelRatio||1),c=document.createElement('canvas');c.width=c.height=Math.round(z*q);c.style.cssText=`position:absolute;left:${x-z/2}px;top:${y-z/2}px;width:${z}px;height:${z}px;pointer-events:none`;
+ const g=c.getContext('2d'),h=c.width/2;g.translate(h,h);const gl=g.createRadialGradient(0,0,0,0,0,h*.62);gl.addColorStop(0,'rgba(214,180,255,.7)');gl.addColorStop(.22,'rgba(160,90,248,.38)');gl.addColorStop(1,'rgba(120,50,230,0)');g.fillStyle=gl;g.fillRect(-h,-h,2*h,2*h);
+ const sp=(v,w,k)=>{const e=k*.35;g.beginPath();g.moveTo(0,-v);[[1,-1],[1,1],[-1,1],[-1,-1]].forEach(([a,b],i)=>{if(i%2)/* side tip -> up/down tip */{g.quadraticCurveTo(a*w*.3,b*e,a*k,b*k);g.quadraticCurveTo(a*e,b*v*.3,0,b*v)}else{g.quadraticCurveTo(a*e,b*v*.3,a*k,b*k);g.quadraticCurveTo(a*w*.3,b*e,a*w,0)}});g.fill()};
+ g.shadowColor='#8b3cf5';g.shadowBlur=h*.13;g.fillStyle='#c79bff';sp(h*.97,h*.68,h*.085);g.shadowBlur=0;g.fillStyle='#f6efff';sp(h*.86,h*.57,h*.055);
+ host.appendChild(c);c.animate([{transform:'rotate(-14deg) scale(.1)',opacity:0},{transform:'rotate(0deg) scale(1)',opacity:1,offset:.34},{transform:'rotate(5deg) scale(.86)',opacity:.9,offset:.55},{transform:'rotate(16deg) scale(.12)',opacity:0}],{duration:230,delay:STAR,easing:'ease-out',fill:'both'})}
 const R=(a,b)=>a+Math.random()*(b-a),COL=['#b27bff','#8e45f2','#d3adff','#6d2be0'];
 function play(host,x,y,u,sc=1){u*=sc;const W=innerWidth,H=innerHeight,dpr=Math.min(1.5,devicePixelRatio||1),k2=Math.min(.6,820/W);
  const G=init();if(G){cv.width=Math.round(W*k2);cv.height=Math.round(H*k2);cv.style.cssText='position:absolute;inset:0;width:100%;height:100%';host.prepend(cv);G.viewport(0,0,cv.width,cv.height)}
  const c2=document.createElement('canvas');c2.width=W*dpr;c2.height=H*dpr;c2.style.cssText='position:absolute;inset:0;width:100%;height:100%';host.appendChild(c2);const g=c2.getContext('2d');g.scale(dpr,dpr);
+ star(host.parentNode||host,x,y,u);
  /* comets: start far out, spiral in, faster and thinner near the card */
  const A=[];for(let i=0;i<84;i++){const r=R(1.5,4.6);A.push({a:R(0,6.283),r,d:R(0,430),l:R(430,620)+r*30,s:R(1.7,2.7),w:R(.012,.034)*u*(Math.random()<.2?1.7:1),c:COL[i%4]})}
  /* embers let go by the shockwave: slow, turning petals of light with a dark heart */
@@ -64,4 +71,4 @@ function play(host,x,y,u,sc=1){u*=sc;const W=innerWidth,H=innerHeight,dpr=Math.m
    g.save();g.translate(X,Y);g.rotate(p.r+p.q*q);g.scale(1,.35+.65*Math.abs(Math.cos(p.r+q*6)));const leaf=k=>{g.beginPath();g.moveTo(0,-z*k);g.quadraticCurveTo(z*.62*k,0,0,z*k);g.quadraticCurveTo(-z*.62*k,0,0,-z*k);g.fill()};g.globalAlpha=al;g.fillStyle=p.c;leaf(1);g.globalCompositeOperation='source-over';g.globalAlpha=al*.8;g.fillStyle='#1a0733';leaf(.5);g.restore()}
   g.globalAlpha=1;requestAnimationFrame(draw)}
  requestAnimationFrame(draw)}
-return{play,MS,PULL,WAVE}})();
+return{play,MS,PULL,STAR,WAVE}})();
