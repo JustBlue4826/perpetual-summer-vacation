@@ -4,10 +4,11 @@ The MIT License below covers only the original work in this repository:
   - the source code (index.html, sw.js, assets/fx/fx.js, assets/fx/fx_soft.js,
     assets/fx/fx_vivid.js, assets/fx/release.js, everything in tools/)
   - the original artwork made by the scripts in tools/blender and tools/art
-    (everything in assets/bg, and assets/fx/atlas.webp)
+    (everything in assets/bg, assets/fx/atlas.webp and
+    assets/cards/c__lastresort.webp)
 
 It does NOT cover any Blue Archive material, including but not limited to
-assets/cards, assets/duel, assets/win, assets/icons, the images in assets/fx
+assets/cards (except c__lastresort.webp), assets/duel, assets/win, assets/icons, the images in assets/fx
 other than atlas.webp, legacy_cards, data/, and the character names, logos and
 game text that appear in the code. That material belongs to its respective
 owners (NEXON Games Co., Ltd., NEXON Korea Corp., Yostar, Inc.). No license to

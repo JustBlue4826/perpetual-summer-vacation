@@ -9,25 +9,26 @@
   const st = window.setTimeout; const fast = (f, ms, ...a) => { const c = new MessageChannel(); c.port1.onmessage = () => f(...a); c.port2.postMessage(0); return 0; };
   const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const { STR, SPS, POOL } = window.__duelPools;
+  let CARD = 'limit';
   function team(hina) {
     const st = shuf(STR.filter(i => i !== 'hina')).slice(0, hina ? 3 : 4), sp = shuf(SPS).slice(0, 2); if (hina) st.unshift('hina');
-    const tags = new Set([...st, ...sp].flatMap(i => UN[i].tags || [])), ok = POOL.filter(k => CD[k] && (!CD[k].club || tags.has(CD[k].club)) && k !== 'revert' && k !== 'limit');
-    const cards = hina ? ['limit', 'limit', 'limit'] : [], c = {};
+    const tags = new Set([...st, ...sp].flatMap(i => UN[i].tags || [])), ok = POOL.filter(k => CD[k] && (!CD[k].club || tags.has(CD[k].club)) && k !== 'revert' && k !== 'limit' && k !== 'lastresort');
+    const cards = hina ? Array(3).fill(CARD) : [], c = {};
     while (cards.length < 30) { const k = ok[Math.floor(rng() * ok.length)]; if ((c[k] || 0) >= 3) continue; c[k] = (c[k] || 0) + 1; cards.push(k); }
     return { st, sp, cards };
   }
   window.__hinaTest = async function (n, seed, only) {
-    window.__FAST = 1; const rows = [], late = /late/.test(only || '');   /* 'late': both sides start on turn 8 (10 cost), Limit Release already in Hina's hand */
+    window.__FAST = 1; CARD = /card/i.test(only || '') ? 'lastresort' : 'limit'; const rows = [], late = /late/.test(only || '');   /* 'late': both sides start on turn 8 (10 cost), Limit Release already in Hina's hand */
     for (let g = 0; g < n; g++) {
       s = seed * 1000 + g; const h = team(true), o = team(false), seat = g % 2; Math.random = rng; window.setTimeout = fast;
       try {
-        const mk = (nm, t) => { const x = E.mkSide(nm, true, t.st.map(i => E.mkU(i)), t.sp, t.cards); x.bot = true; if (late) { x.ph = 7; const k = x.deck.findIndex(c => c.k === 'limit'); if (k >= 0) x.deck.push(x.deck.splice(k, 1)[0]); } return x; };
+        const mk = (nm, t) => { const x = E.mkSide(nm, true, t.st.map(i => E.mkU(i)), t.sp, t.cards); x.bot = true; if (late) { x.ph = 7; const k = x.deck.findIndex(c => c.k === CARD); if (k >= 0) x.deck.push(x.deck.splice(k, 1)[0]); } return x; };
         const A = mk('A', seat ? o : h), Z = mk('B', seat ? h : o); E.startBattle('duel', A, Z); E.setPASS(false);
         const B = T.B, H = B.sides[seat], row = { win: 0, lr: 0, lrPh: 0, phases: 0, foe: o.st.join('+'), dmgLR: 0, exLR: 0 };
         for (; row.phases < 300 && !B.over; row.phases++) {
           E.setPASS(false); const S = B.sides[B.act], act = B.act, ph = S.ph;
           if (S === H && !/noLR/i.test(only || '')) {
-            const k = S.hand.findIndex(c => c.k === 'limit'), i = S.units.findIndex(u => u.id === 'hina');
+            const k = S.hand.findIndex(c => c.k === CARD), i = S.units.findIndex(u => u.id === 'hina');
             if (k >= 0 && i >= 0 && !S.units[i].lrH) { const cost = E.cc(S, S.hand[k]); if (i > 0 && S.cost >= cost + 1 && !B.standoff) { S.cost -= 1; E.swapIdx(S, i); }
               if (S.units[0] && S.units[0].id === 'hina' && S.cost >= E.cc(S, S.hand[k])) { E.playCardNow(k); row.lr++; row.lrPh = row.lrPh || S.ph; } }
           }

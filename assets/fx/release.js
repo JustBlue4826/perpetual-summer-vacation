@@ -1,8 +1,8 @@
 /* Hina's Limit Release (Dec 26 version, per Lily): a black and purple swirl is pulled INTO her card, then one faint shockwave
    spreads from its centre and fades, with the big black and purple bolts (the ones from the first version) striking out over the board.
    No small bolts around the card, no smoke, no white flash. The swirl is a small WebGL shader drawn at reduced size;
-   the particles are comets that ride the same spiral. RELEASE.play(host, x, y, u) - host: element to draw in, x/y: centre in px,
-   u: card height in px. Lasts RELEASE.MS. */
+   the particles are comets that ride the same spiral. RELEASE.play(host, x, y, u, scale) - host: element to draw in, x/y: centre in px,
+   u: card height in px, scale: .7 for the Last Resort card. Lasts RELEASE.MS. */
 window.RELEASE=(()=>{
 const MS=2500,PULL=980,WAVE=1040,STRIKE=[1040,1430,1820];   /* new bolts at these times: under 3 a second */
 /* swirl 0..PULL, shockwave from WAVE */
@@ -31,7 +31,7 @@ function init(){if(cv)return gl;cv=document.createElement('canvas');gl=cv.getCon
 /* one glow sprite, tinted once per colour */
 const GL={};function glow(c){if(GL[c])return GL[c];const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'#f3eaff');q.addColorStop(.16,c);q.addColorStop(.45,c+'66');q.addColorStop(1,c+'00');g.fillStyle=q;g.fillRect(0,0,64,64);return GL[c]=s}
 const R=(a,b)=>a+Math.random()*(b-a),COL=['#b27bff','#8e45f2','#d3adff','#6d2be0'];
-function play(host,x,y,u){const W=innerWidth,H=innerHeight,dpr=Math.min(1.5,devicePixelRatio||1),k2=Math.min(.6,820/W);
+function play(host,x,y,u,sc=1){u*=sc;const W=innerWidth,H=innerHeight,dpr=Math.min(1.5,devicePixelRatio||1),k2=Math.min(.6,820/W);
  const G=init();if(G){cv.width=Math.round(W*k2);cv.height=Math.round(H*k2);cv.style.cssText='position:absolute;inset:0;width:100%;height:100%';host.prepend(cv);G.viewport(0,0,cv.width,cv.height)}
  const c2=document.createElement('canvas');c2.width=W*dpr;c2.height=H*dpr;c2.style.cssText='position:absolute;inset:0;width:100%;height:100%';host.appendChild(c2);const g=c2.getContext('2d');g.scale(dpr,dpr);
  /* comets: start far out, spiral in, faster and thinner near the card */
@@ -40,7 +40,7 @@ function play(host,x,y,u){const W=innerWidth,H=innerHeight,dpr=Math.min(1.5,devi
  const E=[];for(let i=0;i<30;i++){const a=R(0,6.283),v=R(.7,2.6);E.push({a,v,d:R(0,120),l:R(620,1050),z:R(.055,.12)*u,r:R(0,6.283),q:R(-3,3),c:COL[i%4],b:R(-.7,.7)})}
  const pos=(p,q)=>{const e=q*q*(1.6-.6*q),r=p.r*(1-e)+.06;return[Math.cos(p.a-Math.log(r/p.r)*p.s)*r*u+x,Math.sin(p.a-Math.log(r/p.r)*p.s)*r*u+y]};
  /* one bolt: a kinked, tapering path with forks; black core, purple rim and glow */
- const L=Math.hypot(W,H),Q=Math.min(W,H)/700;let bolts=[],last=-1;
+ const L=Math.hypot(W,H)*sc,Q=Math.min(W,H)/700*(.4+.6*sc);let bolts=[],last=-1;
  function bolt(x,y,a,len,w,depth,out){const pts=[[x,y]],n=Math.max(5,Math.round(len/(28*Q)));
   for(let i=1;i<=n;i++){const g=a+R(-.75,.75)*(i%3?1:.4),st=len/n*R(.6,1.4);x+=Math.cos(g)*st;y+=Math.sin(g)*st;pts.push([x,y])}
   out.push({pts,w,j:pts.map(()=>R(.8,1.25)),white:Math.random()<.15});if(depth<2){const f=depth?1+(Math.random()<.5):2+Math.floor(R(0,3));for(let k=0;k<f;k++){const i=1+Math.floor(R(1,pts.length-2)),p=pts[i],q=pts[i+1]||p,ba=Math.atan2(q[1]-p[1],q[0]-p[0])+(Math.random()<.5?-1:1)*R(.4,1.1);

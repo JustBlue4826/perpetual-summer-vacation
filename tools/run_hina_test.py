@@ -1,4 +1,4 @@
-"""Hina's Limit Release balance test: python tools/run_hina_test.py PORT [matches=30] [seed=1] [noLR|late|lateNoLR]
+"""Hina's Limit Release balance test: python tools/run_hina_test.py PORT [matches=30] [seed=1] [noLR|late|lateNoLR|card|cardNoLR]
 Serve the game on PORT first (python -m http.server PORT). Same seed = same teams, decks and seats."""
 import asyncio,json,sys,os
 from playwright.async_api import async_playwright
