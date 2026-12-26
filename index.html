@@ -12,6 +12,9 @@
 <link rel="icon" href="assets/icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <title>Perpetual Summer Vacation</title>
+<link rel="preload" as="image" href="assets/bg/title.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/noto-sans-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/lobster-two-latin-700-italic.woff2">
 <script src="assets/manifest.js" onerror=""></script>
 <style>
 /* fonts are bundled (SIL Open Font License, see assets/fonts/OFL.txt), so they work offline */
@@ -537,9 +540,6 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 .twi .ic{width:46px;height:46px}.twi.hp{background:linear-gradient(180deg,#7fe0a0,#2fae63)}.twi.pw{background:linear-gradient(180deg,#ffb47a,#ef6a3a)}.twi.cd{background:linear-gradient(180deg,#fff17a,#f6cd2c);color:#5a4a10}.twi.rm{background:linear-gradient(180deg,#ff8b9a,#e1435a)}.twi.pk{background:linear-gradient(180deg,#8f7bf0,#5b48c9)}
 .twn{position:absolute;left:0;right:0;top:540px;text-align:center;font:600 17px 'Noto Sans';color:#fff;text-shadow:0 1px 2px rgba(0,30,50,.5)}
 @keyframes twin{from{opacity:0;translate:0 30px}}
-.lgp{max-height:430px;overflow-y:auto;margin:10px 0;padding:4px 2px;display:flex;flex-direction:column;gap:3px;text-align:left}
-.lgp div{font:500 14.5px/1.35 'Noto Sans';color:#33505e;padding:5px 10px;border-radius:6px;background:#f1f6f8}
-.lgp div.hd{background:#dff1f6;color:#1f6c80;font-weight:900}
 .drgh{filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
 .drgo::before{content:"";position:absolute;inset:-8px;border-radius:12px;border:4px solid #ffe14d;box-shadow:0 0 18px rgba(255,214,60,.9);pointer-events:none;z-index:5}
 .hand .hc{touch-action:pinch-zoom}
@@ -1184,7 +1184,7 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 .btn.r{background:linear-gradient(180deg,#ff9aa8,#f25a70 50%,#e2435b);box-shadow:inset 0 0 0 2px #ffd6dc,0 3px 0 #a32437,0 7px 12px rgba(90,0,20,.18)}
 .toast{background:var(--glass);box-shadow:var(--edge),0 6px 18px rgba(0,20,30,.35);border-radius:8px;font-weight:500}
 /* ---- exploration map (picture: tools/blender/map.py) ---- */
-.mart{background-size:100% 100%;background-repeat:no-repeat}
+.mart{display:flex}.mart i{flex:none;width:calc(25% + .8px);margin-right:-.8px;height:100%;background:center/100% 100% no-repeat}
 .medg .on{stroke:#23897f;stroke-width:6}.medg .nx{stroke:#8f8a88;stroke-width:5;opacity:.9}.medg .off{stroke:#a9a19d;stroke-width:5;opacity:.45}
 .mn{width:222px;height:94px;margin:-5px 0 0 -6px}
 .mn.battle{--base:#a8373f}.mn.event{--base:#2b7c86}.mn.rest{--base:#5cab52}.mn.boss{--base:#5f2430}
@@ -1288,6 +1288,52 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 .ro b{font:600 21px 'Noto Sans'}.ro small{font:400 14px 'Noto Sans'}.ro em{background:#2b8492;border-radius:3px}.roi{--hole:#2b8d99}
 /* VS */
 .vtag.me,.rtag,.mrd{letter-spacing:.1px}
+/* ===== Play History ===== */
+.hsp{position:fixed;inset:0;z-index:58;overflow:hidden}
+.hp{position:absolute;left:908px;width:372px;top:calc(var(--ey,0px)*-1);bottom:calc(var(--ey,0px)*-1);translate:var(--ex,0px) 0;animation:hpin .2s cubic-bezier(.2,.8,.3,1) both;color:#fff}
+.hsp.out .hp{animation:hpout .13s ease-in both}
+@keyframes hpin{from{transform:translateX(105%)}}@keyframes hpout{to{transform:translateX(105%)}}
+.hp::before{content:"";position:absolute;inset:0 -400px 0 25px;background:linear-gradient(97deg,#1a7287 0,#1a6d81 180px,#155a6c 420px)}
+.hw{position:absolute;left:0;top:0;bottom:0;width:26px;overflow:hidden}
+.hw i{position:absolute;left:0;top:-1000px;bottom:0;width:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='1000' preserveAspectRatio='none'%3E%3Cpath d='M4 0V240C4 370 22 370 22 500S4 630 4 760V1000H26V0Z' fill='%231a7287'/%3E%3C/svg%3E") repeat-y;animation:hwv 5s linear infinite;will-change:transform}
+@keyframes hwv{to{transform:translateY(1000px)}}
+@media (prefers-reduced-motion:reduce){.hw i{animation:none}}
+.hp header{position:absolute;left:53px;top:10px;width:307px;height:36px;display:flex;border-radius:8px 3px 8px 2px;overflow:hidden;background:#5bb0bc;z-index:2}
+.hp h3{flex:1;margin:0;padding-left:10px;font:600 20px/36px 'Noto Sans';letter-spacing:-.2px;color:#fff;text-align:left}
+.hp header button{width:48px;height:36px;padding:0;border:0;border-radius:8px 0 0 0;background:#2b8494;cursor:pointer;display:grid;place-items:center}
+.hp header button:hover{background:#349aab}.hp header svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+.hl{position:absolute;left:53px;right:0;top:52px;bottom:0;padding:16px 13px 43px 0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#5bb0bc transparent;outline:0}
+.hp::after{content:"";position:absolute;left:53px;width:306px;top:52px;height:22px;background:linear-gradient(#15566a,#15566a00);pointer-events:none;z-index:1}
+.he{width:306px;margin-bottom:12px;border-radius:5px;overflow:hidden;background:#55a7b2;box-shadow:0 0 0 1px rgba(120,196,206,.55);content-visibility:auto;contain-intrinsic-size:306px 174px}
+.he.b{background:#478fbd}.he.r{background:#ad4f50;box-shadow:0 0 0 1px rgba(214,128,126,.55)}
+.he h4{margin:0;padding:0 11px;font:700 17px/27px 'Noto Sans';letter-spacing:-.2px;color:#f7fbfb;text-align:left}.he.r h4{color:#ffe3dd}
+.hb2{min-height:147px;padding:9px 0 11px;background:#fbf7ef;border-radius:0 11px 4px 4px;box-shadow:0 -2px 0 rgba(236,222,208,.75);display:flex;align-items:center;justify-content:center;color:#867565}
+.hk{position:relative;flex:none;width:84px;height:125px}.hk .art{position:absolute;inset:-3px;border-radius:6px;background:center/100% 100% no-repeat;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #9fb3c4) drop-shadow(0 1px 2px rgba(80,66,50,.35))}
+.hk .hcc{left:0;top:0;width:25px;height:25px;font-size:14px;border-width:1.5px}.hk .hct{left:28px;top:1px;transform:scale(.8);transform-origin:0 0}
+.hk .ic{fill:currentColor}.hk>i{position:absolute;inset:-1px -3px;border-radius:6px;background:linear-gradient(#dfe8f0,#b9c6d3);border:1.5px solid #fff;box-shadow:0 0 0 1px #a9b6c2}
+.hm{width:72px;flex:none;display:flex;flex-direction:column;align-items:center;gap:5px}.hm .ic{width:27px;height:27px;fill:currentColor}
+.hm b{min-width:49px;box-sizing:border-box;padding:0 6px;border-radius:9px 4px;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(120,100,80,.25);background:#6d7885;color:#fff;font:700 17px/22px 'Noto Sans';text-align:center}
+.hm b.dmg{background:#b22d24}.hm b.heal{background:#76b43a}.hm b.shd{background:#2b80aa}.hm b.pow{background:#d08718}.hm b.st{font-size:12px;line-height:19px;padding:0 4px;max-width:72px;overflow-wrap:anywhere}
+.hrs{display:grid;gap:8px;margin-left:4px}.hr{display:flex;align-items:center}.hr .hk{width:46px;height:68px}.hr .hm{width:84px}.hr .hm .ic{width:20px;height:20px}
+.hph{position:relative;width:306px;height:26px;margin:22px 0 12px;border-radius:13px;background:#145160;display:flex;align-items:center;justify-content:space-between;font:italic 400 16px/26px 'Noto Sans';color:#cfe7ea}
+.hph:first-child{margin-top:4px}.hph::before{content:"";position:absolute;left:0;right:0;top:-9px;height:1px;background:#4b97a5}.hph:first-child::before{display:none}
+.hph span{padding-left:11px}.hph b{height:26px;padding:0 15px;border-radius:13px;background:#4f9fab;color:#fff;font-weight:400;display:flex;align-items:center;gap:4px}.hph .ic{width:15px;height:15px;fill:currentColor}
+.hn{width:306px;box-sizing:border-box;margin-bottom:12px;padding:6px 11px;border-radius:5px;background:rgba(10,48,58,.45);font:400 14px/1.35 'Noto Sans';color:#dcefF1;text-align:left}
+/* attached equipment in the detail panel */
+.dpe{flex:none;display:flex;flex-wrap:wrap;gap:8px 10px;padding:11px 14px 12px;background:linear-gradient(#0f3f4d,#164f5f)}
+.eqt{position:relative;width:62px;height:54px;padding:0;border:0;background:none;cursor:pointer;color:#fff;flex:none}
+.eqt i{position:absolute;inset:0;border-radius:8px;transform:skewX(-8deg);border:2px solid #fff;background-color:#ecd9a0;background-size:122% auto;background-position:50% 74%;background-repeat:no-repeat;box-shadow:0 2px 4px rgba(0,20,28,.45)}
+.eqt i.na{display:grid;place-items:center;color:#b98a1c}.eqt i.na .ic{width:26px;height:26px;fill:currentColor}
+.eqt b{position:absolute;right:-1px;bottom:-3px;min-width:36px;height:19px;padding:0 5px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:3px;border-radius:4px;transform:skewX(-8deg);background:#fff;box-shadow:0 0 0 1px #a9c3cb;color:#41606c;font:italic 600 14px/19px 'Noto Sans'}
+.eqt b .ic{width:13px;height:13px;fill:#e08a35}.eqt:hover i{border-color:#9ff1f5}
+.eqv{position:fixed;inset:0;z-index:58;background:rgba(4,10,13,.74)}.eqv>*{position:absolute;transform-origin:0 0}
+.eqp{width:378px;min-height:250px;box-sizing:border-box;padding:14px 13px 20px;border-radius:5px;background:#184b5a;border:1.5px solid #6fb3b8;box-shadow:0 8px 22px rgba(0,0,0,.4);color:#c3dfe3;text-align:left;font:400 17px/1.36 'Noto Sans';animation:eqin .12s ease-out}
+@keyframes eqin{from{opacity:0}}
+.eqp::before{content:"";position:absolute;left:var(--ar);top:-9px;border:11px solid transparent;border-top:0;border-bottom:15px solid #24e2f7}
+.eqp header{border-left:5px solid #f5cd52;padding:0 0 1px 8px}.eqp h3{margin:0;font:600 21px/1.25 'Noto Sans';color:#fff}.eqp header p{margin:3px 0 0;line-height:1.3}.eqp em{font-style:normal;color:#f2ad63;margin-left:5px}
+.eqp h4{margin:10px 0 8px;padding:0;height:29px;font:400 18px/29px 'Noto Sans';color:#fff;text-align:center;background:linear-gradient(115deg,#267f90 7%,#3197a8 7.3% 92.7%,#267f90 93%);clip-path:polygon(2% 0,100% 0,98% 100%,0 100%);position:relative}
+.eqp header{margin-bottom:21px}.eqp header::after{content:"";position:absolute;left:13px;right:13px;margin-top:11px;border-top:1.5px dashed rgba(220,240,240,.75)}
+.eqp>p{margin:0 0 20px}.eqp>p:first-of-type{color:#fff}.eqp strong,.eqp>p b{font-weight:500;color:#fff}.eqp .q{font-style:italic;color:#7fb1ba;margin:26px 0 0}
 </style>
 <script src="assets/fx/fx.js"></script>
 <script>
@@ -1541,9 +1587,25 @@ const mkRecoil=(S,u)=>{if(u.hp>0&&S.units.includes(u))hit(S,u,Math.ceil(u.hp*.1)
 const mkMul=u=>1+Math.min(3,.5*Math.max(0,Math.floor(u.hp/u.max)-1));
 const has=(u,t)=>!!u&&(UN[u.id].tags||[]).includes(t);
 const cnt=(S,f)=>S.units.filter(f).length;
-function log(t){if(B){B.logN=(B.logN||0)+1;B.log.push({t,ph:B.sides&&B.sides[B.act||0]?B.sides[B.act||0].ph:0,n:B.logN});if(B.log.length>300)B.log.shift()}}
-const logT=x=>typeof x==='string'?x:x.t;
-function fx(u,t,c){if(u)FX.push({uid:u.uid,t,c})}
+function log(t){if(B){B.logN=(B.logN||0)+1;if(H_NOTE.test(t)&&hOn())hAdd('note',-1,null,{n:t})}}   /* the count tells psv() that something happened; lines that no picture covers become notes in Play History */
+function fx(u,t,c){if(u){FX.push({uid:u.uid,t,c});hFx(u,t,c)}}
+/* ===== Play History (after the original's side panel). B.hist is a list of entries:
+   {k:kind, s:side, src:{u|c|e, cost}, g:[{uid,id,s,k:'dmg|heal|shd|pow|st',v,x}], t:target id, n:turn number or text}.
+   HC is the entry that is happening right now; every hit/heal/shield/status is added to it, so nothing has to be logged by hand. */
+let HC=null;const HMAX=200,HOUT={};
+const H_NOTE=/^(Sudden death|Time flows|The Standoff|Standoff! Nobody|Malkuth steps|Hina releases|Hiyori uses|Next phase|Discarded )|gives way\.|wears off|Rebound sends|dodges and counters|Blinded and can't|returns to your hand/;
+const hOn=()=>!!(B&&!BOTSIM&&B.hist);
+function hAdd(k,s,src,o){const e={k,s,src,g:[],...o};B.hist.push(e);if(B.hist.length>HMAX)B.hist.shift();return e}
+const hDrop=e=>{const i=B.hist.lastIndexOf(e);if(i>=0)B.hist.splice(i,1)};
+const hSide=u=>{const i=B.sides.findIndex(X=>X.units.includes(u)||X.specials.includes(u));return i<0?HOUT[u.uid]??-1:i};
+/* run f as one entry; keep(e) decides whether an entry without any numbers stays */
+function hRun(k,s,src,f,o,keep){if(!hOn())return f();const p=HC,l=B.hist[B.hist.length-1],e=k==='stat'&&l&&l.k==='stat'&&l.s===s&&l.n===o.n?l:hAdd(k,s,src,o);HC=e;try{return f()}finally{HC=p;if(!e.g.length&&keep&&!keep(e))hDrop(e)}}
+const hKids=e=>B.hist.slice(B.hist.lastIndexOf(e)+1);
+function hG(u,k,v,x){if(!hOn())return;const e=HC||hAdd('stat',hSide(u),null,{n:'Status effect'});const g=e.g.find(q=>q.uid===u.uid&&q.k===k&&q.x===x);if(g)g.v+=v;else e.g.push({uid:u.uid,id:u.id,s:hSide(u),k,v,x})}
+function hFx(u,t,c){if(!hOn()||/^(BLOCK|EQUIP|MALKUTH|RELEASE ENDS)$/.test(t)||(c==='dmg'&&/^-\d+$/.test(t)))return;   /* damage is counted in hit(), shield included */
+ let m;if((m=/^([+-]\d+) PWR$/.exec(t)))return hG(u,'pow',+m[1]);if(/^[+-]\d+$/.test(t))return hG(u,c==='heal'?'heal':'shd',+t);if(t==='FULL')return hG(u,'heal',0,'Full');
+ hG(u,'st',0,t.replace(/[A-Z]{2,}/g,w=>w==='EX'?w:w[0]+w.slice(1).toLowerCase()))}
+function hFront(S){if(!hOn()||!S.units[0])return;const i=B.sides.indexOf(S);B.hFr=B.hFr||[];if(B.hFr[i]===S.units[0].uid)return;B.hFr[i]=S.units[0].uid;hAdd('front',i,{u:S.units[0].id})}
 /* heals from skills and cards can go past max HP (overheal); rest stops and recalls still stop at max */
 function heal(u,v){if(!u||v<=0||u.hp<=0)return;if(sdOn()&&sdMax()>=70&&sdMax()<150)v=Math.ceil(v/2);u.hp+=v;fx(u,'+'+v,'heal')}
 function shield(u,v){if(!u||v<=0)return;u.sh+=v;fx(u,'+'+v,'shd')}
@@ -1552,7 +1614,7 @@ function hit(T,t,amt,o={}){if(!t||!T.units.includes(t))return 0;if(B&&B.sb&&SB&&
  /* Rebound / Counter react to an enemy EX or SP (CUR is the skill being used) */
  if(amt>0&&CUR&&CUR.S!==T&&!o.react){const src=CUR.u&&CUR.S.units.includes(CUR.u)?CUR.u:null;
   if(t.rbd>0){const back=Math.max(1,Math.floor(amt/2));FX.push({uid:t.uid,t:'',c:'psv'});log(`${UN[t.id].s||UN[t.id].n}'s Rebound sends ${back} back.`);if(src){const pc=CUR;CUR=null;hit(CUR===null?pc.S:pc.S,src,back,{react:1});CUR=pc}return 0}
-  if(t.ctr>0&&!t.lrH&&Math.random()<.2*t.ctr){FX.push({uid:t.uid,t:'',c:'psv'});log(`${UN[t.id].s||UN[t.id].n} dodges and counters!`);if(src){const pc=CUR;CUR=null;hit(pc.S,src,pw(t),{react:1});CUR=pc}return 0}}if(amt>0&&t.exp)amt+=1;if(amt>0&&CUR&&CUR.S!==T&&CUR.S.human&&B&&B.cs){csOf(CUR.S,CUR.id).dmg+=amt;B.best=Math.max(B.best||0,amt);const si=B.sides.indexOf(CUR.S);if(si>=0){B.bestS=B.bestS||[0,0];B.bestS[si]=Math.max(B.bestS[si],amt)}}if(amt>0&&B&&B.sides.includes(T)){const A=foe(T);A.hitN=(A.hitN||0)+1;T.tookPh=(T.tookPh||0)+amt;emit(A,'dealtHit')}let a=0;if(!o.ign){a=Math.min(t.sh,amt);t.sh-=a}const l=amt-a;
+  if(t.ctr>0&&!t.lrH&&Math.random()<.2*t.ctr){FX.push({uid:t.uid,t:'',c:'psv'});log(`${UN[t.id].s||UN[t.id].n} dodges and counters!`);if(src){const pc=CUR;CUR=null;hit(pc.S,src,pw(t),{react:1});CUR=pc}return 0}}if(amt>0&&t.exp)amt+=1;if(amt>0&&CUR&&CUR.S!==T&&CUR.S.human&&B&&B.cs){csOf(CUR.S,CUR.id).dmg+=amt;B.best=Math.max(B.best||0,amt);const si=B.sides.indexOf(CUR.S);if(si>=0){B.bestS=B.bestS||[0,0];B.bestS[si]=Math.max(B.bestS[si],amt)}}if(amt>0&&B&&B.sides.includes(T)){const A=foe(T);A.hitN=(A.hitN||0)+1;T.tookPh=(T.tookPh||0)+amt;emit(A,'dealtHit')}if(amt>0)hG(t,'dmg',-amt);let a=0;if(!o.ign){a=Math.min(t.sh,amt);t.sh-=a}const l=amt-a;
  if(l>0){t.hp-=l;fx(t,'-'+l,'dmg');if(CUR&&CUR.u&&CUR.u.lrT&&CUR.S!==T&&CUR.S.units.includes(CUR.u)){const v=Math.min(Math.floor(l*.75),Math.max(0,CUR.u.max-CUR.u.hp));if(v>0)heal(CUR.u,v)}const d=UN[t.id];if(d.on&&d.on.damaged)psv(t,()=>d.on.damaged(T,t,l));if(T.units.includes(t))emit(T,'allyDamaged',t)}else fx(t,'BLOCK','blk');
  if(t.hp<=0&&T.units.includes(t))retreat(T,t,true);return l}
 const hitRnd=(S,v,o)=>{const O=foe(S);return hit(O,pick(O.units),v,o)};
@@ -1572,7 +1634,7 @@ function expose(u,by){if(!u)return;u.exp=1;u.expBy=B.sides.indexOf(by);fx(u,'EXP
 function giveSt(u,k,n=1,t=1){if(!u)return;if(u.lrH&&['flame','regen','counter','showdown'].includes(k)){fx(u,'IMMUNE','blk');return}const nm=UN[u.id].s||UN[u.id].n;
  if(k==='regen'){u.rg=(u.rg||0)+n;u.rgt=(u.rgt||0)+t}else if(k==='counter')u.ctr=(u.ctr||0)+n;else if(k==='rebound')u.rbd=(u.rbd||0)+t;
  else if(k==='blind')u.bld=(u.bld||0)+t;else if(k==='flame')u.flm=(u.flm||0)+t;else if(k==='showdown')u.sdn=1;
- log(`${nm}: ${{regen:'Regen',counter:'Counter',rebound:'Rebound',blind:'Blinded',flame:flN(),showdown:'Standoff'}[k]}`)}
+ {const L={regen:'Regen',counter:'Counter',rebound:'Rebound',blind:'Blinded',flame:flN(),showdown:'Standoff'}[k];log(`${nm}: ${L}`);hG(u,'st',0,L)}}
 function chill(u,n){if(!u)return;if(u.lrH){fx(u,'IMMUNE','blk');return}u.chill=(u.chill||0)+n;fx(u,'CHILL','blk')}
 const swLocked=(S,i)=>{const a=S.units[i],f=S.units[0];return !!((a&&a.noSw&&!a.lrH)||(f&&f!==a&&f.noSw&&!f.lrH))};
 const debuffed=u=>!!(u.chill>0||u.exp||u.noSw);
@@ -1580,29 +1642,29 @@ const debuffed=u=>!!(u.chill>0||u.exp||u.noSw);
 const uDef=u=>{const d=UN[u.id];return d.forms&&u.form&&d.forms[u.form]?{...d,...d.forms[u.form]}:d};
 const exName=u=>{const f=uDef(u);return f.exn||(SKN[u.id]||{}).exn};
 const hitAll=(S,v,o)=>{const O=foe(S);[...O.units].forEach(t=>hit(O,t,v,o))};
-function retreat(T,u,byD){const i=T.units.indexOf(u);if(i<0)return;if(i===0&&B&&B.standoff){B.standoff=0;B.soLock=null;log('The Standoff ends: a front-row character retreated.')}T.units.splice(i,1);DEAD.push(u.uid);u.hp=Math.max(0,u.hp);log(`${UN[u.id].n} retreats!`);
+function retreat(T,u,byD){const i=T.units.indexOf(u);if(i<0)return;if(i===0&&B&&B.standoff){B.standoff=0;B.soLock=null;log('The Standoff ends: a front-row character retreated.')}if(hOn()){HOUT[u.uid]=B.sides.indexOf(T);hAdd('out',HOUT[u.uid],{u:u.id})}T.units.splice(i,1);DEAD.push(u.uid);u.hp=Math.max(0,u.hp);log(`${UN[u.id].n} retreats!`);
  if(byD){const d=UN[u.id];if(d.on&&d.on.dead)psv(u,()=>d.on.dead(T,u));emit(foe(T),'foeRetreat',u)}
  if(i===0&&T.units[0])onFront(T,T.units[0])}
 function mkU(id,o={}){const d=UN[id];return{uid:++UID,id,pos:0,hp:o.hp??d.hp,max:o.max??d.hp,sh:0,pow:d.p||0,powPh:0,eq:[],sup:!!o.sup,once:{},noSw:false,freeEx:false,nx:0,nxLive:0,exRed:0,exp:0,chill:0,sub:0,form:null}}
 /* board slots are fixed: u.pos is where a card sits; S.units[0] is the front (raised in its own slot) */
 const freePos=S=>{let p=0;while(S.units.some(x=>x.pos===p))p++;return p};
 const byPos=S=>[...S.units].sort((a,b)=>a.pos-b.pos);
-function summon(S,id,sup=true){if(S.units.length>=S.slots)return null;const u=mkU(id,{sup});u.pos=freePos(S);S.units.push(u);log(`${UN[id].n} joins!`);return u}
-function onFront(S,u){const d=UN[u.id];if(d.on&&d.on.toFront)psv(u,()=>d.on.toFront(S,u));psv(u,()=>eqHook(S,u,'toFront'))}
+function summon(S,id,sup=true){if(S.units.length>=S.slots)return null;const u=mkU(id,{sup});u.pos=freePos(S);S.units.push(u);if(hOn())hAdd('new',B.sides.indexOf(S),{u:id});log(`${UN[id].n} joins!`);return u}
+function onFront(S,u){hFront(S);const d=UN[u.id];if(d.on&&d.on.toFront)psv(u,()=>d.on.toFront(S,u));psv(u,()=>eqHook(S,u,'toFront'))}
 function swapIdx(S,i,force){if(i<=0||i>=S.units.length)return;if(B&&B.standoff&&!force&&!(S.units[0]&&S.units[0].lrH)&&!(S.units[i]&&S.units[i].lrH)){log('Standoff! No switching.');return}[S.units[0],S.units[i]]=[S.units[i],S.units[0]];onFront(S,S.units[0])}
 function switchRandom(S,u){const i=S.units.indexOf(u);if(i<0)return;if(B&&B.standoff&&i===0){log('Standoff! No switching.');return}const others=S.units.map((x,j)=>j).filter(j=>j!==i&&!(B&&B.standoff&&j===0));if(!others.length)return;const j=pick(others);
  [S.units[i],S.units[j]]=[S.units[j],S.units[i]];if(S.units[0]!==u||j===0)onFront(S,S.units[0])}
 let EQNO=false;
 function eqHook(S,u,ev,...a){const pe=EQNO;EQNO=!!u.lrH;try{eqHook0(S,u,ev,...a)}finally{EQNO=pe}}
-function eqHook0(S,u,ev,...a){for(const e of [...u.eq]){const ed=CD[e.k];if(ed.on&&ed.on[ev]&&ed.on[ev](S,u,e,...a)){e.dur--;if(e.dur<=0){u.eq.splice(u.eq.indexOf(e),1);log(`${ed.n} broke.`)}}}}
+function eqHook0(S,u,ev,...a){for(const e of [...u.eq]){const ed=CD[e.k];if(ed.on&&ed.on[ev]&&(()=>{let k=0;return hRun('sub',hOn()?hSide(u):-1,{c:e.k,cost:ed.c},()=>k=ed.on[ev](S,u,e,...a),{t:u.id},()=>k)})()){e.dur--;if(e.dur<=0){u.eq.splice(u.eq.indexOf(e),1);log(`${ed.n} broke.`)}}}}
 /* run a passive / equipment hook; if it did anything (an effect number or a log line), its owner gets the yellow swirl first */
-function psv(u,f){const f0=FX.length,l0=B?B.logN||0:0;const r=f();if(u&&(FX.length>f0||(B&&(B.logN||0)!==l0)))FX.splice(f0,0,{uid:u.uid,t:'',c:'psv'});return r}
+function psv(u,f){const f0=FX.length,l0=B?B.logN||0:0;const r=u?hRun('sub',hOn()?hSide(u):-1,{u:u.id},f,{},e=>(FX.length>f0||(B.logN||0)!==l0)&&!hKids(e).some(x=>x.k==='sub')):f();if(u&&(FX.length>f0||(B&&(B.logN||0)!==l0)))FX.splice(f0,0,{uid:u.uid,t:'',c:'psv'});return r}
 const swFree=(S,i)=>[S.units[i],S.units[0]].find(u=>u&&u.id==='azusa'&&!u.sup)||null;
 function emit(S,ev,...a){
  for(const u of [...S.units]){if(!S.units.includes(u))continue;const d=UN[u.id];if(d.on&&d.on[ev])psv(u,()=>d.on[ev](S,u,...a));if(S.units.includes(u))psv(u,()=>eqHook(S,u,ev,...a))}
  for(const s of S.specials){const d=UN[s.id];if(d.on&&d.on[ev])psv(s,()=>d.on[ev](S,s,...a))}
- for(const f of S.effects){const d=EF[f];if(d.on&&d.on[ev])d.on[ev](S,...a)}
- if(S.zone){const d=CD[S.zone.k];if(d.on&&d.on[ev])d.on[ev](S,...a)}}
+ for(const f of S.effects){const d=EF[f];if(d.on&&d.on[ev])hRun('sub',hOn()?B.sides.indexOf(S):-1,{e:f},()=>d.on[ev](S,...a),{},e=>hKids(e).length)}
+ if(S.zone){const z=S.zone.k,d=CD[z];if(d.on&&d.on[ev])hRun('loc',hOn()?B.sides.indexOf(S):-1,{c:z,cost:d.c},()=>d.on[ev](S,...a),{},e=>hKids(e).length)}}
 function gen(S,k,o={}){if(S.hand.length>=handCap(S)){toast('Hand full');return null}const c=mkCard(k,{disp:1,...o});S.hand.push(c);return c}
 function mkCard(k,o={}){return{id:++UID,k,pm:0,ph:0,zero:false,disp:0,endDisc:0,bonus:0,...o}}
 function draw(S,n){for(let i=0;i<n;i++){if(!S.deck.length){if(!S.disc.length)return;S.deck=shuffle(S.disc);S.disc=[]}const c=S.deck.pop();
@@ -2102,12 +2164,13 @@ const opp=()=>foe(me());
 const canAct=()=>B&&!B.busy&&!B.over&&!PASS&&!B.pickFront&&!B.opening&&me().human&&!me().bot;
 
 function startBattle(mode,A,E,extra={}){
- B={mode,sides:[A,E],act:0,log:[],busy:false,over:false,kind:extra.kind||'battle',lastF:[],cs:{}};SEL=null;TGT=null;CUR=null;
+ B={mode,sides:[A,E],act:0,hist:[],busy:false,over:false,kind:extra.kind||'battle',lastF:[],cs:{}};SEL=null;TGT=null;CUR=null;
  B.sb=!!(extra.sb||(RUN&&RUN.sb));
  B.team0=[A,E].map(X=>X.human?[...X.units.map(u=>u.id),...X.specials.map(s=>s.id)]:[]);
  [A,E].forEach(X=>{const ps=X.units.map(u=>u.pos);const ok=ps.every(p=>Number.isInteger(p)&&p>=0&&p<(X.slots||4))&&new Set(ps).size===ps.length;   /* run strikers keep last battle's slots (Dec 21) */
   if(ok&&mode==='run'&&X===A)return;if(mode==='run'&&X===A&&ps.some(p=>p>=0)){const used=new Set();X.units.forEach(u=>{if(Number.isInteger(u.pos)&&u.pos>=0&&u.pos<(X.slots||4)&&!used.has(u.pos))used.add(u.pos);else u.pos=-1});X.units.forEach(u=>{if(u.pos<0){let q=0;while(used.has(q))q++;u.pos=q;used.add(q)}});return}
   X.units.forEach((u,i)=>u.pos=i)});
+ if(!(mode==='run'&&A.units.length>1))hFront(A);hFront(E);
  emit(E,'gameStart');emit(A,'gameStart');
  B.sides.filter(s=>s.human).forEach((s,i)=>draw(s,(perk('hand')&&mode==='run'?5:4)+(mode==='duel'&&i===1?1:0)));
  log(mode==='duel'?'Duel start!':'Battle start!');
@@ -2122,7 +2185,7 @@ function startBattle(mode,A,E,extra={}){
  else{if(mode!=='duel')B.sides.forEach(x=>x.hand.forEach(c=>x.seen.add(c.id)));render();if(!PASS&&!B.pickFront)banner('My Phase','TURN 1')}
 }
 function startPhase(S){
- foe(S).tookPh=0;S.ph++;
+ foe(S).tookPh=0;S.ph++;if(hOn())hAdd('ph',B.sides.indexOf(S),null,{n:S.ph});const hS=(n,f)=>hRun('stat',hOn()?B.sides.indexOf(S):-1,null,f,{n},()=>0);
  if(B.standoff&&B.sides.reduce((a,X)=>a+X.ph,0)-(B.soStart||0)>=20){B.standoff=0;B.soLock=null;log('The Standoff times out. Switching is allowed again.');toast('The Standoff is over')}
  S.units.forEach(u=>{if(u.lrH&&S.ph>=u.lrEnd){u.lrH=0;B.ungodly=0;log(`${UN[u.id].s||UN[u.id].n}'s Limit Release wears off.`);fx(u,'RELEASE ENDS','blk')}});S.exDisc=0;S.beachUsed=0;S.dartUsed=0;S.noEx=0;S.units.forEach(u=>{u.powPh=0;u.freeEx=false});
  S.max=Math.min(10,2+S.ph);S.cost=S.max;
@@ -2131,10 +2194,10 @@ function startPhase(S){
  if(S.nx){S.cost+=S.nx;S.nx=0}
  {const si=B.sides.indexOf(S);B.sides.forEach(X=>X.units.forEach((u,i)=>{if(u.exp&&u.expBy===si){u.exp=0}if(u.sdn&&i>0)u.sdn=0}))}
  [...S.units].forEach(u=>{const nm=UN[u.id].s||UN[u.id].n;
-  if(u.rg>0&&u.rgt>0&&S.units.includes(u)&&!u.lrH){heal(u,u.rg);log(`${nm} recovers ${u.rg} HP (Regen).`);if(--u.rgt<=0)u.rg=0}
-  if(u.flm>0&&S.units.includes(u)){u.flm--;log(`${nm} burns in the ${flN()}.`);if(B.ungodly){if(u.sh>0){u.sh--;fx(u,'-1','shd')}else{u.pow=Math.max(0,u.pow-2);fx(u,'-2 PWR','dmg')}}else{u.pow=Math.max(0,u.pow-1);hit(S,u,1)}}
+  if(u.rg>0&&u.rgt>0&&S.units.includes(u)&&!u.lrH){hS('Regen',()=>heal(u,u.rg));log(`${nm} recovers ${u.rg} HP (Regen).`);if(--u.rgt<=0)u.rg=0}
+  if(u.flm>0&&S.units.includes(u)){u.flm--;log(`${nm} burns in the ${flN()}.`);hS(flN(),()=>{if(B.ungodly){if(u.sh>0){u.sh--;fx(u,'-1','shd')}else{u.pow=Math.max(0,u.pow-2);fx(u,'-2 PWR','dmg')}}else{u.pow=Math.max(0,u.pow-1);hit(S,u,1)}})}
   if(u.ctr>0)u.ctr--;if(u.rbd>0)u.rbd--;
-  if(u.chill>0&&S.units.includes(u)){u.chill--;log(`${UN[u.id].s||UN[u.id].n} takes Chill damage.`);hit(S,u,1)}});
+  if(u.chill>0&&S.units.includes(u)){u.chill--;log(`${UN[u.id].s||UN[u.id].n} takes Chill damage.`);hS('Chill',()=>hit(S,u,1))}});
  if(S.ph>1)draw(S,1);
  S.specials.forEach(s=>{if(s.cd>0)s.cd--});
  emit(S,'start');
@@ -2174,7 +2237,7 @@ function sdTick(S){if(!sdOn())return;const r=sdRound(S);if(r<50||r>=150)return;
  if(!B.sdSeen[st]){B.sdSeen[st]=1;const m={50:'Sudden death: sunset. Shields crack (-10 each phase).',70:'Sudden death: shields -10% more, healing halved.',80:'Sudden death: night. Shields -40%.',100:'Sudden death: everyone takes more damage every phase.'}[st];log(m);toast(m)}
  [...S.units].forEach(u=>{if(!S.units.includes(u))return;
   if(u.sh>0){u.sh=Math.max(0,u.sh-10);if(r>=70)u.sh-=Math.ceil(u.sh*.1);if(r>=80)u.sh-=Math.ceil(u.sh*.4);u.sh=Math.max(0,u.sh)}
-  if(r>=100)hit(S,u,r-99,{ign:1})})}
+  if(r>=100)hRun('stat',hOn()?B.sides.indexOf(S):-1,null,()=>hit(S,u,r-99,{ign:1}),{n:'Sudden death'},()=>0)})}
 /* ===== Limit Release secrets (Dec 20, Lily; NOT in the card text on purpose).
    Hina: +1/+1, black flash + purple lightning, 1 dmg and 2 Flame to every other character, all Special cooldowns at least 3, sudden death on,
    her EX no longer ends the phase this battle. Tsurugi: +5/+2 and lifesteal. Ichika: +5 HP/+15. Mika: normal + white/pink flash.
@@ -2270,7 +2333,7 @@ function botWants(S,c,exc){const k=baseK(c.k);if(cardBlock(S,c))return false;if(
  if(k==='limit')return Math.random()<.5;if(k==='rocket'&&(c.bonus||0)<4&&S.hand.length>2)return false;if(k==='coco'&&(c.bonus||0)<2&&S.hand.length>3)return false;return true}
 /* ===== Smarter bot (Dec 21): tries every legal move on a copy of the battle (cards with each target, Specials, switches, EX),
    scores the result, and plays the best one; a move is also scored as "then use EX" when the EX would still be affordable. */
-const botSnap=()=>JSON.stringify(B,(k,v)=>v instanceof Set?{__set:[...v]}:v);
+const botSnap=()=>JSON.stringify(B,(k,v)=>k==='hist'?undefined:v instanceof Set?{__set:[...v]}:v);
 const botLoad=s=>{B=JSON.parse(s,(k,v)=>v&&v.__set?new Set(v.__set):v)};
 function botScore(si){const S=B.sides[si],O=B.sides[1-si];const L=X=>X.units.filter(u=>!u.sup);
  const val=X=>L(X).reduce((a,u)=>a+Math.min(u.hp,u.max*1.6)+(u.sh||0)*.8+pw(u)*1.3+(u.eq||[]).length*1.5-(u.flm||0)*.6-(u.chill||0)*.4,0)+L(X).length*14;
@@ -2314,9 +2377,9 @@ function playCardNow(i,t){
  if(cost>S.cost)return toast('Not enough cost');
  S.cost-=cost;S.hand.splice(i,1);S.mull=false;log(`Played ${d.n}.`);
  S.hand.forEach(h=>{if(h.k==='rocket')h.bonus++;if(h.k==='story'&&d.club==='TeaParty')h.pm--});
- if(d.t==='equip'){t.eq.push({k:c.k,dur:d.dur});fx(t,'EQUIP','shd');emit(S,'equipPlayed',t)}
+ hRun('card',hOn()?B.sides.indexOf(S):-1,{c:c.k,cost},()=>{if(d.t==='equip'){t.eq.push({k:c.k,dur:d.dur});fx(t,'EQUIP','shd');emit(S,'equipPlayed',t)}
  else if(d.t==='zone'){if(S.zone&&!S.zone.disp)S.disc.push(S.zone);S.zone=c}
- else d.p(S,t,c);
+ else d.p(S,t,c)},{t:t&&t.id});
  if(d.t!=='zone'&&!c.disp){c.pm=0;c.ph=0;c.zero=false;c.bonus=0;if(d.t!=='equip')S.disc.push(c);else S.disc.push(c)}
  SEL=null;TGT=null;afterAction();
 }
@@ -2327,7 +2390,7 @@ function csOf(S,id){B.cs=B.cs||{};const k=B.sides.indexOf(S)+':'+id;return B.cs[
 function battleStats(win){if(!B||B.statsDone||!B.sides||B.sb)return;B.statsDone=1;META.cs=META.cs||{};
  B.sides.forEach((X,i)=>{if(!X.human)return;const ids=new Set([...(B.team0&&B.team0[i]||[])]);ids.forEach(id=>{const c=META.cs[id]||(META.cs[id]={used:0,wins:0,ex:0,dmg:0});const b=(B.cs||{})[i+':'+id]||{ex:0,dmg:0};
   c.used++;if(win===i)c.wins++;c.ex+=b.ex;c.dmg+=b.dmg})});saveMeta()}
-function runEx(S,u,t){const d=uDef(u);u.nxLive=u.nx||0;u.nx=0;u.exRed=0;if(u.bld>0)return;if(S.human&&B&&B.sides)csOf(S,u.id).ex++;const pc=CUR;CUR={S,id:u.id,u};try{d.exf(S,u,t)}finally{CUR=pc}u.nxLive=0;emit(S,'afterEx',u)}
+function runEx(S,u,t){const d=uDef(u);u.nxLive=u.nx||0;u.nx=0;u.exRed=0;if(u.bld>0)return;if(S.human&&B&&B.sides)csOf(S,u.id).ex++;const pc=CUR;CUR={S,id:u.id,u};try{hRun('ex',hOn()?B.sides.indexOf(S):-1,{u:u.id},()=>d.exf(S,u,t),{t:t&&t.id})}finally{CUR=pc}u.nxLive=0;emit(S,'afterEx',u)}
 async function useEx(t){if(TUT)TUT.ex=1;
  const S=me(),u=S.units[0];if(!u)return;const d=uDef(u);const cost=exCost(S,u);
  if(cost>S.cost)return toast('Not enough cost');
@@ -2345,7 +2408,7 @@ async function useSp(uid,t){
  const S=me();const s=S.specials.find(x=>x.uid===uid);if(!s)return;const d=UN[s.id];
  if(s.cd>0)return toast('Still cooling down');if(d.c>S.cost)return toast('Not enough cost');
  S.cost-=d.c;S.mull=false;log(`${d.s} uses SP!`);SEL=null;TGT=null;B.busy=true;render();const G=await animSp(S,s,t);const f0=FX.length;
- if(S.human)csOf(S,s.id).ex++;CUR={S,id:s.id};try{d.exf(S,s,t)}finally{CUR=null}s.cd=d.cd;emit(S,'afterSp',s);exUsed(S,s,true);
+ if(S.human)csOf(S,s.id).ex++;CUR={S,id:s.id};try{hRun('ex',hOn()?B.sides.indexOf(S):-1,{u:s.id},()=>d.exf(S,s,t),{t:t&&t.id})}finally{CUR=null}s.cd=d.cd;emit(S,'afterSp',s);exUsed(S,s,true);
  if(!await seqHits(G,f0))await spShoot(G);await spLand(G);B.busy=false;afterAction();
 }
 function endPhase(){if(TUT)TUT.ended=1;
@@ -2363,7 +2426,7 @@ async function enemyPhase(){
  const f=E.units[0];
  if(f&&f.bld>0)log(`${UN[f.id].s||UN[f.id].n} is Blinded and can't act.`);
  if(f&&!(f.bld>0)){const d=uDef(f);if(!(d.lock&&d.lock(E,f))){log(`${d.s||d.n}: ${hT(d.ex.replace('{p}',pw(f)),f)}`);const G=await animEx(E,f);const f0=FX.length;runEx(E,f);if(!await seqHits(G,f0))await exShoot(G);render();await landEx(G,f.uid);await sleep(550);if(checkEnd()){B.busy=false;return render()}}}
- for(const s of E.specials){const d=UN[s.id];if(s.cd<=0&&(!d.ready||d.ready(s))){log(`${d.s} uses SP!`);const G=await animSp(E,s);const f0=FX.length;d.exf(E,s);s.cd=d.cd;if(!await seqHits(G,f0))await spShoot(G);await spLand(G);render();await sleep(500);if(checkEnd()){B.busy=false;return render()}}}
+ for(const s of E.specials){const d=UN[s.id];if(s.cd<=0&&(!d.ready||d.ready(s))){log(`${d.s} uses SP!`);const G=await animSp(E,s);const f0=FX.length;hRun('ex',hOn()?B.sides.indexOf(E):-1,{u:s.id},()=>d.exf(E,s),{});s.cd=d.cd;if(!await seqHits(G,f0))await spShoot(G);await spLand(G);render();await sleep(500);if(checkEnd()){B.busy=false;return render()}}}
  endPhaseCleanup(E);render();await sleep(350);if(checkEnd()){B.busy=false;return render()}
  B.ep=false;startPhase(P);log('Your phase.');if(checkEnd()){B.busy=false;return render()}await phaseIntro(P,P.ph);B.busy=false;render();
 }
@@ -2773,7 +2836,7 @@ function sbTrack(){if(SCREEN!=='battle'||!B||!B.sb||!B.sides)return;if(B!==SBH.b
  if(SBH.hold||B.busy||B.dealing||B.opening||B.pickFront||PASS||(!B.over&&!(B.sides[B.act]&&B.sides[B.act].human)))return;const s=sbSnap();if(s===SBH.last)return;if(SBH.last){SBH.past.push(SBH.last);if(SBH.past.length>80)SBH.past.shift();SBH.fut=[]}SBH.last=s}
 function sbRestore(s){B=JSON.parse(s,(k,v)=>v&&v.__set?new Set(v.__set):v);SBH.b=B;SBH.last=s;SEL=null;TGT=null;CUR=null;closeModal();render()}
 function render(){if(BOTSIM)return;
- sbTrack();
+ sbTrack();histSync();
  sdLight();setTimeout(lrFlashApply,0);
  const bgk=SCREEN==='title'?'bg:title':SCREEN==='battle'?'bg:battle':'bg:map';const bg=ART[bgk]?`<div class="bgi" style="${artBg(bgk)}"></div>`:'';
  app.classList.toggle('land',['battle','map','title','perks','duel','decks','deckedit','ach','stats','sbx'].includes(SCREEN));app.classList.toggle('mapv',SCREEN==='map');beachBg();
@@ -2925,7 +2988,7 @@ function renderMap(){const M=RUN.map,I=mapInfo(),cam=MAPX??mapCam(MAPPAN??RUN.no
  const mk=(id,c)=>`<marker id="ma-${id}" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="${id==='on'?17:14}" markerHeight="${id==='on'?17:14}" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
  const leg=[['rest','Rest'],['event','Event'],['battle','Normal Battle'],['boss','Boss Battle']].map(([t,n])=>`<span><i class="${t}">${ico(MICON[t])}</i>${n}</span>`).join('');
  return`<div class="stage">
- <div class="mstrip" style="transform:translateX(${-cam}px)">${ART['bg:map']?'':`<div class="mart" style="background-image:url(assets/bg/map${(RUN.fl-1)%3+1}.webp)"></div>`}
+ <div class="mstrip" style="transform:translateX(${-cam}px)">${ART['bg:map']?'':`<div class="mart">${[0,1,2,3].map(i=>`<i style="background-image:url(assets/bg/map${(RUN.fl-1)%3+1}_${i}.webp)"></i>`).join('')}</div>`}
   <svg class="medg" viewBox="0 0 3530 720" aria-hidden="true"><defs>${mk('on','#23897f')}${mk('nx','#8f8a88')}${mk('off','#c2bab5')}</defs>${E.off}${E.nx}${E.on}</svg>${nodes}</div>
  <button class="mbk" data-act="title" aria-label="Back to title">${ico('back')}</button>
  <div class="mrd">${RUN.tw?`Infinite Tower · Floor ${RUN.tw.floor}`:`Exploration Round ${RUN.fl}`}</div>
@@ -3052,6 +3115,10 @@ function ovHTML(){if(!OV||!RUN)return'';const t=OV.t;let h='';
 
 /* ---- battle board: icons (all hand-made SVG, 24x24) ---- */
 const IC={
+ hammer:'<path d="M3.5 4.5 14 2.6c2.6 0 4.8 1.2 6.5 3.6l-2.2.6-.8 3.4-4.2.8.2 9.6-3.8 1-1.1-9.8-4.3.8z"/>',
+ sword:'<path d="M20.6 2.2 22 3.6l-1.6 6.2-8 8-5.6-5.6 8-8z"/><path d="m4.6 12.6 6.8 6.8-1.8 1.8-2.2-2.2-3 3L2 19.6l3-3-2.2-2.2z"/>',
+ powup:'<path d="M12 2.5 21 12h-5.2v9H8.2v-9H3z"/>',
+ harrow:'<path d="M12.6 4 22 12l-9.4 8v-4.9H2V8.9h10.6z"/>',
  lock:'<path d="M7 10V7.5a5 5 0 0 1 10 0V10h1.5v11h-13V10zm2.6 0h4.8V7.5a2.4 2.4 0 0 0-4.8 0z"/>',
  pen:'<path d="M15.6 3.6a2 2 0 0 1 2.8 0l2 2a2 2 0 0 1 0 2.8L9.2 19.6 3.5 20.5l.9-5.7z"/>',
  trash:'<path d="M9 2.5h6l1 2h4.5v2.2h-17V4.5H8zM5.2 8.6h13.6L17.6 21.5H6.4z"/>',
@@ -3147,7 +3214,13 @@ function handHTML(S){const n=S.hand.length;if(!n||(B&&B.opening))return'';const 
 /* a full card face (art, cost circle, type tag) that fills its box: opening hand, rewards, events */
 function cardFace(S,c){const d=CD[c.k],cost=S?cc(S,c):d.c;return`<i class="cw"></i>${d.up?'<span class="upb">+</span>':''}<div class="art ca" style="${artBg('c:'+c.k)}">${hasArt('c:'+c.k)?'':`<div class="ph" style="--c:${CT[d.t].c}"><b>${esc(d.n)}</b></div>`}</div><div class="hcc">${cost}</div><div class="hct" style="--tc:${CT[d.t].c}">${ico(TYPE_IC[d.t])}</div>`}
 const typeOf=t=>/^deal|deals|damage/i.test(t)?'Attack Type':/recover|shield|heal/i.test(t)?'Support Type':'Special Type';
-function dpHTML(title,sub,body,x='cancel'){return`<div class="dp" role="dialog" aria-label="${esc(title)}"><div class="dph"><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}<button class="dpx" data-act="${x}" aria-label="Close">×</button></div><div class="dpb">${body}</div></div>`}
+/* attached equipment: icons under the name; tapping one opens its description next to it (like the original) */
+const eqTile=e=>`${hasArt('c:'+e.k)?`<i style="${artBg('c:'+e.k)}"></i>`:`<i class="na">${ico('equip')}</i>`}<b>${ico('hammer')}${e.dur}</b>`;
+const eqRow=u=>u.eq.length?`<div class="dpe">${u.eq.map((e,i)=>`<button class="eqt" data-act="eqi" data-arg="${u.uid}:${i}" aria-label="${esc(CD[e.k].n)}, ${e.dur} use${e.dur===1?'':'s'} left. Show description">${eqTile(e)}</button>`).join('')}</div>`:'';
+function eqInfo(uid,i){const u=B&&B.sides.flatMap(X=>X.units).find(x=>x.uid===uid),e=u&&u.eq[i],t=app.querySelector(`.eqt[data-arg="${uid}:${i}"]`);if(!e||!t)return;const d=CD[e.k],r=t.getBoundingClientRect(),k=K(),m=/^([^:]{4,90}:)\s*(.*)$/s.exec(d.x),hi=x=>esc(x).replace(/[+-]?\d+%?/g,'<b>$&</b>');
+ const f=cFl(e.k),at=(x,y)=>`left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;transform:scale(${k})`;
+ mod.innerHTML=`<div class="eqv" data-act="close"><div class="eqt on" style="${at(r.left,r.top)}">${eqTile(e)}</div><div class="eqp" role="dialog" aria-label="${esc(d.n)}" style="${at(Math.max(6,app.querySelector('.dp').getBoundingClientRect().left+4*k),r.bottom+13*k)};--ar:${((r.left+r.width/2-app.querySelector('.dp').getBoundingClientRect().left)/k-15).toFixed(0)}px"><header><h3>${esc(d.n)}</h3><p>Durability: <em>${e.dur} time${e.dur===1?'':'s'}</em></p></header><h4>Equipment Info</h4><p>Base Durability: ${d.dur}</p><p>${m?`<strong>${esc(m[1])}</strong> ${hi(m[2])}`:hi(d.x)}</p>${f?`<p class="q">${esc(flq(f))}</p>`:''}</div></div>`}
+function dpHTML(title,sub,body,x='cancel',top=''){return`<div class="dp" role="dialog" aria-label="${esc(title)}"><div class="dph"><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}<button class="dpx" data-act="${x}" aria-label="Close">×</button></div>${top}<div class="dpb">${body}</div></div>`}
 function panelHTML(S,O){
  if(!SEL)return'';
  if(SEL.t==='card'&&S.hand[SEL.i]){const c=S.hand[SEL.i],d=CD[c.k],cost=cc(S,c);
@@ -3162,8 +3235,7 @@ function panelHTML(S,O){
   <div class="ty">${ico('bolt')}${typeOf(ex)}</div>${exB}
   ${psB}</div>
   <p class="fl">HP ${u.hp}/${u.max}${u.sh?' · Shield '+u.sh:''}${S.units[0]===u||O.units[0]===u?' · Front row':''}${u.sup?' · Support':''}${u.noSw?' · Can\'t switch this phase':''}</p>${stChips(u).length?`<p class="fl">${stChips(u).map(esc).join(' · ')}</p>`:''}
-  ${u.eq.length?`<p><b>Equipped:</b> ${u.eq.map(e=>esc(CD[e.k].n)+' ('+e.dur+')').join(', ')}</p>`:''}
-  <div class="tags">${esc(tagLine(d))}</div>`)}
+  <div class="tags">${esc(tagLine(d))}</div>`,'cancel',eqRow(u))}
  if(SEL.t==='sp'){const s=[...S.specials,...O.specials].find(x=>x.uid===SEL.uid);if(!s)return'';const d=UN[s.id];
   const K=SKN[s.id]||{};const XS=[S,O].find(X=>X.specials.includes(s));const hush=XS&&XS.units.some(x=>x.lrH);
   return dpHTML(d.n,d.jp||'',`<div class="blk"><span class="hx">${ico('star')}</span><div><b>${esc(K.exn||'SP Skill')}</b><div class="chips">${d.c!=null?`<span class="cp co">${ico('coin')}${d.c}</span>`:''}<span class="cp cd">${ico('hourglass')}${s.cd>0?s.cd+' left':'Ready'}</span></div></div></div>
@@ -3198,7 +3270,7 @@ function renderBattle(){
   <button class="tb dk ${SPD>1?'on':''} ${SPD===3?'x3':''}" data-act="spd" aria-label="Battle speed x${SPD}, tap for x${SPD%3+1}" aria-pressed="${SPD>1}"><b>x${SPD===1?2:SPD}</b><small>${SPD===3?'&#9656;&#9656;&#9656;':'&#9656;&#9656;'}</small></button>
   ${B.sb?`<button class="tb sbw sbur" data-act="sbundo" aria-label="Undo" ${SBH.past.length?'':'disabled'}><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="tb sbw sbur" data-act="sbredo" aria-label="Redo" ${SBH.fut.length?'':'disabled'}><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button><button class="tb sbw" data-act="sbtools" aria-label="Sandbox tools">${ico('gear')}</button>`:''}
   ${B.mode==='duel'&&!B.sb?`<button class="tb sbw dlb" data-act="dldraw" aria-label="Offer a draw"><b>½</b></button><button class="tb sbw dlb" data-act="dlres" aria-label="Resign">${ico('flag')}</button>`:''}
-  <button class="tb" data-act="logp" aria-label="Combat log">${ico('receipt')}</button>
+  <button class="tb" data-act="logp" aria-label="Play History">${ico('receipt')}</button>
   <button class="tb" data-act="deck" aria-label="View deck">${ico('cards')}</button>
   <button class="tb" data-act="bmenu" aria-label="Pause">${ico('pause')}</button></div>
  ${rowHTML(O,true,prev)}<div class="divl"></div>${rowHTML(S,false,prev)}
@@ -3320,6 +3392,27 @@ function scFind(root,k){let e=root;for(const seg of k.split('>')){const[tc,ix]=s
 function scLoad(root,m){if(!m)return;for(const k in m){const e=scFind(root,k);if(e){e.scrollTop=m[k][0];e.scrollLeft=m[k][1]}}}
 function modal(h){const t0=(mod.querySelector('.ttl')||{}).textContent;const m=mod.firstChild?scSave(mod):null;mod.innerHTML=`<div class="ov"><div class="panel">${h}</div></div>`;const t1=(mod.querySelector('.ttl')||{}).textContent;if(m&&t0&&t0===t1)scLoad(mod,m)}
 function closeModal(){mod.innerHTML=''}
+/* Play History panel: oldest on top, opens at the newest entry. Teal = your side, blue = your side dealt damage, red = the other side. */
+const H_T={card:'Played card',ex:'Used EX or SP Skill',sub:'Sub Skill activated',loc:'Location activated',front:'Striker moved to Front',out:'Striker card retreated',new:'New Striker appears'};
+const H_I={dmg:'sword',heal:'heartp',shd:'shield',pow:'powup',st:'star'};
+const hName=o=>o?o.u?UN[o.u].s||UN[o.u].n:o.c?CD[o.c].n:(EF[o.e]||{}).n||'':'';
+function hCard(o,n){if(o.c)return`<div class="hk" title="${esc(CD[o.c].n)}">${cardFace(null,{k:o.c}).replace(/(<div class="hcc">)[^<]*/,(_,a)=>a+(o.cost??CD[o.c].c))}</div>`;
+ const k=o.u?'u:'+o.u:'e:'+o.e;return`<div class="hk" title="${esc(hName(o))}">${[3,2,1].filter(i=>i<n).map(i=>`<i style="translate:${i*6}px 0"></i>`).join('')}<div class="art" style="${artBg(k)}">${hasArt(k)||!o.u?'':phHTML(o.u)}</div></div>`}
+const hVal=g=>g.x||(g.v>0?'+':'')+g.v;
+function hEntry(e){if(e.k==='note')return`<div class="hn">${esc(e.n)}</div>`;
+ if(e.k==='ph'){const nm=B.sides[e.s].name;return`<div class="hph"><span>${B.mode==='run'?(e.s?"Opponent's Phase":'My Phase'):nm==='You'?'My Phase':esc(nm)+"'s Phase"}</span><b>${ico('hourglass')}Turn ${e.n}</b></div>`}
+ const L=[];e.g.forEach(g=>{const q=L.find(x=>x.k===g.k&&x.v===g.v&&x.x===g.x&&x.s===g.s);q?q.ids.push(g.id):L.push({...g,ids:[g.id]})});   /* same number on several cards = one stack */
+ const T=H_T[e.k]||e.n,cl=e.s===1?'r':e.g.some(g=>g.k==='dmg'&&g.s===1)?'b':'';
+ const mid=g=>`<div class="hm">${ico(H_I[g.k])}<b class="${g.k}">${esc(hVal(g))}</b></div>`,row=g=>mid(g)+hCard({u:g.ids[0]},g.ids.length);
+ const body=L.length?(e.src?hCard(e.src):'')+(L.length>1?`<div class="hrs">${L.map(g=>`<div class="hr">${row(g)}</div>`).join('')}</div>`:row(L[0])):(e.src?hCard(e.src):'')+(e.t&&e.t!==(e.src||{}).u?`<div class="hm">${ico('harrow')}</div>${hCard({u:e.t})}`:'');
+ const say=[T,hName(e.src),...L.map(g=>g.ids.map(i=>hName({u:i})).join(', ')+' '+hVal(g))].filter(Boolean).join(': ');
+ return`<div class="he ${cl}" role="listitem" aria-label="${esc(say)}"><h4>${esc(T)}</h4><div class="hb2">${body}</div></div>`}
+const histList=()=>B.hist.map(hEntry).join('')||'<div class="hn">Nothing yet.</div>';let HLAST='';
+function histOpen(){HLAST=histList();mod.innerHTML=`<div class="hsp" data-act="hclose"><div class="vstage"><aside class="hp" data-act="hnop" role="dialog" aria-label="Play History"><div class="hw"><i></i></div><header><h3>Play History</h3><button data-act="hclose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M4 4 20 20M20 4 4 20"/></svg></button></header><div class="hl" role="list" tabindex="0">${HLAST}</div></aside></div></div>`;
+ const l=mod.querySelector('.hl');l.scrollTop=1e6;requestAnimationFrame(()=>{l.scrollTop=1e6})}
+function histClose(){const h=mod.querySelector('.hsp');if(!h||h.classList.contains('out'))return;h.classList.add('out');setTimeout(()=>{if(h.isConnected)h.remove()},window.__FAST?0:130)}
+/* while it is open, new actions are added live; it stays at the bottom only if it was there */
+function histSync(){const l=mod.querySelector('.hsp:not(.out) .hl');if(!l)return;if(SCREEN!=='battle'||!B||B.over){closeModal();return}const h=histList();if(h===HLAST)return;HLAST=h;const y=l.scrollTop,end=l.scrollHeight-l.clientHeight-y<60;l.innerHTML=h;l.scrollTop=end?1e6:y}
 function modalResult(t,s,go){modal(`<div class="ttl">${esc(t)}</div><p>${esc(s)}</p>${bt('Back to title',go,'','y')}`)}
 function help(){modal(`<div class="ttl">How to play</div>
 <p><b>Run:</b> 3 exploration rounds of 7 stages on a branching map. Tap a glowing stage; you can only follow the arrows. <b>Battle</b> (pick up to 3 cards), <b>Event</b> (a student offers to join with 2 cards; place her in a slot), <b>Short Rest</b> (recover everyone's HP, recall retreated students at half HP, or remove up to 2 cards). After a battle you can <b>Roll Again</b> once per pick. Stage 7 is the round boss. You start with only Ichika. HP carries over. <b>Settlement</b> ends the run and pays out pamphlets.</p>
@@ -3576,13 +3669,12 @@ const A={
  end:()=>{if(canAct())endPhase()},
  mull:()=>{const S=me();if(!canAct()||!S.mull)return;const n=S.hand.length;S.deck.push(...S.hand);S.hand=[];shuffle(S.deck);draw(S,n);S.mull=false;log('Redrew your hand.');SEL=null;render()},
  cancel:()=>{SEL=null;TGT=null;render()},
- logp:()=>{if(!B)return;const L=[...B.log].reverse();
-  modal(`<div class="ttl">Combat log</div><div class="lgp">${L.length?L.map((x,i)=>{const t=logT(x);const hd=/^(Your phase|Enemy phase|Player \d|Battle start|Duel start)/.test(t);return`<div class="${hd?'hd':''}">${esc(t)}</div>`}).join(''):'<div class="note">Nothing yet.</div>'}</div>${bt('Close','close','','y')}`)},pass:()=>{PASS=false;phaseIntro(me(),me().ph)},
+ eqi:a=>{const[u,i]=a.split(':');eqInfo(+u,+i)},logp:()=>{if(B)histOpen()},hclose:()=>histClose(),hnop:()=>{},pass:()=>{PASS=false;phaseIntro(me(),me().ph)},
  ohStart:()=>{if(!B||!B.opening||B.dealing)return;openEnd()},
  ohDraw:async()=>{if(!B||!B.opening||B.dealing||B.ohUsed)return;B.ohUsed=true;if(!window.__FAST){B.dealing=true;render();await openBack()}const S=me();const n=S.hand.length;S.deck.push(...S.hand);S.hand=[];shuffle(S.deck);draw(S,n);S.hand.forEach(c=>S.seen.add(c.id));S.mull=false;log('Drew a new opening hand.');
   if(window.__FAST){render();return}B.dealing=true;B.busy=true;render();openDeal()},
  ohinfo:i=>{},
- pickfront:uid=>{if(!B||!B.pickFront||!uid||B.busy||B.opening||B.dealing)return;const S=me();const i=S.units.findIndex(x=>x.uid===+uid);if(i>0){const u=S.units.splice(i,1)[0];S.units.unshift(u)}pfBack()},bmenu:()=>bmenu(),
+ pickfront:uid=>{if(!B||!B.pickFront||!uid||B.busy||B.opening||B.dealing)return;const S=me();const i=S.units.findIndex(x=>x.uid===+uid);if(i>0){const u=S.units.splice(i,1)[0];S.units.unshift(u)}if(hOn()){const k=B.hist.length;hFront(S);if(B.hist.length>k)B.hist.unshift(B.hist.pop())}pfBack()},bmenu:()=>bmenu(),
  retry:()=>{closeModal();if(RUN&&RUN.fight){RUN.st=JSON.parse(RUN.pre);beginRunBattle()}},
  quit:()=>{closeModal();if(RUN&&RUN.fight)RUN.st=JSON.parse(RUN.pre);save();SCREEN='title';B=null;render()},
  up:k=>{upMode={k};fileIn.accept='image/*';fileIn.multiple=false;fileIn.click()},
@@ -3674,14 +3766,32 @@ let NEARSUP=0;
 window.addEventListener('click',e=>{if(e.isTrusted&&Date.now()<NEARSUP){NEARSUP=0;e.stopImmediatePropagation();e.preventDefault()}},true);
 /* keep saves on Android (not cleared when space runs low) */
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+/* ===== warm-up: pictures are fetched before their screen opens, so nothing pops in late =====
+   The Image objects stay in WARM, which keeps the files in memory: a screen that shows one gets it at once, without asking the
+   network or the offline copy again. What the next screens need comes first; everything else follows at low priority. */
+const WARM=new Map();
+const warmDone=(()=>{const bg=f=>'assets/bg/'+f+'.webp',fxp=f=>'assets/fx/'+f,maps=n=>[0,1,2,3].map(i=>bg(`map${n}_${i}`));
+ const R=(()=>{try{return JSON.parse(localStorage.getItem('acnsv2_run'))}catch(e){return null}})(),fl=R&&R.fl?(R.fl-1)%3+1:1,keys=new Set();
+ if(R)try{R.st.forEach(t=>keys.add('u:'+t.id));R.sp.forEach(x=>keys.add('u:'+x));R.deck.forEach(k=>keys.add('c:'+baseK(k)))}catch(e){}
+ const own=[...keys].map(artSrc).filter(Boolean),all=[...BUNDLED].map(k=>artSrc(k)).filter(Boolean);
+ const first=[...maps(fl),...['board_sand','wave','pile_deck','pile_disc','binder_s','soft'].map(bg),...['ccg_ph_my.png','ccg_ph_en.png','ccg_vs_v.png','ccg_vs_s.png','ccg_bg_intro.webp'].map(fxp),...own,bg('rest')];
+ const later=[...all,...[1,2,3].flatMap(maps),fxp('icon_lrh.png'),...[1,2,3,4].map(i=>`assets/win/win${i}.jpg`),...[1,2,3,4,5,6,7,8].map(i=>`assets/duel/duel${i}.jpg`)];
+ const Q=[...new Set([...first,...later])].filter(u=>!u.startsWith('data:')&&!u.startsWith('blob:')),big=new Set(first.filter(u=>u.startsWith('assets/bg/')));let n=0;
+ return new Promise(ok=>{let live=0;const next=()=>{while(live<6&&n<Q.length){const u=Q[n],im=new Image();if('fetchPriority'in im)im.fetchPriority=n<first.length?'auto':'low';im.decoding='async';n++;live++;
+   const end=()=>{live--;if(big.has(u)&&im.decode)im.decode().catch(()=>{});next()};im.onload=end;im.onerror=end;im.src=u;WARM.set(u,im)}if(!live&&n>=Q.length)ok()};
+  /* start once the title screen has its own pictures */
+  if(document.readyState==='complete')next();else addEventListener('load',next,{once:true})})})();
 /* offline app: service worker (only over https / localhost) */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
  /* Dec 21: new versions take over right away (skipWaiting in sw.js). On the title screen the game reloads itself;
     elsewhere it says so and reloads the next time you go back to the title. Also checks for updates whenever the app comes back to the front. */
  const hadSW=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadSW||UPD)return;UPD=true;if(SCREEN==='title'&&!B)location.reload();else try{toast('Update downloaded. It loads when you go back to the title screen.')}catch(e){}});
- addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(reg=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{}))}
+ /* registered after the warm-up, so saving the offline copy doesn't compete with the screen you are opening */
+ Promise.race([warmDone,new Promise(r=>setTimeout(r,20000))]).then(()=>navigator.serviceWorker.register('sw.js').then(reg=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{}))}
 document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&mod.querySelector('.eqv')){closeModal();return}
+ if(e.key==='Escape'&&mod.querySelector('.hsp')){histClose();return}
  if(e.target&&e.target.id==='dkname'){if(e.key==='Enter'||e.key==='Escape')e.target.blur();return}
  if(e.key==='Enter'&&e.target.matches('[data-act][tabindex]')){e.preventDefault();e.target.click();return}
  if(SCREEN==='perks'&&!mod.innerHTML&&!MC&&!DV&&(e.key===' '||e.code==='Space')){e.preventDefault();A.pact();return}

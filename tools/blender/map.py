@@ -1,5 +1,5 @@
 # Exploration map: original beach-resort models rendered in Blender, then inked like a hand-drawn map.
-# pip install bpy numpy opencv-python-headless pillow ; python map.py OUTDIR [scale=1.25]   -> map1.webp map2.webp map3.webp
+# pip install bpy numpy opencv-python-headless pillow ; python map.py OUTDIR [scale=1.25]   -> map1_0.webp .. map3_3.webp (each round is cut into 4 pieces side by side)
 # Coordinates are strip px (x -700..4230, y -200..920). Stage columns are at x=170+450i, lanes at y=215/362/509: keep big props in between.
 import bpy,sys,math,random,numpy as np,cv2,os
 from PIL import Image
@@ -233,5 +233,6 @@ for y_ in range(0,h2,int(280*SC)): fold[y_:y_+1]+=1
 C=C*(1-.10*fold[...,None])+F32([214,160,150])*.10*fold[...,None];C=C*.76+F32([252,241,234])*.24+gn[...,None]
 os.makedirs(OUT,exist_ok=True)
 for n,(m,a,t) in enumerate((((1,1,1),(255,244,236),0),((1.0,.955,.90),(255,206,150),.10),((.90,.86,.97),(198,160,214),.14)),1):
-  q=C*F32(m);q=q*(1-t)+np.array(a)*t;Image.fromarray(np.clip(q,0,255).astype(np.uint8)).save(f'{OUT}/map{n}.webp',quality=80,method=6)
+  q=C*F32(m);q=q*(1-t)+np.array(a)*t;im=Image.fromarray(np.clip(q,0,255).astype(np.uint8));w4=im.width/4
+  for i in range(4):im.crop((round(i*w4),0,round((i+1)*w4),im.height)).save(f'{OUT}/map{n}_{i}.webp',quality=88,method=6)   # 4 pieces, so a phone only has to unpack the part on screen
 print('objects',ID[0],w2,h2)
