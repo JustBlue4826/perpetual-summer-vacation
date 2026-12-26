@@ -1,4 +1,4 @@
-# Random duel bot. Start a server in the game folder (python -m http.server 8123), then: python tools/duel_bot.py 10
+# Random duel bot. Start a server in the game folder (python -m http.server 8123), then: python tools/duel_bot.py 10 [silly|regular|expert = against the Computer]
 import asyncio,sys,os
 from playwright.async_api import async_playwright
 N=int(sys.argv[1]) if len(sys.argv)>1 else 5
@@ -7,7 +7,7 @@ window.__duelStep=function(){const T=__T,A=T.A,B=T.B;const vis=el=>el&&el.offset
  const pick=a=>a[Math.floor(Math.random()*a.length)];
  const mod=document.querySelector('#modal .ov');if(mod){const b=all('#modal [data-act="title"],#modal [data-act="close"]');if(b.length){b[0].click();return 'modal'}return 'modal-stuck'}
  const scr=T.SCREEN;
- if(scr==='title'){window.__duels=(window.__duels||0)+1;A.duel();return 'duel'}
+ if(scr==='title'){window.__duels=(window.__duels||0)+1;if(window.__cpuLv){A.duelgo(window.__cpuLv);return 'cpu'}A.duel();return 'duel'}
  if(scr==='duel'){const D=document.querySelectorAll('.bnu:not(.out)');const bn=all('[data-act="banconf"]');if(bn.length){bn.forEach(b=>{if(!b.classList.contains('y'))b.click()});return 'conf'}
   A.bansel(pick([...D]).dataset.arg);A.banok();return 'ban'}
  if(scr==='deckedit'){if(document.querySelector('.pass')){A.dkgate();return 'gate'}
@@ -21,7 +21,7 @@ window.__duelStep=function(){const T=__T,A=T.A,B=T.B;const vis=el=>el&&el.offset
   const bad=all('.dkc.bad');bad.forEach(()=>{const b=all('.dkc.bad')[0];if(b)A.dkrm(b.dataset.arg)});
   if(Math.random()<.2)A.dksaveas();
   const r=all('[data-act="dkready"]');if(r.length){r[0].click();return 'ready'}return 'build-notready '+document.querySelector('.dkst').textContent}
- if(scr==='battle'){if(!B||B.busy)return 'wait';if(B.over)return 'over';
+ if(scr==='battle'){if(!B||B.sides.length<2)return 'wait';if(B.over)return 'over';if(B.busy||B.sides[B.act].bot)return 'wait';
   if(document.querySelector('.pass')){A.pass();return 'pass'}
   const S=B.sides[B.act];if(window.__bs++>80){window.__bs=0;A.end();return 'end'}
   const tg=all('.stage .tg');if(tg.length){pick(tg).click();const c=all('[data-act="primary"]')[0];if(c)c.click();return 'target'}
@@ -37,7 +37,7 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(**({'executable_path':os.environ['CHROME']} if os.environ.get('CHROME') else {}),args=['--no-sandbox']);pg=await b.new_page(viewport={'width':1280,'height':720})
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
-    await pg.add_init_script('window.__FAST=1;'+JS)
+    await pg.add_init_script('window.__FAST=1;'+(f"window.__cpuLv='{sys.argv[2]}';" if len(sys.argv)>2 else '')+JS)
     await pg.goto('http://127.0.0.1:'+os.environ.get('PORT','8123')+'/index.html');await pg.evaluate('localStorage.clear()');await pg.reload();await pg.wait_for_timeout(400)
     last={};steps=0;finished=0;stuck=0;prev=None
     while finished<N and steps<20000:

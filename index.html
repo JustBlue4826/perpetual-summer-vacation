@@ -602,6 +602,7 @@ body:has(.dp) #sdl .sdray em,body:has(.hsp) #sdl .sdray em{filter:opacity(.3)}  
 .tb.dlb b{font:700 22px 'Noto Sans';line-height:1}
 .dmode{display:flex;gap:14px;margin:14px 0}.dmode button{flex:1;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;min-height:130px;border-radius:14px;border:0;cursor:pointer;font:700 22px 'Noto Sans';color:#fff;box-shadow:0 6px 16px rgba(30,40,70,.25)}
 .dmode button:first-child{background:linear-gradient(180deg,#5ec8ff,#2a7fd6)}.dmode button:last-child{background:linear-gradient(180deg,#ff8fb4,#e0507f)}.dmode small{font:500 14px 'Noto Sans';opacity:.9}
+.dmode.blv{gap:10px}.dmode.blv button{flex:1 1 0;min-width:0;padding:14px 8px;font-size:18px}.dmode.blv button:nth-child(1){background:linear-gradient(180deg,#6fd3a4,#2f9b78)}.dmode.blv button:nth-child(2){background:linear-gradient(180deg,#5ec8ff,#2a7fd6)}.dmode.blv button:nth-child(3){background:linear-gradient(180deg,#ff8fb4,#e0507f)}.dmode.blv small{font-size:13px;line-height:1.35}.dmode.blv .last{outline:3px solid #ffd84a;outline-offset:2px}
 .sbrw{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:8px;background:#eef3f6;font:600 15px 'Noto Sans';color:#33505e}.sbrw>span{flex:1;text-align:left}.sbrw label{display:flex;align-items:center;gap:6px;font-size:13px}
 .sbrw input,.sbf input{width:64px;height:32px;border:2px solid #c6d7e0;border-radius:7px;text-align:center;font:700 17px 'Noto Sans';color:#1f6c80;background:#fff}.sbrw .btn{min-width:90px;height:34px}
 .sbcf{max-height:400px;overflow-y:auto;display:flex;flex-wrap:wrap;gap:14px 12px;padding:12px 10px;margin:6px 0;justify-content:center}.sbh{margin:4px 0 0;font:500 14px 'Noto Sans';color:#5b6b82}
@@ -2368,13 +2369,13 @@ function botWants(S,c,exc){const k=baseK(c.k);if(cardBlock(S,c))return false;if(
  if(k==='limit')return Math.random()<.5;if(k==='rocket'&&(c.bonus||0)<4&&S.hand.length>2)return false;if(k==='coco'&&(c.bonus||0)<2&&S.hand.length>3)return false;return true}
 /* ===== Smarter bot (Dec 21): tries every legal move on a copy of the battle (cards with each target, Specials, switches, EX),
    scores the result, and plays the best one; a move is also scored as "then use EX" when the EX would still be affordable. */
-const botSnap=()=>JSON.stringify(B,(k,v)=>k==='hist'||k==='fxs'?undefined:v instanceof Set?{__set:[...v]}:v);
-const botLoad=s=>{B=JSON.parse(s,(k,v)=>v&&v.__set?new Set(v.__set):v)};
+/* plain copy of the battle, about 7x faster than going through JSON (no history in it) */
+const bCopy=v=>{if(v===null||typeof v!=='object')return v;if(Array.isArray(v)){const n=v.length,a=new Array(n);for(let i=0;i<n;i++)a[i]=bCopy(v[i]);return a}if(v instanceof Set)return new Set(v);const q={};for(const k in v)if(k!=='hist'&&k!=='fxs')q[k]=bCopy(v[k]);return q};
 function botScore(si){const S=B.sides[si],O=B.sides[1-si];const L=X=>X.units.filter(u=>!u.sup);
  const val=X=>L(X).reduce((a,u)=>a+Math.min(u.hp,u.max*1.6)+(u.sh||0)*.8+pw(u)*1.3+(u.eq||[]).length*1.5-(u.flm||0)*.6-(u.chill||0)*.4+(u.lrH?18:0),0)+L(X).length*14;   /* a released Hina is worth more than her numbers */
  let sc=val(S)-val(O)*1.2;if(!L(O).length)sc+=5000;if(!L(S).length)sc-=5000;const of=O.units[0];if(of)sc-=Math.min(of.hp,30)*.15;
  return sc+S.cost*.45+S.hand.length*.7}
-function botTry(si,fn,ex){const live=B,fxn=FX.length,dn=DEAD.length,pf=window.__FAST,pc=CUR,ps=SEL,pt=TGT;let sc=-1e9;BOTSIM=true;window.__FAST=1;botLoad(botSnap());   /* play on a copy; the real battle object is put back untouched */
+function botTry(si,fn,ex){const live=B,fxn=FX.length,dn=DEAD.length,pf=window.__FAST,pc=CUR,ps=SEL,pt=TGT;let sc=-1e9;BOTSIM=true;window.__FAST=1;B=bCopy(B);   /* play on a copy; the real battle object is put back untouched */
  try{const S=B.sides[si];if(fn(S)!==false){sc=botScore(si);if(ex){const u=S.units[0];if(u&&!S.noEx&&!(u.bld>0)&&exCost(S,u)<=S.cost){const d=uDef(u);if(!(d.lock&&d.lock(S,u)&&!u.lrH)){const t=botTgts(S,d.tg)[0];S.cost-=exCost(S,u);runEx(S,u,t);exUsed(S,u,false);sc=Math.max(sc,botScore(si))}}}}}
  catch(e){sc=-1e9}finally{B=live;FX.length=fxn;DEAD.length=dn;window.__FAST=pf;CUR=pc;SEL=ps;TGT=pt;BOTSIM=false}return sc}
 function botTgts(S,need){if(!need)return[undefined];if(need==='special')return S.specials.slice(0,2);const O=foe(S);
@@ -2394,8 +2395,73 @@ function botChoose(si){const S=B.sides[si];const nz=()=>(Math.random()-.5)*BOT_N
   let bt=null,bv=-1e9;botTgts(S,d.tg).forEach(t=>{const r=t===undefined?null:uRef(t);const v=botTry(si,X=>{const uu=X.units[0];X.cost-=exCost(X,uu);runEx(X,uu,uGet(r));exUsed(X,uu,false)},false)+nz();if(v>bv){bv=v;bt=r}});
   if(bv>botTry(si,()=>{},false))best={v:bv,a:{t:'ex',r:bt}}}}}
  return best.a}
-async function botPhase(){const si=B.act;if(!B.sides[si]||!B.sides[si].bot||B.over)return;B.busy=true;render();await phaseIntro(B.sides[si],B.sides[si].ph);await sleep(D(500));
- for(let g=0;g<60;g++){if(B.over||B.act!==si)return;const S=B.sides[si];const a=botChoose(si);
+/* ===== Bot levels (Dec 26, Lily). S.lv = 'silly' | 'regular' | 'expert'; no level = regular (botChoose above).
+   Silly: plays random cards from its hand at random targets, forgets skills, never looks ahead.
+   Experienced: plans the whole phase (beam search over cards, Specials, switches), then lets the other side answer with its best front EX
+   on the copy and keeps the plan that leaves it best off. It never peeks: the deck is shuffled in the copy, and only the board is used. */
+const BOT_LV=[['silly','Silly','Plays cards at random and forgets its skills'],['regular','Regular','Plays sensibly, makes some mistakes'],['expert','Experienced','Plans its whole turn and expects your answer']];
+const botLvN=k=>(BOT_LV.find(x=>x[0]===k)||BOT_LV[1])[1];
+function botExOk(S){const u=S.units[0];if(!u||S.noEx||u.bld>0||exCost(S,u)>S.cost)return false;const d=uDef(u);return!(d.lock&&d.lock(S,u)&&!u.lrH)}
+function botSilly(si){const S=B.sides[si],L=[],rf=t=>t===undefined?null:uRef(t);
+ S.hand.forEach((c,i)=>{if(cc(S,c)>S.cost||cardBlock(S,c))return;const d=CD[c.k],T=botTgts(S,d.t==='equip'?'ally':d.tg);if(T.length)L.push({t:'card',i,r:rf(pick(T))})});
+ if(L.length&&Math.random()<.85)return pick(L);
+ const P=S.specials.map((sp,k)=>({sp,k})).filter(({sp})=>{const d=UN[sp.id];return!(sp.cd>0||d.c>S.cost||(d.ready&&!d.ready(sp)))&&botTgts(S,d.tg).length});
+ if(P.length&&Math.random()<.4){const x=pick(P);return{t:'sp',k:x.k,r:rf(pick(botTgts(S,UN[x.sp.id].tg)))}}
+ if(S.cost>=1&&S.units.length>1&&!B.standoff&&Math.random()<.15){const i=1+rnd(S.units.length-1);if(!swLocked(S,i))return{t:'swap',i}}
+ if(botExOk(S)&&Math.random()<.6){const T=botTgts(S,uDef(S.units[0]).tg);return{t:'ex',r:T.length?rf(pick(T)):null}}
+ return{t:'end'}}
+/* --- Experienced --- moves name cards and characters by id, so a plan can be replayed when chance goes another way */
+const uId=id=>id==null?undefined:[...B.sides[0].units,...B.sides[1].units,...B.sides[0].specials,...B.sides[1].specials].find(u=>u.uid===id);
+function xpMoves(si){const S=B.sides[si],M=[],seen=new Set();
+ S.hand.forEach(c=>{if(cc(S,c)>S.cost||cardBlock(S,c))return;const q=c.k+'|'+cc(S,c)+'|'+(c.bonus||0);if(seen.has(q))return;seen.add(q);const d=CD[c.k];botTgts(S,d.t==='equip'?'ally':d.tg).forEach(t=>M.push({t:'card',id:c.id,u:t&&t.uid}))});
+ S.specials.forEach(sp=>{const d=UN[sp.id];if(sp.cd>0||d.c>S.cost||(d.ready&&!d.ready(sp)))return;botTgts(S,d.tg).forEach(t=>M.push({t:'sp',id:sp.uid,u:t&&t.uid}))});
+ if(S.cost>=1&&!(B.standoff&&!(S.units[0]&&S.units[0].lrH)))S.units.forEach((u,i)=>{if(i>0&&!swLocked(S,i))M.push({t:'swap',id:u.uid})});return M}
+function xpEx(X,u,t){X.cost-=exCost(X,u);runEx(X,u,t);exUsed(X,u,false)}
+function xpDo(si,m){const S=B.sides[si];if(m.t==='card'){const i=S.hand.findIndex(c=>c.id===m.id);if(i<0||cc(S,S.hand[i])>S.cost)return false;const t=uId(m.u);if(m.u!=null&&!t)return false;playCardNow(i,t)}
+ else if(m.t==='sp'){const s=S.specials.find(x=>x.uid===m.id),d=s&&UN[s.id];if(!s||d.c>S.cost)return false;const t=uId(m.u);if(m.u!=null&&!t)return false;S.cost-=d.c;const pc=CUR;CUR={S,id:s.id};try{d.exf(S,s,t)}finally{CUR=pc}s.cd=d.cd;emit(S,'afterSp',s);exUsed(S,s,true)}
+ else if(m.t==='swap'){const i=S.units.findIndex(u=>u.uid===m.id);if(i<1||S.cost<1)return false;S.cost-=1;if(swFree(S,i))S.cost+=1;swapIdx(S,i)}
+ else if(m.t==='ex'){const u=S.units[0];if(!botExOk(S))return false;const t=uId(m.u);xpEx(S,u,t);if(u.keepPh||u.lrH){u.keepPh=0;return true}m.done=1}
+ return true}
+function xpVal(si){const S=B.sides[si],O=B.sides[1-si],L=X=>X.units.filter(u=>!u.sup),a=L(S),b=L(O);
+ const v=X=>L(X).reduce((q,u)=>q+XP.un+Math.min(u.hp,u.max*1.7,30)*XP.hp+Math.min(u.sh||0,14)*.7+pw(u)*(X.units[0]===u?XP.pf:XP.pb)+(u.eq||[]).reduce((n,e)=>n+.6*e.dur,0)-(u.flm||0)*.7-(u.chill||0)*.5-(u.bld>0?4:0)+(u.lrH?16:0),0)+X.units.filter(u=>u.sup).length*3+X.specials.reduce((q,s)=>q+(s.pow||0)*.6-s.cd*.5,0);
+ return v(S)-v(O)*XP.foe+(b.length?0:4000)-(a.length?0:4000)+Math.min(S.hand.length,8)*XP.hand}
+/* the phase is over: the other side takes its turn as well as its board allows; the worst answer counts most */
+function xpReply(si,keep){const S=B.sides[si],O=B.sides[1-si];if(!keep)endPhaseCleanup(S);const lose=X=>!X.units.some(u=>!u.sup);
+ if(lose(O)||lose(S))return xpVal(si);const pa=B.act;B.act=1-si;startPhase(O);const v0=xpVal(si);if(lose(O)){B.act=pa;return v0}let w=v0;const s=bCopy(B),n=O.human?O.units.length:1;
+ for(let i=0;i<n;i++){if(i){B=bCopy(s);const X=B.sides[1-si];if(X.cost<1||B.standoff||swLocked(X,i))continue;X.cost-=1;swapIdx(X,i)}
+  const X=B.sides[1-si],u=X.units[0];if(!botExOk(X))continue;const t=botTgts(X,uDef(u).tg).filter(q=>q)[0];xpEx(X,u,t);if(!X.human){X.specials.forEach(q=>{const d=UN[q.id];if(q.cd<=0&&(!d.ready||d.ready(q)))d.exf(X,q)});endPhaseCleanup(X)}w=Math.min(w,xpVal(si))}
+ B.act=pa;return v0*(1-XP.rep)+w*XP.rep}
+/* the search itself; it yields only where the next line puts its own copy on the table, so the real battle can be back in place in between */
+function* xpSearch(si,root){let out=null;
+ const W=XP.w,DEP=XP.d,fin=[];let bud=XP.n;
+ const start=()=>{B=bCopy(root);shuffle(B.sides[si].deck);shuffle(B.sides[1-si].deck)};
+ const ends=(s,path)=>{B=bCopy(s);const S=B.sides[si],o=[{t:'end'}];if(botExOk(S))botTgts(S,uDef(S.units[0]).tg).forEach(t=>o.push({t:'ex',u:t&&t.uid}));
+  let best=-1e9;o.forEach((m,k)=>{if(k)B=bCopy(s);if(m.t==='ex'&&xpDo(si,m)===false)return;bud--;const v=xpReply(si);fin.push({v,path:[...path,m]});best=Math.max(best,v)});return best};
+ start();let beam=[{s:bCopy(B),path:[]}];ends(beam[0].s,[]);
+  for(let d=0;d<DEP&&beam.length&&bud>0;d++){const nx=[];
+   for(const b of beam){yield;B=b.s;const M=xpMoves(si);for(const m of M){if(bud--<0)break;yield;try{B=bCopy(b.s);if(xpDo(si,m)===false)continue;const s=bCopy(B);let v=xpVal(si)+B.sides[si].cost*.8;
+     if(botExOk(B.sides[si])){const S=B.sides[si];const t=botTgts(S,uDef(S.units[0]).tg).filter(q=>q)[0];xpEx(S,S.units[0],t);v=Math.max(v,xpVal(si))}nx.push({s,path:[...b.path,m],v})}catch(e){}}}
+   nx.sort((a,b)=>b.v-a.v);const got=[];for(const x of nx){if(got.some(y=>Math.abs(y.v-x.v)<.001))continue;got.push(x);if(got.length>=W)break}
+   for(const x of got){yield;try{ends(x.s,x.path)}catch(e){}}beam=got}
+  /* the best few plans again with other luck, so a lucky draw or hit in the search doesn't decide it */
+  fin.sort((a,b)=>b.v-a.v);const top=[],f1=new Set();for(const f of fin){const k=JSON.stringify(f.path[0]);if((f1.has(k)&&top.length>1)||top.length>=XP.top)continue;f1.add(k);top.push(f)}
+  let bv=-1e9;for(const f of top){let q=f.v*.5,n=.5;for(let i=0;i<XP.re;i++){yield;try{start();for(const m of f.path){delete m.done;xpDo(si,m)}q+=xpReply(si);n++}catch(e){}}const v=q/n;if(v>bv){bv=v;out=f.path[0]}}
+ return out}
+/* run the search for up to ms milliseconds with the simulation flags on, then put everything back */
+function xpSlice(g,ms){const live=B,fxn=FX.length,dn=DEAD.length,pf=window.__FAST,pc=CUR,ps=SEL,pt=TGT,t0=performance.now();BOTSIM=true;window.__FAST=1;let q;
+ try{do q=g.next();while(!q.done&&performance.now()-t0<ms)}catch(e){q={done:true,value:null}}finally{B=live;FX.length=fxn;DEAD.length=dn;window.__FAST=pf;CUR=pc;SEL=ps;TGT=pt;BOTSIM=false}return q}
+function xpAct(si,out){if(!out)return botChoose(si);const S=B.sides[si],t=uId(out.u),rf=t?uRef(t):null;
+ if(out.t==='card')return{t:'card',i:S.hand.findIndex(c=>c.id===out.id),r:rf};if(out.t==='sp')return{t:'sp',k:S.specials.findIndex(x=>x.uid===out.id),r:rf};if(out.t==='swap')return{t:'swap',i:S.units.findIndex(u=>u.uid===out.id)};return{t:out.t,r:rf}}
+/* w plans kept per step, d steps, n simulations at most, top plans tried again re times; the rest are the weights of xpVal. Tuned with tools/run_sim.py */
+const botExpert=si=>xpAct(si,xpSlice(xpSearch(si,bCopy(B)),1e9).value);
+/* in the game: 10 ms of thinking per frame, so nothing freezes on slow phones */
+async function botExpertA(si){const g=xpSearch(si,bCopy(B));for(;;){const q=xpSlice(g,10);if(q.done)return B&&B.sides[si]?xpAct(si,q.value):{t:'end'};await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));if(!B||B.over||B.act!==si)return{t:'end'}}}
+const XP={w:6,d:7,n:750,top:7,re:5,rep:.75,hp:1.1,pf:1.8,pb:1.35,foe:1.2,un:15,hand:.9};
+/* opening hand: the Experienced bot redraws when it could hardly play anything */
+function botMull(S){if(S.lv!=='expert'||!S.mull||S.ph!==1)return;if(S.hand.filter(c=>cc(S,c)<=3).length>=2)return;const n=S.hand.length;S.deck.push(...S.hand);S.hand=[];shuffle(S.deck);draw(S,n);S.mull=false;log('Redrew the hand.')}
+const botPlan=si=>{const lv=B.sides[si].lv;return lv==='silly'?botSilly(si):lv==='expert'?botExpert(si):botChoose(si)};
+async function botPhase(){const si=B.act;if(!B.sides[si]||!B.sides[si].bot||B.over)return;B.busy=true;render();botMull(B.sides[si]);await phaseIntro(B.sides[si],B.sides[si].ph);await sleep(D(500));
+ for(let g=0;g<60;g++){if(B.over||B.act!==si)return;const S=B.sides[si];const a=S.lv==='expert'&&!window.__FAST?await botExpertA(si):botPlan(si);if(!B||B.over||B.act!==si)return;
   if(a.t==='card'){const c=S.hand[a.i];if(!c)break;B.busy=true;if(isLR(c.k))await lrPre(S,c.k);playCardNow(a.i,uGet(a.r));if(afterAction()){B.busy=false;return}await sleep(D(700));continue}
   if(a.t==='sp'){B.busy=false;const sp=S.specials[a.k];if(!sp)break;await useSp(sp.uid,uGet(a.r));await sleep(D(450));continue}
   if(a.t==='swap'){S.cost-=1;if(swFree(S,a.i))S.cost+=1;S.mull=false;log(`${UN[S.units[a.i].id].s||UN[S.units[a.i].id].n} moves to the front.`);swapIdx(S,a.i);if(afterAction()){B.busy=false;return}await sleep(D(550));continue}
@@ -2654,12 +2720,12 @@ function renderSbx(){const S=SB||sbInit(),me=S.me,en=S.en;const mini=t=>`<div cl
   <div class="sbp" style="left:600px;width:580px"><h3>Enemy side</h3>
    <div class="seg"><button class="${en.kind==='enc'?'on':''}" data-act="sbkind" data-arg="enc">Encounter</button><button class="${en.kind==='team'?'on':''}" data-act="sbkind" data-arg="team">Custom team</button></div>
    ${en.kind==='enc'?`<div class="sbel" data-sk="sbel">${encL}</div>`:`${mini(en.team)}<div class="sbn">${en.team.cards.length} cards</div><button class="dkb2" data-act="sbedit" data-arg="1"><span>${ico('cards')}Edit enemy team and deck</span></button>`}
-   <h3 style="margin-top:14px">Controlled by</h3><div class="seg"><button class="${S.ctrl!=='you'?'on':''}" data-act="sbctrl" data-arg="ai">AI</button><button class="${S.ctrl==='you'?'on':''}" data-act="sbctrl" data-arg="you">You (play both sides)</button></div></div></div>`}
+   <h3 style="margin-top:14px">Controlled by</h3><div class="seg"><button class="${S.ctrl!=='you'?'on':''}" data-act="sbctrl" data-arg="ai">AI</button><button class="${S.ctrl==='you'?'on':''}" data-act="sbctrl" data-arg="you">You (play both sides)</button></div>${en.kind==='team'&&S.ctrl!=='you'?`<h3 style="margin-top:14px">AI level</h3><div class="seg">${BOT_LV.map(([k,n,x])=>`<button class="${(S.lv||'regular')===k?'on':''}" data-act="sblv" data-arg="${k}" title="${x}">${n}</button>`).join('')}</div>`:''}</div></div>`}
 function sbStart(){const S=SB||sbInit();const me=S.me,en=S.en;if(!me.st.length)return toast('Add a striker to your side');saveMeta();closeModal();OV=null;MC=null;DV=null;DK=null;
  const you=en.kind==='team'||S.ctrl==='you';const teamAI=en.kind==='team'&&S.ctrl!=='you';
  if(!you){const x=SBENC[en.i];RUN={sb:true,st:me.st.map(id=>({id,hp:UN[id].hp,max:UN[id].hp})),sp:[...me.sp],deck:[...me.cards],fl:x.r,node:1,path:[],pam:0,perkOn:false,fight:{type:x.t,enc:x.e}};RUN.pre=JSON.stringify(RUN.st);beginRunBattle();return}
  RUN=null;const a=mkSide('You',true,me.st.map(i=>mkU(i)),me.sp,me.cards);let b;
- if(en.kind==='team'){b=mkSide(teamAI?'Enemy (AI)':'Enemy',true,en.team.st.map(i=>mkU(i)),en.team.sp,en.team.cards);if(teamAI)b.bot=true}
+ if(en.kind==='team'){b=mkSide(teamAI?'Enemy (AI)':'Enemy',true,en.team.st.map(i=>mkU(i)),en.team.sp,en.team.cards);if(teamAI){b.bot=true;b.lv=S.lv||'regular'}}
  else{const e=SBENC[en.i].e;b=mkSide(e.n,true,e.u.map(x=>{if(typeof x==='string')return mkU(x);const u=mkU(x.id,{hp:x.hp,max:x.hp});if(x.p!=null)u.pow=x.p;return u}),e.sp||[],[],{fx:e.fx,slots:e.slots||4})}
  B={sides:[]};startBattle('duel',a,b,{sb:1});PASS=false;render()}
 
@@ -2744,22 +2810,28 @@ const DUEL_ROSTER=['ichika','hasumi','nagisa','mika','seia','azusa','hanako','ts
 /* bans: 1 each per 8 characters in the roster, at least 1, at most 3; P1, P2, P1, P2 ... on one shared screen */
 /* bans per player: 1 per 16 characters (min 1, max 3); both players get the same, so the total is always even */
 const banN=()=>Math.min(3,Math.max(1,Math.floor(DUEL_ROSTER.length/16)));
-function duelSetup(cpu){DUEL={st:'ban',nb:banN(),bans:[[],[]],sel:null,ok:[false,false],p:[null,null],cpu:!!cpu};DK=null;SCREEN='duel';render();cpuBan()}
+function duelSetup(cpu,lv){DUEL={lv:lv||'regular',st:'ban',nb:banN(),bans:[[],[]],sel:null,ok:[false,false],p:[null,null],cpu:!!cpu};DK=null;SCREEN='duel';render();cpuBan()}
 /* vs Computer: it bans at random, confirms with you, and builds a random legal team + deck (75%) or takes one of your saved decks that the bans allow (25%) */
-function cpuBan(){if(!DUEL||!DUEL.cpu)return;setTimeout(()=>{if(!DUEL||SCREEN!=='duel')return;const t=banTurn();if(t===1){const ok=DUEL_ROSTER.filter(id=>!DUEL.bans.some(b=>b.includes(id)));DUEL.bans[1].push(ok[Math.floor(Math.random()*ok.length)]);DUEL.ok=[false,true];render();cpuBan()}else if(t<0&&!DUEL.ok[1]){DUEL.ok[1]=true;render()}},D(700))}
-function cpuDeck(){const isB=id=>DUEL.bans.some(b=>b.includes(id));const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function cpuBan(){if(!DUEL||!DUEL.cpu)return;setTimeout(()=>{if(!DUEL||SCREEN!=='duel')return;const t=banTurn();if(t===1){const ok=DUEL_ROSTER.filter(id=>!DUEL.bans.some(b=>b.includes(id)));if(DUEL.lv==='expert')ok.sort((a,b)=>xpU(b)-xpU(a)).splice(6);DUEL.bans[1].push(ok[Math.floor(Math.random()*ok.length)]);DUEL.ok=[false,true];render();cpuBan()}else if(t<0&&!DUEL.ok[1]){DUEL.ok[1]=true;render()}},D(700))}
+/* the Experienced bot knows which characters and cards win most (tools/run_sim.py, 40,000 Regular duels, Dec 26): it builds 10 legal teams and
+   takes the best one, and looks at two cards for every slot */
+const XP_U={kotone:63,malkuth:62,serika_sw:61,hina:59,ohr:59,iori:57,mashiro:56,atsuko_sw:56,tsurugi:54,shiroko_sw:53,mika:52,sayuri:52,ayane_sw:52,yukari_sw:51,hanako:51,hasumi:51,nanami:51,nonomi_sw:50,hifumi:50,renge_sw:50,azusa:49,saori_sw:49,izuna:49,kokoro:48,ichika:48,hiyori_sw:47,nagusa_sw:47,koharu:46,hoshino_sw:46,ein:46,sof:46,misaki_sw:45,kisaki_sw:42,ui_sw:41,kikyou_sw:41,seia:40,shizuko:40,nagisa:40};
+const XP_C={lastresort:60,mermaid:58,tube:57,steel:54,dive:54,endless:54,culture:53,aim:53,ramen:53,radio:53,castle:52,salvage:52,life:52,limit:52,treasure:52,heist:52,tiger:51,watch:51,lwg:51,confine:51,armband:51,minifan:51,dart:51,imp:51,lunch:51,sling:51,coco:51,cheer:51,cold:51,wish:51,laser:51,icebox:51,stroll:49,moto:49,leisure:49,tea:49,vanitas:49,emerg:49,momo:49,standoff:49,beach:49,subj:49,train:49,body:49,breakoff:49,yoga:49,pbeach:49,heated:49,squad:49,wide:48,crus:48,sweets:48,calc:47,sales:47,hundred:47,omikuji:46,slippers:44,uv:44,diva:44,bag:43,teapot:43,story:43,overdue:41,closed:41};
+const xpU=id=>XP_U[id]??50,xpC=k=>XP_C[baseK(k)]??50;
+function cpuDeck(){if(DUEL.lv!=='expert')return cpuDeck1();let b=null,bv=-1e9;for(let i=0;i<10;i++){const e=cpuDeck1(true),v=[...e.st,...e.sp].reduce((a,id)=>a+xpU(id),0);if(v>bv){bv=v;b=e}}return b}
+function cpuDeck1(xp){const isB=id=>DUEL.bans.some(b=>b.includes(id));const rnd=a=>a[Math.floor(Math.random()*a.length)];
  const saved=decks().filter(d=>d.st&&d.st.length&&![...d.st,...d.sp].some(isB)&&d.cards.length>=DK_MIN&&d.cards.length<=DK_MAX&&d.cards.every(k=>CD[k]&&k!=='revert'&&cardOk(k,edTags(d))));
- if(saved.length&&Math.random()<.25){   /* Dec 21: builds its own 75% of the time */
+ if(!xp&&saved.length&&Math.random()<.25){   /* Dec 21: builds its own 75% of the time */
  const d=rnd(saved);return{st:[...d.st],sp:[...d.sp],cards:[...d.cards],name:d.name}}
  const pool=a=>a.filter(id=>!isB(id)).sort(()=>Math.random()-.5);const st=pool(DUEL_ROSTER.filter(i=>!UN[i].sp)).slice(0,4),sp=pool(DUEL_ROSTER.filter(i=>UN[i].sp)).slice(0,2);
  const tg=edTags({st,sp});const ks=Object.keys(CD).filter(k=>CD[k].t!=='supply'&&k!=='revert'&&k!=='rapid'&&cardOk(k,tg));const cards=[],n={};let g=0;
- while(cards.length<DK_MAX&&g++<2000){const k=rnd(ks);if((n[k]||0)>=3)continue;n[k]=(n[k]||0)+1;cards.push(k)}return{st,sp,cards}}
+ while(cards.length<DK_MAX&&g++<2000){let k=rnd(ks);if(xp){const q=rnd(ks);if(xpC(q)>xpC(k))k=q}if((n[k]||0)>=3)continue;n[k]=(n[k]||0)+1;cards.push(k)}return{st,sp,cards}}
 const banTurn=()=>{if(!DUEL)return-1;const n=DUEL.bans[0].length+DUEL.bans[1].length;return n>=DUEL.nb*2?-1:n%2};
 const banned=id=>!!(DUEL&&DK&&DK.ctx==='duel'&&DUEL.bans.some(b=>b.includes(id)));
 /* after the bans: Player 1 builds (or loads a saved deck and tailors it), then Player 2 */
 function duelBuild(pl){DUEL.st='build';SCREEN='deckedit';DK={ctx:'duel',pl,gate:true,ed:newEd(null),tab:'st',ft:'all'};render()}
 function duelStart(){{const D=META.duel=META.duel||{};D.played=(D.played||0)+1;D.bans=D.bans||{};D.picks=D.picks||{};DUEL.bans.flat().forEach(id=>D.bans[id]=(D.bans[id]||0)+1);DUEL.p.forEach(e=>[...e.st,...e.sp].forEach(id=>D.picks[id]=(D.picks[id]||0)+1))}DUEL.p.forEach(e=>[...e.st,...e.sp].forEach(id=>{META.col['u:'+id]=1}));saveMeta();const mk=n=>{const e=DUEL.p[n];return mkSide(DUEL.cpu?(n?'Computer':'You'):'Player '+(n+1),true,e.st.map(i=>mkU(i)),e.sp,e.cards)};
- RUN=null;B={sides:[]};const a=mk(0),b=mk(1);if(DUEL.cpu)b.bot=true;DK=null;vsIntro(a,b,DUEL.cpu?'Computer':'P2',{me:'P1',sub:'Duel'}).then(()=>startBattle('duel',a,b))}
+ RUN=null;B={sides:[]};const a=mk(0),b=mk(1);if(DUEL.cpu){b.bot=true;b.lv=DUEL.lv}DK=null;vsIntro(a,b,DUEL.cpu?'Computer':'P2',{me:'P1',sub:DUEL.cpu?'Duel · '+botLvN(DUEL.lv):'Duel'}).then(()=>startBattle('duel',a,b))}
 
 /* ================= deck builder ================= */
 /* META.decks: [{id,name,st:[striker ids],sp:[special ids],cards:[card keys],at:created ms,used:times used in a duel}] */
@@ -3533,11 +3605,12 @@ const A={
  dldrawok:()=>duelFinish(-1),dldrawno:()=>{closeModal();toast('Draw declined.')},
  dlres:()=>{if(!B||B.mode!=='duel'||B.sb||B.over||!canAct())return;modal(`<div class="ttl">Resign?</div><p>${esc(me().name)} gives up and ${esc(foe(me()).name)} wins.</p><div class="row2">${bt('Resign','dlresok','','r')}${bt('Keep playing','close','','y')}</div>`)},
  dlresok:()=>{if(!B||B.over)return;duelFinish(1-B.sides.indexOf(me()))},
- duelcpu:()=>{closeModal();duelSetup(true)},duel2p:()=>{closeModal();duelSetup(false)},
+ duelcpu:()=>modal(`<div class="ttl">Choose the Computer</div><div class="dmode blv">${BOT_LV.map(([k,n,x])=>`<button data-act="duelgo" data-arg="${k}" class="${(META.botLv||'regular')===k?'last':''}"><b>${n}</b><small>${x}</small></button>`).join('')}</div>${bt('Back','duel','','y')}`),
+ duelgo:k=>{META.botLv=k;saveMeta();closeModal();duelSetup(true,k)},duel2p:()=>{closeModal();duelSetup(false)},
  rematch:()=>{closeModal();if(DUEL&&DUEL.p&&DUEL.p[0]&&DUEL.p[1])duelStart();else duelSetup()},
  sbopen:()=>{closeModal();sbInit();SCREEN='sbx';render()},sbsetup:()=>{closeModal();B=null;if(RUN&&RUN.sb)RUN=null;sbInit();SCREEN='sbx';render()},
  sbgo:()=>{closeModal();sbStart()},
- sbenc:i=>{SB.en.i=+i;saveMeta();render()},sbkind:k=>{SB.en.kind=k;saveMeta();render()},sbctrl:c=>{SB.ctrl=c;saveMeta();render()},
+ sbenc:i=>{SB.en.i=+i;saveMeta();render()},sbkind:k=>{SB.en.kind=k;saveMeta();render()},sbctrl:c=>{SB.ctrl=c;saveMeta();render()},sblv:k=>{SB.lv=k;saveMeta();render()},
  sbhand:()=>{SB.cheat.hand=!SB.cheat.hand;saveMeta();render();if(B&&B.sb&&SCREEN==='battle')sbTools()},
  sbcost:()=>{SB.cheat.cost=!SB.cheat.cost;saveMeta();render();if(B&&B.sb&&SCREEN==='battle')sbTools()},sbgod:()=>{SB.cheat.god=!SB.cheat.god;saveMeta();render();if(B&&B.sb&&SCREEN==='battle')sbTools()},
  sbedit:pl=>{pl=+pl;const t=pl?SB.en.team:SB.me;DUEL=null;DK={ctx:'sbx',pl,ed:{id:null,src:null,name:pl?'Sandbox enemy':'Sandbox side',st:[...t.st],sp:[...t.sp],cards:[...t.cards],cov:[],dirty:false},tab:'st',ft:'all'};SCREEN='deckedit';render()},
@@ -3868,7 +3941,7 @@ document.addEventListener('keydown',e=>{
  if(e.key===' '||e.code==='Space'){e.preventDefault();if(e.repeat)return;if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
   if(PASS)A.pass();else if(B.opening)A.ohStart();else if(B.pickFront){if(B.pfPick)A.pickfront(B.pfPick)}else A.primary();return}
  if(e.key==='Escape'&&(SEL||TGT))A.cancel()});
-window.__T={winScreen,vsIntro:(...a)=>vsIntro(...a),duelEnd,cardBlock,eng:{mkSide,mkU,startBattle,runEx,hit:(...a)=>hit(...a),heal:(...a)=>heal(...a),startPhase,endPhaseCleanup,useSp,playCardNow,summon,exCost,foe,uDef,stChips,useEx,endPhase,swapIdx,checkEnd,validTarget,cc,setTGT:v=>{TGT=v},setPASS:v=>{PASS=v},me:()=>me(),pw,hit,retreat,botPhase:()=>botPhase(),botChoose},get SCREEN(){return SCREEN},get DK(){return DK},get DUEL(){return DUEL},get OV(){return OV},rewardScreen,rewardOptsT:rewardOpts,pickW,eventScreen,restScreen,rewardOpts,mapInfo,genFloor,fixRun,A,ENC,beginRunBattle,setRun:r=>{RUN=r},get B(){return B},get RUN(){return RUN},UN,CD,render,storeArt,ART,SLOTS,PERKS,get META(){return META},openDV:(...a)=>openDV(...a),openMC:(...a)=>openMC(...a)};
+window.__T={winScreen,vsIntro:(...a)=>vsIntro(...a),duelEnd,cardBlock,eng:{mkSide,mkU,startBattle,runEx,hit:(...a)=>hit(...a),heal:(...a)=>heal(...a),startPhase,endPhaseCleanup,useSp,playCardNow,summon,exCost,foe,uDef,stChips,useEx,endPhase,swapIdx,checkEnd,validTarget,cc,setTGT:v=>{TGT=v},setPASS:v=>{PASS=v},me:()=>me(),pw,hit,retreat,botPhase:()=>botPhase(),botChoose,botPlan,XP},get SCREEN(){return SCREEN},get DK(){return DK},get DUEL(){return DUEL},get OV(){return OV},rewardScreen,rewardOptsT:rewardOpts,pickW,eventScreen,restScreen,rewardOpts,mapInfo,genFloor,fixRun,A,ENC,beginRunBattle,setRun:r=>{RUN=r},get B(){return B},get RUN(){return RUN},UN,CD,render,storeArt,ART,SLOTS,PERKS,get META(){return META},openDV:(...a)=>openDV(...a),openMC:(...a)=>openMC(...a)};
 render();
 idbOpen().then(idbLoad).then(()=>{render();if(META.pkRefund){const r=META.pkRefund;delete META.pkRefund;saveMeta();setTimeout(()=>toast(`Perk tree rebuilt: ${r} pamphlets refunded`),400)}});
 }
