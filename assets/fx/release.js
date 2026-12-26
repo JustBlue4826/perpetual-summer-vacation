@@ -1,9 +1,11 @@
 /* Hina's Limit Release (Dec 26 version, per Lily): a black and purple swirl is pulled INTO her card, then one faint shockwave
-   spreads from its centre and fades. No lightning, no smoke, no flash. The swirl is a small WebGL shader drawn at reduced size;
+   spreads from its centre and fades, with the big black and purple bolts (the ones from the first version) striking out over the board.
+   No small bolts around the card, no smoke, no white flash. The swirl is a small WebGL shader drawn at reduced size;
    the particles are comets that ride the same spiral. RELEASE.play(host, x, y, u) - host: element to draw in, x/y: centre in px,
    u: card height in px. Lasts RELEASE.MS. */
 window.RELEASE=(()=>{
-const MS=2150,PULL=980,WAVE=1040;   /* swirl 0..PULL, shockwave from WAVE */
+const MS=2500,PULL=980,WAVE=1040,STRIKE=[1040,1430,1820];   /* new bolts at these times: under 3 a second */
+/* swirl 0..PULL, shockwave from WAVE */
 const FS=`precision highp float;uniform vec2 r,c;uniform float u,t,w,o;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
@@ -37,10 +39,22 @@ function play(host,x,y,u){const W=innerWidth,H=innerHeight,dpr=Math.min(1.5,devi
  /* embers let go by the shockwave: slow, turning petals of light with a dark heart */
  const E=[];for(let i=0;i<30;i++){const a=R(0,6.283),v=R(.7,2.6);E.push({a,v,d:R(0,120),l:R(620,1050),z:R(.055,.12)*u,r:R(0,6.283),q:R(-3,3),c:COL[i%4],b:R(-.7,.7)})}
  const pos=(p,q)=>{const e=q*q*(1.6-.6*q),r=p.r*(1-e)+.06;return[Math.cos(p.a-Math.log(r/p.r)*p.s)*r*u+x,Math.sin(p.a-Math.log(r/p.r)*p.s)*r*u+y]};
+ /* one bolt: a kinked, tapering path with forks; black core, purple rim and glow */
+ const L=Math.hypot(W,H),Q=Math.min(W,H)/700;let bolts=[],last=-1;
+ function bolt(x,y,a,len,w,depth,out){const pts=[[x,y]],n=Math.max(5,Math.round(len/(28*Q)));
+  for(let i=1;i<=n;i++){const g=a+R(-.75,.75)*(i%3?1:.4),st=len/n*R(.6,1.4);x+=Math.cos(g)*st;y+=Math.sin(g)*st;pts.push([x,y])}
+  out.push({pts,w,j:pts.map(()=>R(.8,1.25)),white:Math.random()<.15});if(depth<2){const f=depth?1+(Math.random()<.5):2+Math.floor(R(0,3));for(let k=0;k<f;k++){const i=1+Math.floor(R(1,pts.length-2)),p=pts[i],q=pts[i+1]||p,ba=Math.atan2(q[1]-p[1],q[0]-p[0])+(Math.random()<.5?-1:1)*R(.4,1.1);
+   bolt(p[0],p[1],ba,len*R(.18,.42)*(1-i/pts.length*.5),w*R(.35,.6)*(1-i/pts.length*.6),depth+1,out)}}return out}
+ function shape(b,scale){const P=b.pts,n=P.length,l=[],m=[];for(let i=0;i<n;i++){const a=P[Math.max(0,i-1)],c=P[Math.min(n-1,i+1)];let nx=-(c[1]-a[1]),ny=c[0]-a[0];const d=Math.hypot(nx,ny)||1,t=i/(n-1),w=(b.w*Math.pow(1-t,.8)+.6)*scale*(i&&i<n-1?b.j[i]:1)/d;l.push([P[i][0]+nx*w,P[i][1]+ny*w]);m.push([P[i][0]-nx*w,P[i][1]-ny*w])}
+  g.beginPath();g.moveTo(l[0][0],l[0][1]);l.forEach(p=>g.lineTo(p[0],p[1]));for(let i=n-1;i>=0;i--)g.lineTo(m[i][0],m[i][1]);g.closePath()}
+ function strike(){bolts=[];const m=Math.round(R(9,13));for(let i=0;i<m;i++){const a=i/m*Math.PI*2+R(-.25,.25);bolt(x+Math.cos(a)*10,y+Math.sin(a)*10,a,L*R(.3,.62),R(5,11)*Q,0,bolts)}}
+ function drawBolts(al){g.globalCompositeOperation='source-over';g.lineJoin='round';bolts.forEach(b=>{shape(b,1.6);g.globalAlpha=al*.16;g.strokeStyle='#8a2bff';g.lineWidth=34*Q;g.stroke();g.globalAlpha=al*.3;g.lineWidth=17*Q;g.stroke();g.globalAlpha=al*.7;g.strokeStyle='#a862f5';g.lineWidth=6*Q;g.stroke();
+   g.globalAlpha=al;g.fillStyle='#cfa6f7';shape(b,1.75);g.fill();g.fillStyle=b.white?'#e6d8fb':'#0b0018';shape(b,b.white?.9:1.15);g.fill()})}
  const T0=performance.now();
  function draw(now){const t=now-T0;if(t>=MS||!host.isConnected){if(cv&&cv.parentNode)cv.remove();return}
-  if(G&&gl){const q=Math.min(1,t/PULL),w=(t-WAVE)/(MS-WAVE);G.uniform2f(U.r,cv.width,cv.height);G.uniform2f(U.c,x*k2,cv.height-y*k2);G.uniform1f(U.u,u*k2);G.uniform1f(U.t,q+Math.max(0,t-PULL)/900);G.uniform1f(U.w,Math.max(0,w));G.uniform1f(U.o,Math.min(1,t/200)*Math.max(0,1-Math.max(0,t-PULL+60)/190));G.drawArrays(G.TRIANGLES,0,3)}
-  g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';
+  if(G&&gl){const q=Math.min(1,t/PULL),w=(t-WAVE)/1110;G.uniform2f(U.r,cv.width,cv.height);G.uniform2f(U.c,x*k2,cv.height-y*k2);G.uniform1f(U.u,u*k2);G.uniform1f(U.t,q+Math.max(0,t-PULL)/900);G.uniform1f(U.w,w>=1?0:Math.max(0,w));G.uniform1f(U.o,Math.min(1,t/200)*Math.max(0,1-Math.max(0,t-PULL+60)/190));G.drawArrays(G.TRIANGLES,0,3)}
+  g.clearRect(0,0,W,H);{const h=STRIKE.filter(v=>v<=t).length-1;if(h!==last){last=h;strike()}const q=h<0?1e4:t-STRIKE[h],al=q<45?q/45:q<150?1:Math.max(0,1-(q-150)/(h===2?430:300));if(al>0)drawBolts(al*.92)}
+  g.globalCompositeOperation='lighter';
   for(const p of A){const q=(t-p.d)/p.l;if(q<=0||q>=1)continue;const al=Math.min(1,q*4)*Math.min(1,(1-q)*5)*.8,N=9,P=[];for(let i=0;i<=N;i++)P.push(pos(p,Math.max(0,q-i*.017)));
    const wd=p.w*(1-.45*q),l=[],m=[];for(let i=0;i<=N;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(N,i+1)];let nx=-(b[1]-a[1]),ny=b[0]-a[0];const d=Math.hypot(nx,ny)||1,f=wd*Math.pow(1-i/N,1.2)*(i?1:.5);l.push([P[i][0]+nx/d*f,P[i][1]+ny/d*f]);m.push([P[i][0]-nx/d*f,P[i][1]-ny/d*f])}
    const gr=g.createLinearGradient(P[0][0],P[0][1],P[N][0],P[N][1]);gr.addColorStop(0,'#e6d3ff');gr.addColorStop(.3,p.c);gr.addColorStop(1,p.c+'00');g.globalAlpha=al;g.fillStyle=gr;g.beginPath();g.moveTo(...l[0]);for(const v of l)g.lineTo(...v);for(let i=N;i>=0;i--)g.lineTo(...m[i]);g.closePath();g.fill();
