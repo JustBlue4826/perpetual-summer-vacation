@@ -1,7 +1,7 @@
 SCOPE OF THIS LICENSE
 
 The MIT License below covers only the original work in this repository:
-  - the source code (index.html, sw.js, assets/fx/fx.js, everything in tools/)
+  - the source code (index.html, sw.js, assets/fx/fx.js, assets/fx/fx_vivid.js, everything in tools/)
   - the original artwork made by the scripts in tools/blender and tools/art
     (everything in assets/bg, and assets/fx/atlas.webp)
 

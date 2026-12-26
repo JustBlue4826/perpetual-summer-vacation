@@ -16,6 +16,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/noto-sans-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/lobster-two-latin-700-italic.woff2">
 <script src="assets/manifest.js" onerror=""></script>
+<script>/* graphics setting: soft (default) or vivid */(function(){var g;try{g=localStorage.getItem("acnsv2_gfx")}catch(e){}document.documentElement.classList.toggle("soft",g!=="vivid")})()</script>
 <style>
 /* fonts are bundled (SIL Open Font License, see assets/fonts/OFL.txt), so they work offline */
 @font-face{font-family:'Noto Sans';font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/fonts/noto-sans-latin-wght-normal.woff2) format('woff2')}
@@ -1334,8 +1335,24 @@ html.zoomed #app,html.zoomed #app *{touch-action:manipulation!important}
 .eqp h4{margin:10px 0 8px;padding:0;height:29px;font:400 18px/29px 'Noto Sans';color:#fff;text-align:center;background:linear-gradient(115deg,#267f90 7%,#3197a8 7.3% 92.7%,#267f90 93%);clip-path:polygon(2% 0,100% 0,98% 100%,0 100%);position:relative}
 .eqp header{margin-bottom:21px}.eqp header::after{content:"";position:absolute;left:13px;right:13px;margin-top:11px;border-top:1.5px dashed rgba(220,240,240,.75)}
 .eqp>p{margin:0 0 20px}.eqp>p:first-of-type{color:#fff}.eqp strong,.eqp>p b{font-weight:500;color:#fff}.eqp .q{font-style:italic;color:#7fb1ba;margin:26px 0 0}
+/* ===== soft graphics (default): calmer light, matched to the original's brightness. html without .soft = the first, vivid look ===== */
+.soft #beach::after{content:"";position:absolute;inset:0;background:rgba(108,108,142,.14)}
+.soft .mart::after{content:"";position:absolute;inset:0;background:rgba(222,206,202,.36)}
+.soft .ghi.exg>*:first-child{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 9px var(--col,#ff5a7a))}
+.soft .ghi.eog>*:first-child{filter:drop-shadow(0 0 2px #fff3c0) drop-shadow(0 0 9px #f0933a)}
+.soft .healb i{box-shadow:inset 0 0 0 6px #58bb49,0 0 0 2px #b9e6aa}
+.soft .bpg{background:rgba(118,110,160,.5);border-radius:10px;box-shadow:0 0 0 9px rgba(118,110,160,.5)}
+.soft .ttl2 .tbg::after,.soft .rsbg::after{content:"";position:absolute;inset:0;background:rgba(108,108,142,.12)}
+.soft .bpg .slv{background:rgba(214,208,232,.42)}.soft .slv.nog .art,.soft .slv.nog .ph{opacity:.34}
+.soft .slv.nog::after{opacity:.35}
+@keyframes lrpkS{0%,100%{filter:none}35%{filter:brightness(1.12) sepia(.35) hue-rotate(290deg) saturate(1.8) drop-shadow(0 0 14px #f59ccf)}}
+@keyframes lrdkS{0%,100%{filter:none}35%{filter:brightness(.6) drop-shadow(0 0 14px #cfcfee)}}
+@keyframes lrredS{0%,100%{filter:none}35%{filter:brightness(.6) sepia(.7) saturate(4) hue-rotate(-35deg) drop-shadow(0 0 14px #d8323a)}}
+.soft .bu.lrf-pink{animation-name:lrpkS}.soft .bu.lrf-dk{animation-name:lrdkS}.soft .bu.lrf-red,.soft .bu.lrf-red .cf,.soft .bu.lrf-red>div:first-child{animation-name:lrredS}
+.soft .vc{animation-name:vcpS}
+@keyframes vcpS{0%{opacity:0;transform:scale(1.05)}60%{opacity:1}100%{opacity:1;transform:none}}
 </style>
-<script src="assets/fx/fx.js"></script>
+<script>/* soft effects by default; the first, brighter look is kept as "Vivid" */document.write('<script src="assets/fx/fx'+(document.documentElement.classList.contains('soft')?'':'_vivid')+'.js"><\/script>')</script>
 <script>
 {
 /* ================= helpers ================= */
@@ -1362,6 +1379,7 @@ setSp();
 const FXL=document.createElement('div');FXL.id='fxl';document.body.appendChild(FXL);
 let KV=1;   /* stage scale, set by fitStage (cheaper than reading the CSS variable every time) */
 const K=()=>KV;PFX.k=K;
+const SOFT=document.documentElement.classList.contains('soft');
 const HIDE=new Set();          /* hand card ids kept invisible while a flying copy animates */
 let DEAD=[];const DEADG={};    /* retreated units: ghost copies that play the knockout flip */
 const ctr=r=>({x:r.left+r.width/2,y:r.top+r.height/2});
@@ -2296,15 +2314,15 @@ function lrHinaFX(uid){if(window.__FAST)return;lrFlash(uid,'hina');setTimeout(()
    g.globalAlpha=al;g.fillStyle='#e2bcff';shape(b,1.75);g.fill();g.fillStyle=b.white?'#ffffff':'#0b0018';shape(b,b.white?.9:1.15);g.fill()});g.globalAlpha=1}
  function focus(al){g.save();g.globalAlpha=al;g.fillStyle='#b77bff';for(let i=0;i<70;i++){const a=R(0,Math.PI*2),r0=R(.32,.5)*L,w=R(.004,.012);g.beginPath();g.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);
    g.lineTo(cx+Math.cos(a-w)*L,cy+Math.sin(a-w)*L);g.lineTo(cx+Math.cos(a+w)*L,cy+Math.sin(a+w)*L);g.closePath();g.fill()}g.restore()}
- const HITS=[0,110,230,420,640,900,1200,1500],T0=performance.now();let last=-1;const bk=o.querySelector('.lrbk');
+ const HITS=SOFT?[60,760,1460]:[0,110,230,420,640,900,1200,1500],T0=performance.now();let last=-1;const bk=o.querySelector('.lrbk');
  function frame(now){const t=(now-T0)*(LR_FAST?2:1);if(t>2300){o.remove();app.style.transform='';const pc=document.getElementById('pfx');if(pc)pc.style.zIndex=59;return}
-  const h=HITS.filter(x=>x<=t).length-1;if(h!==last){last=h;newStrike();lrBurst(cx,cy,h)}
-  const since=t-HITS[h],life=h>=5?200:120,al=since<life?1:Math.max(0,1-(since-life)/90)*.55;
+  const h=HITS.filter(x=>x<=t).length-1;if(h!==last){last=h;newStrike();if(SOFT)strike.forEach(b=>b.white=false);lrBurst(cx,cy,h)}
+  const since=h<0?1e4:t-HITS[h],life=h>=5?200:120,al=SOFT?(since<90?since/90:Math.max(0,1-(since-90)/560))*.8:since<life?1:Math.max(0,1-(since-life)/90)*.55;
   g.clearRect(0,0,W,H);
-  if(t<55){bk.style.background='#f3e8ff';bk.style.opacity=1}else{bk.style.background='#07000d';bk.style.opacity=t<1300?.9:Math.max(0,.9*(1-(t-1300)/900))}
-  if(t>40&&t<1000&&since<life)focus(.25*(1-t/1000));
+  if(SOFT){bk.style.background='#0d0618';bk.style.opacity=.72*Math.min(1,t/260)*Math.min(1,Math.max(0,(2250-t)/900))}else if(t<55){bk.style.background='#f3e8ff';bk.style.opacity=1}else{bk.style.background='#07000d';bk.style.opacity=t<1300?.9:Math.max(0,.9*(1-(t-1300)/900))}
+  if(!SOFT&&t>40&&t<1000&&since<life)focus(.25*(1-t/1000));
   if(t<1900)drawBolts(t>1500?al*Math.max(0,1-(t-1500)/400):al);
-  app.style.transform=t<520?`translate(${R(-1,1)*7*(1-t/520)}px,${R(-1,1)*7*(1-t/520)}px)`:'';
+  app.style.transform=t<520&&!SOFT?`translate(${R(-1,1)*7*(1-t/520)}px,${R(-1,1)*7*(1-t/520)}px)`:'';
   requestAnimationFrame(frame)}
  requestAnimationFrame(frame)},40)}
 function endPhaseCleanup(S){
@@ -3599,8 +3617,8 @@ const A={
   <div class="lst" style="margin:8px 0">${[['battle','Normal Battle','Win to pick up to 3 cards.'],['event','Event','A student may join your team.'],['rest','Rest','Recover HP, recall retreated students, or remove a card.'],['boss','Boss Battle','Stage 7. Clear it to reach the next round.']].map(([t,n,x])=>`<div class="li"><div class="mleg" style="position:static"><span><i class="${t}">${ico(MICON[t])}</i></span></div><div class="tx"><b>${n}</b><span class="note">${x}</span></div></div>`).join('')}</div>
   <p class="note">Pamphlets this run: ${RUN.pam}.</p>${bt('OK','close','','y')}`),
  perkpill:()=>toast(`Perks are ${RUN&&RUN.perkOn===false?'OFF':'ON'} for this run. Switch them in Perks before a new run.`),
- mapset:()=>modal(`<div class="ttl">Settings</div><div style="display:grid;gap:10px;margin-top:10px">${bt(`Battle speed: x${SPD}`,'spdm','','b')}${bt('How to play','help')}${bt('Card art','artgo')}${bt('Close','close','','y')}</div>`),
- spdm:()=>{A.spd();A.mapset()},
+ mapset:()=>modal(`<div class="ttl">Settings</div><div style="display:grid;gap:10px;margin-top:10px">${bt(`Battle speed: x${SPD}`,'spdm','','b')}${bt(`Graphics: ${SOFT?'Soft':'Vivid'}`,'gfx')}${bt('How to play','help')}${bt('Card art','artgo')}${bt('Close','close','','y')}</div>`),
+ gfx:()=>{try{localStorage.setItem('acnsv2_gfx',SOFT?'vivid':'soft')}catch(e){return toast('Settings can\'t be saved in this browser')}location.reload()},spdm:()=>{A.spd();A.mapset()},
  artgo:()=>{closeModal();MAPPAN=null;SCREEN='art';render()},
  mapretry:()=>modal(`<div class="ttl">Start over?</div><p>Your run goes back to Exploration Round 1 with only Ichika and the starter deck. Pamphlets from this run are lost.</p><div class="row2">${bt('Start over','newRunGo','','r')}${bt('Cancel','close')}</div>`),
  mapsettle:()=>modal(`<div class="ttl">Settle up?</div><p>End this run now and collect ${RUN.pam} Private Beach Pamphlet${RUN.pam===1?'':'s'} for Perks.</p><div class="row2">${bt('Settle up','settle','','y')}${bt('Keep exploring','close')}</div>`),
