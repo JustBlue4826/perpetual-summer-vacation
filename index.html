@@ -1623,7 +1623,12 @@ let MC=null,DV=null;   /* My Cards panel and the big card detail view (both draw
 let RUN=null,B=null,DUEL=null,SCREEN='title',UID=0,FX=[],SEL=null,TGT=null,PASS=false,META={pam:0,perks:{}};
 const foe=S=>B.sides[0]===S?B.sides[1]:B.sides[0];
 const backs=S=>S.units.slice(1);
-const pw=u=>Math.max(0,u.pow+u.powPh+(u.nxLive||0));
+/* +EX power counts half on these (Dec 27, Lily: every +1 went on all of their hits). i = which hit: an odd +1 lands on every 2nd hit, so it is exactly half.
+   Their own Limit Release power (lrA) and any -EX power count in full. */
+const HALF_EX={hina:1,ohr:1};
+const pw=(u,i=0)=>{const v=u.pow+u.powPh+(u.nxLive||0);if(HALF_EX[u.id]){const b=(UN[u.id].p||0)+(u.lrA||0),x=v-b;if(x>0)return b+Math.floor(x/2)+(x%2&&i%2===0?1:0)}return Math.max(0,v)};
+const pwRaw=u=>Math.max(0,u.pow+u.powPh+(u.nxLive||0));   /* the number itself, before halving (sandbox editor) */
+const pwT=u=>pw(u)===pw(u,1)?pw(u):pw(u,1)+'~'+pw(u);
 /* heals inside damage EX skills: base heal + 25% of the EX power gained above base */
 const hv=(u,b)=>Math.max(0,b+Math.trunc((pw(u)-((UN[u.id]&&UN[u.id].p)||0))*.25));
 const hT=(t,u)=>String(t).replace(/\{h(\d+)\}/g,(_,n)=>u?hv(u,+n):n);
@@ -1718,7 +1723,9 @@ function eqHook(S,u,ev,...a){const pe=EQNO;EQNO=!!u.lrH;try{eqHook0(S,u,ev,...a)
 function eqHook0(S,u,ev,...a){for(const e of [...u.eq]){const ed=CD[e.k];if(ed.on&&ed.on[ev]&&(()=>{let k=0;return hRun('sub',hOn()?hSide(u):-1,{c:e.k,cost:ed.c},()=>k=ed.on[ev](S,u,e,...a),{t:u.id},()=>k)})()){e.dur--;if(e.dur<=0){u.eq.splice(u.eq.indexOf(e),1);log(`${ed.n} broke.`)}}}}
 /* run a passive / equipment hook; if it did anything (an effect number or a log line), its owner gets the yellow swirl first */
 function psv(u,f){const f0=FX.length,l0=B?B.logN||0:0;const r=u?hRun('sub',hOn()?hSide(u):-1,{u:u.id},f,{},e=>(FX.length>f0||(B.logN||0)!==l0)&&!hKids(e).some(x=>x.k==='sub')):f();if(u&&(FX.length>f0||(B&&(B.logN||0)!==l0)))FX.splice(f0,0,{uid:u.uid,t:'',c:'psv'});return r}
-const swFree=(S,i)=>[S.units[i],S.units[0]].find(u=>u&&u.id==='azusa'&&!u.sup)||null;
+/* Azusa: her switches give the cost back, 2 times per phase (Dec 27; without the limit Azusa + Mika was an endless free loop). swPay = pay for a switch */
+const swFree=(S,i)=>[S.units[i],S.units[0]].find(u=>u&&u.id==='azusa'&&!u.sup&&(u.swN||0)<2)||null;
+const swPay=(S,i)=>{const a=swFree(S,i);S.cost-=1;if(a){S.cost+=1;a.swN=(a.swN||0)+1}return a};
 function emit(S,ev,...a){
  for(const u of [...S.units]){if(!S.units.includes(u))continue;const d=UN[u.id];if(d.on&&d.on[ev])psv(u,()=>d.on[ev](S,u,...a));if(S.units.includes(u))psv(u,()=>eqHook(S,u,ev,...a))}
  for(const s of S.specials){const d=UN[s.id];if(d.on&&d.on[ev])psv(s,()=>d.on[ev](S,s,...a))}
@@ -1761,7 +1768,7 @@ const UN={
   ps:"After another Tea Party Striker's EX Skill is activated: Increases Front ally Striker's EX Skill Power by 1. Immune to Flame. At the start of user's Phase: The front ally becomes immune to Flame for 1 turn and gains 1 shield if they have none.",
   on:{afterEx:(S,u,a)=>{if(a!==u&&has(a,'TeaParty')&&S.units[0])buff(S.units[0],1)},start:(S,u)=>{const f=S.units[0];if(!f)return;if(f!==u)f.fim=1;if(!(f.sh>0))shield(f,1)}}},
  azusa:{n:'Azusa (Swimsuit)',s:'Azusa',jp:'アズサ（水着）',hp:10,c:1,p:2,tags:['Trinity','MakeUpWork'],ex:'Deal {p} to the front enemy, then draw 1.',exf:(S,u)=>{hitFront(S,pw(u));draw(S,1)},
-  ps:'After another Make-Up Work student uses EX or SP: draw 1. Switching her to or from the front: recover 1 cost.',on:{afterEx:(S,u,a)=>{if(a!==u&&has(a,'MakeUpWork'))draw(S,1)},afterSp:(S,u,s)=>{if((UN[s.id].tags||[]).includes('MakeUpWork'))draw(S,1)}}},
+  ps:'After another Make-Up Work student uses EX or SP: draw 1. Switching her to or from the front: recover 1 cost (up to 2 times per phase).',on:{afterEx:(S,u,a)=>{if(a!==u&&has(a,'MakeUpWork'))draw(S,1)},afterSp:(S,u,s)=>{if((UN[s.id].tags||[]).includes('MakeUpWork'))draw(S,1)}}},
  hanako:{n:'Hanako (Swimsuit)',s:'Hanako',jp:'ハナコ（水着）',hp:11,c:3,p:4,tags:['Trinity','MakeUpWork'],ex:'Deal {p} to the front enemy.',exf:(S,u)=>hitFront(S,pw(u)),
   ps:"At the start of user's Phase: Reduces the Cost of 1 random card(s) by 1.",on:{start:(S,u)=>{const c=rndHand(S,c=>cc(S,c)>0);if(c)c.pm--}}},
  tsurugi:{n:'Tsurugi (Swimsuit)',s:'Tsurugi',jp:'ツルギ（水着）',hp:10,c:3,p:4,tags:['Trinity','Justice'],ex:'Deal {p} to the front enemy.',exf:(S,u)=>hitFront(S,pw(u)),
@@ -1772,8 +1779,8 @@ const UN={
   /* Dec 14: hit count depends on how many enemies there are (n+1 to n+3; also past 4 since Dec 27, not in the text on purpose); spread evenly (least-hit enemy first, ties random) */
   exf:(S,u)=>{const O=foe(S);const n=O.units.length;if(!n)return;const times=n+1+Math.floor(Math.random()*3)+(u.lrH?2:0),got=new Map();
    for(let i=0;i<times;i++){const L=O.units.filter(x=>x.hp>0);if(!L.length)break;const lo=Math.min(...L.map(x=>got.get(x.uid)||0));
-    const t=pick(L.filter(x=>(got.get(x.uid)||0)===lo));got.set(t.uid,(got.get(t.uid)||0)+1);hit(O,t,pw(u))}},
-  ps:'While in the front row, when an enemy is knocked out: deal 1 to all enemies.',on:{foeRetreat:(S,u)=>{if(S.units[0]===u&&!u.lrH)hitAll(S,1)}}},
+    const t=pick(L.filter(x=>(got.get(x.uid)||0)===lo));got.set(t.uid,(got.get(t.uid)||0)+1);hit(O,t,pw(u,i))}},
+  ps:'While in the front row, when an enemy is knocked out: deal 1 to all enemies. +EX power effectiveness is halved.',on:{foeRetreat:(S,u)=>{if(S.units[0]===u&&!u.lrH)hitAll(S,1)}}},
  tpnew:{n:'Inexperienced Tea Party Officer',s:'TP Officer',jp:'ティーパーティー新人',hp:7,c:2,p:3,tags:['Trinity','TeaParty'],ex:'Recover {p} HP for a random ally.',exf:(S,u)=>heal(pick(S.units.filter(x=>x.hp<x.max))||pick(S.units),pw(u)),
   ps:'After another ally uses EX: deal 1 to a random back-row enemy.',on:{afterEx:(S,u,a)=>{if(a===u)return;const O=foe(S);const t=pick(backs(O));if(t)hit(O,t,1)}}},
  tpvet:{n:'Veteran Tea Party Officer',s:'TP Veteran',jp:'ティーパーティー古参',hp:7,c:0,p:2,tags:['Trinity','TeaParty'],ex:'Switch with a random ally, then deal {p} fixed damage to the enemy with the most HP.',
@@ -1939,8 +1946,8 @@ const UN={
   ps:'At the end of her phase: allied Malkuth gains 1 shield.',on:{end:(S,u)=>S.units.filter(x=>x.id==='malkuth').forEach(x=>shield(x,1))}},
  sof:{n:'Sof',s:'Sof',jp:'ソフ',hp:8,c:3,p:3,ai:'front',tags:['Decagrammaton'],ex:'Deal {p} to the front enemy, then switch with a random ally.',exf:(S,u)=>{hitFront(S,pw(u));switchRandom(S,u)},
   ps:'At the start of her phase: if her HP is full, +1 EX power this phase.',on:{start:(S,u)=>{if(u.hp>=u.max){u.powPh++;fx(u,'+1 PWR','blk')}}}},
- ohr:{n:'Ohr',s:'Ohr',jp:'オウル',hp:9,c:2,p:1,ai:'back',tags:['Decagrammaton'],ex:'Deal {p} to every back-row enemy, then all allies gain 1 shield.',exf:(S,u)=>{hitBacks(S,pw(u));S.units.forEach(x=>shield(x,1))},
-  ps:'Battle start: all allies gain 2 shield.',on:{gameStart:S=>S.units.forEach(x=>shield(x,2))}},
+ ohr:{n:'Ohr',s:'Ohr',jp:'オウル',hp:9,c:2,p:1,ai:'back',tags:['Decagrammaton'],ex:'Deal {p} to every back-row enemy, then all allies gain 1 shield.',exf:(S,u)=>{const O=foe(S);shuffle([...backsT(O)]).forEach((t,i)=>hit(O,t,pw(u,i)));S.units.forEach(x=>shield(x,1))},
+  ps:'Battle start: all allies gain 2 shield. +EX power effectiveness is halved.',on:{gameStart:S=>S.units.forEach(x=>shield(x,2))}},
  /* enemy specials */
  spdsk:{n:'Delinquent Sukeban',tags:['Sukeban'],s:'Delinquent Sukeban',sp:1,cd:2,p:2,ex:'Deal {p} to the front enemy.',exf:(S,s)=>hitFront(S,s.pow),ps:'Wait and observe the battle.'},
  spturret:{n:'Water Gun Turret',s:'Water Gun Turret',sp:1,cd:3,p:1,ready:s=>s.reload,ex:'Hit the enemy with the most HP once per card in your hand. Needs a reload first.',
@@ -2255,7 +2262,7 @@ function startPhase(S){
  foe(S).tookPh=0;S.ph++;if(hOn())hAdd('ph',B.sides.indexOf(S),null,{n:S.ph});const hS=(n,f)=>hRun('stat',hOn()?B.sides.indexOf(S):-1,null,f,{n},()=>0);
  if(B.standoff&&B.sides.reduce((a,X)=>a+X.ph,0)-(B.soStart||0)>=20){B.standoff=0;B.soLock=null;log('The Standoff times out. Switching is allowed again.');toast('The Standoff is over')}
  S.units.forEach(u=>{if(u.lrH&&S.ph>=u.lrEnd&&u.lrN){const v=2*u.lrN;u.lrB=0;lrStat(u,v);if(hOn()){u.fxs=(u.fxs||[]).filter(q=>!['limit','lastresort'].includes(baseK(q.src.c||'')));for(const k of ['pow','hp'])hMark(u,{c:'lastresort'},k,v);u.fxs.forEach(q=>{if(q.src.c==='lastresort')q.n=u.lrN});hSettle(null)}u.lrC=1;u.lrEnd=99999;log('Limit Release wears off. Wrath of Hell takes over again.');return}
-  if(u.lrH&&S.ph>=u.lrEnd){u.lrH=0;u.lrA=0;u.lrB=0;B.ungodly=0;log(`${UN[u.id].s||UN[u.id].n}'s Limit Release wears off.`);fx(u,'RELEASE ENDS','blk')}});S.exDisc=0;S.beachUsed=0;S.dartUsed=0;S.noEx=0;S.units.forEach(u=>{u.powPh=0;u.freeEx=false});
+  if(u.lrH&&S.ph>=u.lrEnd){u.lrH=0;u.lrA=0;u.lrB=0;B.ungodly=0;log(`${UN[u.id].s||UN[u.id].n}'s Limit Release wears off.`);fx(u,'RELEASE ENDS','blk')}});S.exDisc=0;S.beachUsed=0;S.dartUsed=0;S.noEx=0;S.units.forEach(u=>{u.powPh=0;u.freeEx=false;u.swN=0});
  S.max=Math.min(10,2+S.ph);S.cost=S.max;
  if(foe(S).effects.includes('motiv')){S.cost=5;S.max=5}
  if(S.ph===1&&perk('cost')&&B.mode==='run'&&S===B.sides[0])S.cost++;
@@ -2406,7 +2413,7 @@ function botChoose(si){const S=B.sides[si];const nz=()=>(Math.random()-.5)*BOT_N
   botTgts(S,need).forEach(t=>{const r=t===undefined?null:uRef(t);const v=samp(X=>{X.hand[i]&&playCardNow(i,uGet(r))});if(v>best.v)best={v,a:{t:'card',i,r}}})});
  S.specials.forEach((sp,k)=>{const d=UN[sp.id];if(sp.cd>0||spCost(S,sp)>S.cost||(d.ready&&!d.ready(sp)))return;botTgts(S,d.tg).forEach(t=>{const r=t===undefined?null:uRef(t);
   const v=samp(X=>{const s2=X.specials[k];X.cost-=spCost(X,s2);d.exf(X,s2,uGet(r));s2.cd=d.cd;exUsed(X,s2,true)});if(v>best.v)best={v,a:{t:'sp',k,r}}})});
- if(S.cost>=1&&!(B.standoff&&!(S.units[0]&&S.units[0].lrH)))S.units.forEach((u,i)=>{if(i<1||swLocked(S,i))return;const v=samp(X=>{X.cost-=1;if(swFree(X,i))X.cost+=1;swapIdx(X,i)});if(v>best.v+.6)best={v,a:{t:'swap',i}}});
+ if(S.cost>=1&&!(B.standoff&&!(S.units[0]&&S.units[0].lrH)))S.units.forEach((u,i)=>{if(i<1||swLocked(S,i))return;const v=samp(X=>{swPay(X,i);swapIdx(X,i)});if(v>best.v+.6)best={v,a:{t:'swap',i}}});
  if(best.a.t==='end'){const u=S.units[0];if(u&&!S.noEx&&!(u.bld>0)&&exCost(S,u)<=S.cost){const d=uDef(u);if(!(d.lock&&d.lock(S,u)&&!u.lrH)){
   let bt=null,bv=-1e9;botTgts(S,d.tg).forEach(t=>{const r=t===undefined?null:uRef(t);const v=botTry(si,X=>{const uu=X.units[0];X.cost-=exCost(X,uu);runEx(X,uu,uGet(r));exUsed(X,uu,false)},false)+nz();if(v>bv){bv=v;bt=r}});
   if(bv>botTry(si,()=>{},false))best={v:bv,a:{t:'ex',r:bt}}}}}
@@ -2443,7 +2450,7 @@ function xpMoves(si){const S=B.sides[si],M=[],seen=new Set();
 function xpEx(X,u,t){X.cost-=exCost(X,u);runEx(X,u,t);exUsed(X,u,false)}
 function xpDo(si,m){const S=B.sides[si];if(m.t==='card'){const i=S.hand.findIndex(c=>c.id===m.id);if(i<0||cc(S,S.hand[i])>S.cost)return false;const t=uId(m.u);if(m.u!=null&&!t)return false;playCardNow(i,t)}
  else if(m.t==='sp'){const s=S.specials.find(x=>x.uid===m.id),d=s&&UN[s.id];if(!s||spCost(S,s)>S.cost)return false;const t=uId(m.u);if(m.u!=null&&!t)return false;S.cost-=spCost(S,s);const pc=CUR;CUR={S,id:s.id};try{d.exf(S,s,t)}finally{CUR=pc}s.cd=d.cd;emit(S,'afterSp',s);exUsed(S,s,true)}
- else if(m.t==='swap'){const i=S.units.findIndex(u=>u.uid===m.id);if(i<1||S.cost<1)return false;S.cost-=1;if(swFree(S,i))S.cost+=1;swapIdx(S,i)}
+ else if(m.t==='swap'){const i=S.units.findIndex(u=>u.uid===m.id);if(i<1||S.cost<1)return false;swPay(S,i);swapIdx(S,i)}
  else if(m.t==='ex'){const u=S.units[0];if(!botExOk(S))return false;const t=uId(m.u);xpEx(S,u,t);if(u.keepPh||u.lrH){u.keepPh=0;return true}m.done=1}
  return true}
 function xpVal(si){const S=B.sides[si],O=B.sides[1-si],L=X=>X.units.filter(u=>!u.sup),a=L(S),b=L(O);
@@ -2488,7 +2495,7 @@ async function botPhase(){const si=B.act;if(!B.sides[si]||!B.sides[si].bot||B.ov
  for(let g=0;g<60;g++){if(B.over||B.act!==si)return;const S=B.sides[si];const a=S.lv==='expert'&&!window.__FAST?await botExpertA(si):botPlan(si);if(!B||B.over||B.act!==si)return;
   if(a.t==='card'){const c=S.hand[a.i];if(!c)break;B.busy=true;if(isLR(c.k))await lrPre(S,c.k);playCardNow(a.i,uGet(a.r));if(afterAction()){B.busy=false;return}await sleep(D(700));continue}
   if(a.t==='sp'){B.busy=false;const sp=S.specials[a.k];if(!sp)break;await useSp(sp.uid,uGet(a.r));await sleep(D(450));continue}
-  if(a.t==='swap'){S.cost-=1;if(swFree(S,a.i))S.cost+=1;S.mull=false;log(`${UN[S.units[a.i].id].s||UN[S.units[a.i].id].n} moves to the front.`);swapIdx(S,a.i);if(afterAction()){B.busy=false;return}await sleep(D(550));continue}
+  if(a.t==='swap'){swPay(S,a.i);S.mull=false;log(`${UN[S.units[a.i].id].s||UN[S.units[a.i].id].n} moves to the front.`);swapIdx(S,a.i);if(afterAction()){B.busy=false;return}await sleep(D(550));continue}
   if(a.t==='ex'){B.busy=false;await useEx(uGet(a.r));if(B.over)return;if(B.busy||B.act!==si)return;await sleep(D(350));continue}   /* EX that keeps the phase (Hiyori's Charge, released Hina): keep going */
   break}
  B.busy=false;if(!B.over&&B.act===si)endPhase()}
@@ -2843,7 +2850,7 @@ const SBF=[['hp','HP'],['max','Max HP'],['pwr','EX power (now)'],['exc','EX cost
 function sbSetU(u,f,v){v=Math.round(+v||0);if(f==='hp')u.hp=Math.max(1,v);else if(f==='max')u.max=Math.max(1,v);else if(f==='pwr')u.pow=Math.max(0,v-u.powPh-(u.nxLive||0));else if(f==='exc'){const S=B.sides.find(X=>X.units.includes(u))||me();u.exc=(u.exc||0)+Math.max(0,v)-exCost(S,u)}else u[f]=Math.max(0,v)}
 function sbPick(){const S=me();modal(`<div class="ttl">Pick & play</div><p class="sbh">Tap cards in the order to play them (${S.cost} cost left).</p><div class="sbcf">${S.hand.map((c,i)=>{const o=SBPK.indexOf(c);return`<div class="dkc pl ${o>=0?'cv':''}" data-act="sbpk" data-arg="${i}">${cardFace(S,c)}${o>=0?`<span class="cvn">${o+1}</span>`:''}</div>`}).join('')||'<p>Your hand is empty.</p>'}</div><div class="row2">${bt(`Play ${SBPK.length}`,'sbpkgo','','b',!SBPK.length)}${bt('Back','sbtools','','y')}</div>`)}
 function sbUnit(uid){const u=[...B.sides[0].units,...B.sides[1].units].find(x=>x.uid===+uid);if(!u)return sbUnits();
- modal(`<div class="ttl">${esc(UN[u.id].n)}</div><div class="sbf">${SBF.map(([f,l])=>{const yn=f==='exp'||f==='sdn';const v=f==='pwr'?pw(u):f==='exc'?exCost(me(),u):u[f]||0;return`<div><span>${l}</span><button data-act="sbset" data-arg="${u.uid}:${f}:-1">−</button>${yn?`<b>${u[f]?'Yes':'No'}</b>`:`<input type="number" value="${v}" data-sbin="u:${u.uid}:${f}">`}<button data-act="sbset" data-arg="${u.uid}:${f}:1">+</button></div>`}).join('')}</div>${bt('Back','sbunits','','y')}`)}
+ modal(`<div class="ttl">${esc(UN[u.id].n)}</div><div class="sbf">${SBF.map(([f,l])=>{const yn=f==='exp'||f==='sdn';const v=f==='pwr'?pwRaw(u):f==='exc'?exCost(me(),u):u[f]||0;return`<div><span>${l}</span><button data-act="sbset" data-arg="${u.uid}:${f}:-1">−</button>${yn?`<b>${u[f]?'Yes':'No'}</b>`:`<input type="number" value="${v}" data-sbin="u:${u.uid}:${f}">`}<button data-act="sbset" data-arg="${u.uid}:${f}:1">+</button></div>`}).join('')}</div>${bt('Back','sbunits','','y')}`)}
 
 /* ================= duel ================= */
 const DUEL_ROSTER=['ichika','hasumi','nagisa','mika','seia','azusa','hanako','tsurugi','iori','hina','hifumi','koharu','mashiro','shizuko','izuna',...NEW_S,...NEW_P,...DECA];
@@ -3407,7 +3414,7 @@ function panelHTML(S,O){
   return dpHTML(d.n,'',`<div class="blk"><span class="hx">${ico(TYPE_IC[d.t])}</span><div><b>${esc(d.n)}</b><div class="chips"><span class="cp co">${ico('coin')}${cost}</span>${d.t==='equip'&&d.dur?`<span class="cp du" title="Durability">${ico('equip')}${d.dur}</span>`:''}</div></div></div>
   <div class="ty">${ico(TYPE_IC[d.t])}${TYPE_NM[d.t]}${c.disp?' · Disposable':''}</div><p>${esc(d.x)}${d.dmg?` <b class="now">(now ${d.dmg(c)})</b>`:''}</p>${flP(cFl(c.k))}${d.club?`<div class="tags">#${esc(tagN(d.club))}</div>`:''}`)}
  if(SEL.t==='unit'){const u=[...S.units,...O.units].find(x=>x.uid===SEL.uid);if(!u)return'';const d=uDef(u),mine=S.units.includes(u);
-  const own=S.units.includes(u)?S:O,cost=d.c==null?null:own.human?exCost(own,u):d.c;const ex=(d.ex||'').replace('{p}',pw(u)).replace(/\{h(\d+)\}/g,(_,n)=>hv(u,+n));
+  const own=S.units.includes(u)?S:O,cost=d.c==null?null:own.human?exCost(own,u):d.c;const ex=(d.ex||'').replace('{p}',pwT(u)).replace(/\{h(\d+)\}/g,(_,n)=>hv(u,+n));
   const K={...(SKN[u.id]||{}),exn:exName(u)};const XS=[S,O].find(X=>X.units.includes(u));const hush=!u.lrH&&XS&&XS.units.some(x=>x.lrH);
   const exB=u.lrH?flP(LRH_TXT.exq):`<p>${esc(ex)}</p>${flP(K.fl)}`;
   const psB=u.lrH?dpSec('ps',`<span class="hx lri"><img src="assets/fx/icon_lrh.png" alt=""></span><div><b>${esc(LRH_TXT.psn)}</b></div>`,`<p>${esc(LRH_TXT.ps)}</p>${flP(LRH_TXT.psq)}`):d.ps?dpSec('ps',dpHead(ico('heartp'),K.psn||'Passive'),`<p>${esc(psTxt(d,pw(u)))}</p>`,{lock:hush}):'';
@@ -3659,7 +3666,7 @@ const A={
  sbdone:()=>{if(!DK||DK.ctx!=='sbx')return;const ed=DK.ed,t=DK.pl?SB.en.team:SB.me;t.st=[...ed.st];t.sp=[...ed.sp];t.cards=[...ed.cards];saveMeta();DK=null;SCREEN='sbx';render()},
  sbtools:()=>sbTools(),sbcards:()=>sbCards(),sbunits:()=>sbUnits(),sbunit:uid=>sbUnit(uid),
  sbset:a=>{if(!B||!B.sb)return;const[uid,f,dv]=a.split(':');const u=[...B.sides[0].units,...B.sides[1].units].find(x=>x.uid===+uid);if(!u)return;const d=+dv;
-  sbSetU(u,f,f==='exp'||f==='sdn'?(d>0?1:0):f==='pwr'?pw(u)+d:f==='exc'?exCost(me(),u)+d:(u[f]||0)+d);render();sbUnit(uid)},
+  sbSetU(u,f,f==='exp'||f==='sdn'?(d>0?1:0):f==='pwr'?pwRaw(u)+d:f==='exc'?exCost(me(),u)+d:(u[f]||0)+d);render();sbUnit(uid)},
  sbcard:k=>{if(!B||!B.sb)return;const S=me();if(S.hand.length>=handCap(S))return toast('Hand full');S.hand.push(mkCard(k));toast(CD[k].n+' added to the hand');render()},
  sbinfo:k=>sbInfo(k),
  sbdrawn:()=>{if(!B||!B.sb)return;const S=me(),n=Math.max(1,Math.min(30,SBN.draw|0));const h=S.hand.length;draw(S,n);toast(`Drew ${S.hand.length-h}`);render();sbTools()},
@@ -3844,7 +3851,7 @@ const A={
  pile:w=>{if(!B)return;const S=me();const l=w==='deck'?S.deck:w==='disc'?S.disc:[...S.deck,...S.hand,...S.disc];openMC({title:w==='deck'?'Draw Pile':w==='disc'?'Discard Pile':'All Cards',cards:l.map(c=>c.k),team:w==='all'&&!!RUN})},
  spd:()=>{SPD=SPD%3+1;if(SPD===3&&!META.st.x3){META.st.x3=1;saveMeta()}setSp();toast(`Battle speed x${SPD}`);try{localStorage.setItem('acnsv2_spd',SPD)}catch(e){}render()},
  pfsel:uid=>{if(!B||!B.pickFront)return;B.pfPick=+uid;render()},
- swap:uid=>{if(!canAct())return;const S=me();const i=S.units.findIndex(x=>x.uid===+uid);const imm=i>0&&(S.units[i].lrH||(S.units[0]&&S.units[0].lrH));if(B.standoff&&!imm)return toast('Standoff! Front-row characters can\'t switch.');if(i<1||S.cost<1)return;if(swLocked(S,i))return toast(S.units[i].noSw?'Cannot switch':`${UN[S.units[0].id].s||UN[S.units[0].id].n} is locked: can't switch`);{const of=foe(S).units[0];if(of&&of.sdn)return toast(`Standoff! ${UN[of.id].s||UN[of.id].n} won't let you switch`)}S.cost-=1;const az=swFree(S,i);S.mull=false;log(`${UN[S.units[i].id].s} moves to the front.`);swapIdx(S,i);if(az){S.cost+=1;fx(az,'+1 COST','blk')}SEL=null;afterAction()},
+ swap:uid=>{if(!canAct())return;const S=me();const i=S.units.findIndex(x=>x.uid===+uid);const imm=i>0&&(S.units[i].lrH||(S.units[0]&&S.units[0].lrH));if(B.standoff&&!imm)return toast('Standoff! Front-row characters can\'t switch.');if(i<1||S.cost<1)return;if(swLocked(S,i))return toast(S.units[i].noSw?'Cannot switch':`${UN[S.units[0].id].s||UN[S.units[0].id].n} is locked: can't switch`);{const of=foe(S).units[0];if(of&&of.sdn)return toast(`Standoff! ${UN[of.id].s||UN[of.id].n} won't let you switch`)}const az=swPay(S,i);S.mull=false;log(`${UN[S.units[i].id].s} moves to the front.`);swapIdx(S,i);if(az){fx(az,'+1 COST','blk')}SEL=null;afterAction()},
  ex:()=>{if(!canAct())return;const S=me(),u=S.units[0];if(!u)return;if(u.bld>0)return toast('Blinded: no EX Skill this phase');if(exCost(S,u)>S.cost)return toast('Not enough cost');if(S.noEx)return toast('Closed for Inspection: no EX Skills this phase');const d=uDef(u),tg=d.tg;if(d.lock&&d.lock(S,u))return toast('Can\'t use that EX yet');if(tg){if(!needTarget(tg)){if(d.tgOpt)return useEx();return toast('No valid target')}TGT={t:'ex',need:tg};SEL=null;render()}else useEx()},
  end:()=>{if(canAct())endPhase()},
  mull:()=>{const S=me();if(!canAct()||!S.mull)return;const n=S.hand.length;S.deck.push(...S.hand);S.hand=[];shuffle(S.deck);draw(S,n);S.mull=false;log('Redrew your hand.');SEL=null;render()},

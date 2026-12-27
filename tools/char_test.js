@@ -68,5 +68,15 @@ window.__charTest = async function () {
     for (const k of Object.keys(CD)) { if (['breakoff', 'limit', 'lastresort'].includes(k)) continue; done.card++; const t = CD[k].tg || ''; await run('card ' + k, T3, [], () => CD[k].p && CD[k].p(S, /enemy/i.test(t) ? O.units[1] : S.units[1], { k, id: 1, bonus: 0 })); }
     ok('Standoff: nothing moves the front row', !bad.length, `${done.ex} EX, ${done.sp} SP, ${done.ph} passives, ${done.card} cards; moved: ${[...new Set(bad)].join(', ') || 'none'}`); ok('Standoff: no errors', !err.length, [...new Set(err)].slice(0, 8).join(' | ')); }
   go(['seia', 'mika', 'ichika'], [], quiet); { const a = S.units[0], m = S.units[1]; B.standoff = 1; ex(S, m); ok('Standoff: Seia stays, Mika still gets +2', S.units[0] === a && m.pow === UN.mika.p + 2, m.pow); B.standoff = 0; ex(S, m); ok('Seia switches again once it is over', S.units[0] === m); }
+
+  // 16 +EX power counts half on Hina and Ohr
+  { const five = ['mika', 'hasumi', 'azusa', 'iori'], big = () => O.units.forEach(u => { u.hp = u.max = 5000; u.sh = 0; u.ctr = 0; }); const hits = (id, pow, o = {}) => { go([id, 'ichika'], [], five); big(); S.units[0].pow += pow; Object.assign(S.units[0], o); const n = __T.FX ? __T.FX.length : 0; let tot = 0; const b = O.units.map(u => u.hp); E.runEx(S, S.units[0]); O.units.forEach((u, i) => tot += b[i] - u.hp); return tot; };
+    const set = (id, pow, o) => { const c = new Set(); for (let i = 0; i < 150; i++) c.add(hits(id, pow, o)); return [...c].sort((a, b) => a - b).join(); };
+    let v = set('hina', 0); ok('Hina +0: 5-7 hits of 2', v === '10,12,14', v); v = set('hina', 1); ok('Hina +1: every 2nd hit gets it', v === '13,15,18', v); v = set('hina', 2); ok('Hina +2 = +1 per hit', v === '15,18,21', v); v = set('hina', 5); ok('Hina +5 = +2.5 per hit', v === '23,27,32', v);
+    v = set('hina', 5, { lrA: 5 }); ok('Hina: Limit Release power counts in full', v === '35,42,49', v); v = set('hina', -1); ok('Hina -1 counts in full', v === '5,6,7', v);
+    v = set('ohr', 0); ok('Ohr +0 = 1 each', v === '3', v); v = set('ohr', 1); ok('Ohr +1 = 2 of 3', v === '5', v); v = set('ohr', 2); ok('Ohr +2 = +1 each', v === '6', v); v = set('mika', 2); ok('Mika +2 still full', v === String(UN.mika.p + 2), v); }
+
+  // 17 Azusa: the cost comes back 2 times per phase, also for the player's button
+  { go(['azusa', 'mika', 'ichika'], [], quiet); const A = __T.A, L = [], sw = () => { S.cost = 5; A.swap(S.units[1].uid); L.push(S.cost); }; S.human = true; S.bot = false; for (let i = 0; i < 4; i++) sw(); E.endPhaseCleanup(S); E.startPhase(S); sw(); ok('Azusa: free, free, 1, 1, next phase free', L.join() === '5,5,4,4,5', L.join()); }
   return R;
 };
