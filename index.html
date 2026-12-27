@@ -2239,7 +2239,7 @@ function startBattle(mode,A,E,extra={}){
   X.units.forEach((u,i)=>u.pos=i)});
  if(!(mode==='run'&&A.units.length>1))hFront(A);hFront(E);
  emit(E,'gameStart');emit(A,'gameStart');
- B.sides.filter(s=>s.human).forEach((s,i)=>draw(s,(perk('hand')&&mode==='run'?5:4)+(mode==='duel'&&i===1?1:0)));
+ B.sides.filter(s=>s.human).forEach((s,i)=>draw(s,(perk('hand')&&mode==='run'?5:4)));
  log(mode==='duel'?'Duel start!':'Battle start!');
  startPhase(A);SCREEN='battle';if(mode==='duel'&&!B.sb&&!A.bot&&!E.bot)PASS=true;if(mode==='run'&&A.units.length>1)B.pickFront=true;
  if(mode==='run'){B.opening=true;A.hand.forEach(c=>A.seen.add(c.id));
@@ -2259,6 +2259,7 @@ function startPhase(S){
  S.max=Math.min(10,2+S.ph);S.cost=S.max;
  if(foe(S).effects.includes('motiv')){S.cost=5;S.max=5}
  if(S.ph===1&&perk('cost')&&B.mode==='run'&&S===B.sides[0])S.cost++;
+ if(S.ph===1&&B.mode==='duel'&&S===B.sides[1])S.cost++;   /* going second in a duel: 1 extra cost on her first turn (Dec 27, was 1 extra card) */
  if(S.nx){S.cost+=S.nx;S.nx=0}
  {const si=B.sides.indexOf(S);B.sides.forEach(X=>X.units.forEach((u,i)=>{if(u.exp&&u.expBy===si){u.exp=0}if(u.sdn&&i>0)u.sdn=0}))}
  [...S.units].forEach(u=>{const nm=UN[u.id].s||UN[u.id].n;
@@ -2854,7 +2855,7 @@ function duelSetup(cpu,lv){DUEL={lv:lv||'regular',st:'ban',nb:banN(),bans:[[],[]
 function cpuBan(){if(!DUEL||!DUEL.cpu)return;setTimeout(()=>{if(!DUEL||SCREEN!=='duel')return;const t=banTurn();if(t===1){const ok=DUEL_ROSTER.filter(id=>!DUEL.bans.some(b=>b.includes(id)));if(DUEL.lv==='expert')ok.sort((a,b)=>xpU(b)-xpU(a)).splice(6);DUEL.bans[1].push(ok[Math.floor(Math.random()*ok.length)]);DUEL.ok=[false,true];render();cpuBan()}else if(t<0&&!DUEL.ok[1]){DUEL.ok[1]=true;render()}},D(700))}
 /* the Experienced bot knows which characters and cards win most (tools/run_sim.py, 40,000 Regular duels, Dec 26): it builds 10 legal teams and
    takes the best one, and looks at two cards for every slot */
-const XP_U={serika_sw:62,kotone:61,malkuth:60,ohr:60,hina:60,mashiro:57,ui_sw:56,atsuko_sw:55,iori:55,shiroko_sw:54,nagisa:53,ayane_sw:52,tsurugi:51,yukari_sw:51,sayuri:50,nanami:50,hasumi:50,nonomi_sw:50,renge_sw:49,hanako:48,saori_sw:48,hiyori_sw:48,hifumi:48,mika:48,izuna:47,seia:47,kokoro:47,azusa:46,misaki_sw:46,koharu:45,nagusa_sw:45,ein:45,shizuko:44,ichika:44,sof:44,hoshino_sw:44,kisaki_sw:40,kikyou_sw:39};
+const XP_U={serika_sw:62,kotone:61,malkuth:60,ohr:60,hina:59,mashiro:57,ui_sw:56,iori:56,atsuko_sw:55,nagisa:53,shiroko_sw:53,tsurugi:53,ayane_sw:51,yukari_sw:51,sayuri:51,hanako:50,saori_sw:50,nanami:49,nonomi_sw:49,hasumi:49,mika:49,hifumi:49,renge_sw:48,misaki_sw:48,izuna:47,azusa:47,seia:47,hiyori_sw:47,ichika:46,koharu:45,kokoro:45,nagusa_sw:45,sof:44,ein:44,hoshino_sw:43,shizuko:43,kisaki_sw:40,kikyou_sw:39};
 const XP_C={lastresort:60,mermaid:58,tube:57,steel:54,dive:54,endless:54,culture:53,aim:53,ramen:53,radio:53,castle:52,salvage:52,life:52,limit:52,treasure:52,heist:52,tiger:51,watch:51,lwg:51,confine:51,armband:51,minifan:51,dart:51,imp:51,lunch:51,sling:51,coco:51,cheer:51,cold:51,wish:51,laser:51,icebox:51,stroll:49,moto:49,leisure:49,tea:49,vanitas:49,emerg:49,momo:49,standoff:49,beach:49,subj:49,train:49,body:49,breakoff:49,yoga:49,pbeach:49,heated:49,squad:49,wide:48,crus:48,sweets:48,calc:47,sales:47,hundred:47,omikuji:46,slippers:44,uv:44,diva:44,bag:43,teapot:43,story:43,overdue:41,closed:41};
 const xpU=id=>XP_U[id]??50,xpC=k=>XP_C[baseK(k)]??50;
 function cpuDeck(){if(DUEL.lv!=='expert')return cpuDeck1();let b=null,bv=-1e9;for(let i=0;i<10;i++){const e=cpuDeck1(true),v=[...e.st,...e.sp].reduce((a,id)=>a+xpU(id),0);if(v>bv){bv=v;b=e}}return b}

@@ -54,7 +54,7 @@ window.__charTest = async function () {
   go(['nanami', 'ichika'], [], ['mika', 'hasumi', 'azusa']); { let fr = 0, bk = 0; for (let i = 0; i < 2000; i++) { O.units.forEach(u => { u.hp = 200; u.noSw = false; }); E.runEx(S, S.units[0]); O.units[0].hp === 197 ? fr++ : O.units[0].hp === 198 && O.units[1].hp + O.units[2].hp === 399 ? bk++ : 0; } ok('Nanami: the extra hit goes to the front half the time', fr + bk === 2000 && fr > 900 && fr < 1100, `front ${fr}, back ${bk}`); }
 
   // 14 second player starts with 1 more card
-  go(quiet, [], quiet); ok('Duel: second side starts with 1 more card', O.hand.length === S.hand.length + 1, `${S.hand.length} and ${O.hand.length}`);
+  go(quiet, [], quiet); ok('Duel: both sides start with 4 cards', O.hand.length === 4 && S.hand.length === 4, `${S.hand.length} and ${O.hand.length}`); { const L = []; S.ph = 0; for (let i = 0; i < 2; i++) { E.startPhase(S); L.push(S.cost); E.startPhase(O); L.push(O.cost); } ok('Duel: second side has 1 more cost on its first turn only', L.join() === '3,4,4,4', L.join()); }
 
   // 15 Standoff: every EX, SP, passive and card in the game, nobody enters or leaves the front row
   { const bad = [], done = { ex: 0, sp: 0, card: 0, ph: 0 }, err = [];
