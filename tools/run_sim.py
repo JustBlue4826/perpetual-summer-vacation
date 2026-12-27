@@ -19,7 +19,7 @@ def page_html():
   r("const swFree=(S,i)=>","const swFree=(S,i)=>window.__ORIG?null:")
   r("function shield(u,v){","function shield(u,v){if(window.__SS)v=window.__SS(v);")
   r("function heal(u,v){","function heal(u,v){if(window.__HS)v=window.__HS(v);")
-  r("window.__T={winScreen,","window.__X={cpuTeam:l=>{DUEL={lv:l,cpu:true,bans:[[],[]],p:[null,null]};const d=cpuDeck();DUEL=null;return d},NEW_S,NEW_P,RECRUIT_S,RECRUIT_P,mkCard,summon,DUEL_ROSTER,shuffle,has,shield,buff,switchRandom,hitRnd,gen,draw,baseK,rmLim,clearUp:()=>{for(const k in CDUP)delete CDUP[k]},setPerks:p=>{META.perks=p||{};META.perkOn=true;META.pam=0},drop:()=>{RUN=null;OV=null;B=null}};window.__T={winScreen,")
+  r("window.__T={winScreen,","window.__X={META,cpuTeam:l=>{DUEL={lv:l,cpu:true,bans:[[],[]],p:[null,null]};const d=cpuDeck();DUEL=null;return d},NEW_S,NEW_P,RECRUIT_S,RECRUIT_P,mkCard,summon,DUEL_ROSTER,shuffle,has,shield,buff,switchRandom,hitRnd,gen,draw,baseK,rmLim,clearUp:()=>{for(const k in CDUP)delete CDUP[k]},setPerks:p=>{META.perks=p||{};META.perkOn=true;META.pam=0},drop:()=>{RUN=null;OV=null;B=null}};window.__T={winScreen,")
   return s
 FASTT="""window.__FAST=1;(()=>{const c=new MessageChannel(),q=[];let n=0;c.port1.onmessage=()=>{const f=q.shift();if(f)f()};const st=window.setTimeout;
  window.setTimeout=(f,d,...a)=>{if(d>5000)return st(f,d,...a);q.push(()=>f(...a));c.port2.postMessage(0);return ++n};window.setInterval=()=>0})();"""

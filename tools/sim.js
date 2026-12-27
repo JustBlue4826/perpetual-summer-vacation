@@ -46,6 +46,9 @@
   const E_gen = (S, k) => X.gen(S, k, { zero: true });
   function applyFoes(set) {
     if (set === 'now') return;
+    /* tougher encounters to try out: 'p1' = +1 EX power, 'hp30' = +30% HP, 'both' */
+    if (['p1', 'hp30', 'both'].includes(set)) { const ids = new Set(Object.values(T.ENC).flatMap(e => [...e.battle, ...e.boss]).flatMap(b => b.u.map(u => u.id || u)).concat('pile', 'hips'));
+      ids.forEach(i => { const u = UN[i]; if (!u || u.hp >= 99) return; if (set !== 'hp30' && u.p > 0) setU(i, { p: u.p + 1 }); if (set !== 'p1') setU(i, { hp: Math.round(u.hp * 1.3) }); }); return; }
     setU('skstub', { p: 1, on: { end: (S, u) => { if (S.units.length >= S.slots) sh(u, 1); } } });
     setU('skvic', { p: 1 }); setU('akemi', { p: 1 }); setU('statue', { p: 1 });
     setU('bunw', { p: 1 }); setU('buns', { p: 1 }); setU('bund', { p: 1 }); setU('pzs', { p: 1 });
@@ -133,6 +136,7 @@
   }
   window.__simRuns = async function (n, o = {}) {
     reset(); applyStats(o.stats || 'now'); applyFoes(o.foes || 'now'); applyRoster(o.roster); const out = [];
+    X.META.diff = o.diff || 'regular';
     for (let i = 0; i < n; i++) { try { out.push(await run(o.lv || 'regular', o)); } catch (e) { out.push({ err: String(e && e.stack || e).slice(0, 400) }); X.drop(); } }
     return out;
   };

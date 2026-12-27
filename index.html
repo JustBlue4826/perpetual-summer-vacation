@@ -584,6 +584,7 @@ body:has(.dp) #sdl .sdray em,body:has(.hsp) #sdl .sdray em{filter:opacity(.3)}  
 .sbn{font:600 15px 'Noto Sans';color:#cfe0e8}
 .sbtg{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:8px;background:#5d6979;color:#e6f6fb;font:600 16px 'Noto Sans';cursor:pointer;text-align:left}
 .sbtg i{width:24px;height:24px;border-radius:6px;background:#fff;color:#1f6c80;display:grid;place-items:center;flex:none}.sbtg.on{background:#2d8aa1}
+.dfs{margin-top:12px;display:grid;gap:6px}.dfs b{font:700 15px 'Noto Sans';color:var(--deep)}.dfs small{font:500 13.5px/1.35 'Noto Sans';color:#4a6472;max-width:420px;min-height:2.7em}.dfs .seg button{flex:1;padding:0 12px}
 .seg{display:flex;gap:4px;background:#3d4756;border-radius:9px;padding:4px}
 .seg button{height:36px;padding:0 16px;border:0;border-radius:7px;background:none;color:#cfe0e8;font:600 15px 'Noto Sans';cursor:pointer}.seg button.on{background:#dfe4e8;color:#23435a}.seg button[disabled]{opacity:.4;cursor:default}
 .sbel{width:100%;flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
@@ -2216,7 +2217,7 @@ function cardBlock(S,c){const k=baseK(c.k);if(k==='revert'&&B&&B.mode==='duel'&&
  if(k==='breakoff'&&B&&B.soLock&&B.sides[B.soLock.si]===S&&S.ph<=B.soLock.ph)return `You can't break this Standoff yet (${B.soLock.ph-S.ph+1} more phase${B.soLock.ph-S.ph?'s':''})`;return ''}
 const handCap=S=>B&&B.sb&&SB&&SB.cheat&&!SB.cheat.hand?999:10;
 const opp=()=>foe(me());
-const canAct=()=>B&&!B.busy&&!B.over&&!PASS&&!B.pickFront&&!B.opening&&me().human&&!me().bot;
+const canAct=()=>B&&!B.busy&&!B.over&&!PASS&&!B.pickFront&&!B.opening&&me()&&me().human&&!me().bot;
 
 function startBattle(mode,A,E,extra={}){
  B={mode,sides:[A,E],act:0,hist:[],busy:false,over:false,kind:extra.kind||'battle',lastF:[],cs:{}};SEL=null;TGT=null;CUR=null;HC=null;HS.clear();
@@ -2396,10 +2397,15 @@ function botChoose(si){const S=B.sides[si];const nz=()=>(Math.random()-.5)*BOT_N
   if(bv>botTry(si,()=>{},false))best={v:bv,a:{t:'ex',r:bt}}}}}
  return best.a}
 /* ===== Bot levels (Dec 26, Lily). S.lv = 'silly' | 'regular' | 'expert'; no level = regular (botChoose above).
-   Silly: plays random cards from its hand at random targets, forgets skills, never looks ahead.
+   Casual (key 'silly', first called Silly): plays random cards from its hand at random targets, forgets skills, never looks ahead.
    Experienced: plans the whole phase (beam search over cards, Specials, switches), then lets the other side answer with its best front EX
    on the copy and keeps the plan that leaves it best off. It never peeks: the deck is shuffled in the copy, and only the board is used. */
-const BOT_LV=[['silly','Silly','Plays cards at random and forgets its skills'],['regular','Regular','Plays sensibly, makes some mistakes'],['expert','Experienced','Plans its whole turn and expects your answer']];
+const BOT_LV=[['silly','Casual','Plays cards at random and forgets its skills'],['regular','Regular','Plays sensibly, makes some mistakes'],['expert','Experienced','Plans its whole turn and expects your answer']];
+/* Difficulty (Dec 27, Lily): one setting (META.diff, Settings) for the duel Computer, normal runs and the Infinite Tower; same three levels.
+   A duel can be started at another level without changing the setting; the sandbox has its own (SB.lv). The tutorial is always Regular. */
+const DIFF_TX={silly:'Enemies sometimes waste their turn. The duel Computer plays at random.',regular:'Enemies use their front EX Skill every turn. The duel Computer plays sensibly.',expert:'Enemies switch to whoever hits you best. The duel Computer plans its whole turn.'};
+const diffLv=()=>BOT_LV.some(x=>x[0]===META.diff)?META.diff:'regular';
+const foeLv=()=>TUT?'regular':RUN&&RUN.sb?SB.lv||diffLv():diffLv();
 const botLvN=k=>(BOT_LV.find(x=>x[0]===k)||BOT_LV[1])[1];
 function botExOk(S){const u=S.units[0];if(!u||S.noEx||u.bld>0||exCost(S,u)>S.cost)return false;const d=uDef(u);return!(d.lock&&d.lock(S,u)&&!u.lrH)}
 function botSilly(si){const S=B.sides[si],L=[],rf=t=>t===undefined?null:uRef(t);
@@ -2520,14 +2526,29 @@ function endPhase(){if(TUT)TUT.ended=1;
 }
 function intentOf(S,u){const d=uDef(u);if(S.units[0]!==u)return null;if(d.lock&&d.lock(S,u))return['LOCKED','idle'];if(d.intent)return d.intent(S,u);
  const v=pw(u);return{front:['ATK '+v,''],all:['ALL '+v,''],back:['BACK '+v,''],rand:['RANDOM '+v,''],buff:['BUFF ALLIES','oth'],self:['SELF-DAMAGE','oth'],shield:['SHIELD','oth'],summon:['SUMMON','oth'],none:['NOTHING','idle']}[d.ai]||['EX','']}
-async function enemyPhase(){
+/* Experienced encounter enemies: which of them should step up and act? Every choice is played out on copies (its EX, the Specials, your best
+   front EX, their next start of phase, where some of them retreat or lose HP). Staying put wins unless another is clearly better. */
+function foeFront(){const E=B.sides[1];if(E.units.length<2||B.standoff)return 0;
+ const g=(function*(){const root=bCopy(B),v=[],lose=X=>!X.units.some(u=>!u.sup);
+  const act=i=>{B=bCopy(root);const E=B.sides[1];if(i){if(swLocked(E,i))return null;swapIdx(E,i)}const f=E.units[0],d=uDef(f);if(!(f.bld>0)&&!(d.lock&&d.lock(E,f)))runEx(E,f);
+   E.specials.forEach(q=>{const d=UN[q.id];if(q.cd<=0&&(!d.ready||d.ready(q)))d.exf(E,q)});endPhaseCleanup(E);if(lose(E)||lose(B.sides[0]))return xpVal(1);
+   B.act=0;startPhase(B.sides[0]);const s=bCopy(B),n=B.sides[0].units.length;let w=1e9;
+   for(let k=-1;k<n;k++){B=bCopy(s);const P=B.sides[0];if(k>0){if(P.cost<1||swLocked(P,k))continue;P.cost-=1;swapIdx(P,k)}
+    if(k>=0){const u=P.units[0];if(!botExOk(P))continue;const t=botTgts(P,uDef(u).tg).filter(q=>q)[0];xpEx(P,u,t)}
+    endPhaseCleanup(P);if(!lose(P)&&!lose(B.sides[1]))startPhase(B.sides[1]);w=Math.min(w,xpVal(1))}return w};
+  for(let i=0;i<root.sides[1].units.length;i++){let q=0,n=0;for(let k=0;k<4;k++){const x=act(i);if(x===null)break;q+=x;n++}v.push(n?q/n:-1e9)}
+  let b=0;v.forEach((x,i)=>{if(x>v[b])b=i});return b&&v[b]>v[0]+1.5?b:0})();
+ return xpSlice(g,1e9).value||0}
+async function enemyPhase(){const lv=foeLv();
  const P=B.sides[0],E=B.sides[1];B.busy=true;B.ep=true;render();await sleep(350);
  startPhase(E);log('Enemy phase.');render();banner('Enemy Phase','','en');await sleep(1250);if(checkEnd()){B.busy=false;return render()}
  {const f0=E.units[0];const d0=f0&&UN[f0.id];if(d0&&d0.lock&&d0.lock(E,f0)){const i=E.units.findIndex(x=>!(UN[x.id].lock&&UN[x.id].lock(E,x)));if(i>0){swapIdx(E,i,true);log(`${UN[E.units[0].id].s} steps up to the front.`);render();await sleep(400)}}}
- const f=E.units[0];
+ if(lv==='expert'){const i=foeFront();if(i){swapIdx(E,i);log(`${UN[E.units[0].id].s||UN[E.units[0].id].n} steps up to the front.`);render();await sleep(450)}}
+ const f=E.units[0],idle=lv==='silly'&&Math.random()<.35;
+ if(idle&&f&&!(f.bld>0)){fx(f,'Daydreaming...','buf');log(`${UN[f.id].s||UN[f.id].n} is daydreaming and does nothing.`);render();await sleep(700)}
  if(f&&f.bld>0)log(`${UN[f.id].s||UN[f.id].n} is Blinded and can't act.`);
- if(f&&!(f.bld>0)){const d=uDef(f);if(!(d.lock&&d.lock(E,f))){log(`${d.s||d.n}: ${hT(d.ex.replace('{p}',pw(f)),f)}`);const G=await animEx(E,f);const f0=FX.length;runEx(E,f);if(!await seqHits(G,f0))await exShoot(G);render();await landEx(G,f.uid);await sleep(550);if(checkEnd()){B.busy=false;return render()}}}
- for(const s of E.specials){const d=UN[s.id];if(s.cd<=0&&(!d.ready||d.ready(s))){log(`${d.s} uses SP!`);const G=await animSp(E,s);const f0=FX.length;hRun('ex',hOn()?B.sides.indexOf(E):-1,{u:s.id},()=>d.exf(E,s),{});s.cd=d.cd;if(!await seqHits(G,f0))await spShoot(G);await spLand(G);render();await sleep(500);if(checkEnd()){B.busy=false;return render()}}}
+ if(f&&!idle&&!(f.bld>0)){const d=uDef(f);if(!(d.lock&&d.lock(E,f))){log(`${d.s||d.n}: ${hT(d.ex.replace('{p}',pw(f)),f)}`);const G=await animEx(E,f);const f0=FX.length;runEx(E,f);if(!await seqHits(G,f0))await exShoot(G);render();await landEx(G,f.uid);await sleep(550);if(checkEnd()){B.busy=false;return render()}}}
+ for(const s of E.specials){const d=UN[s.id];if(s.cd<=0&&(!d.ready||d.ready(s))&&!(lv==='silly'&&Math.random()<.35)){log(`${d.s} uses SP!`);const G=await animSp(E,s);const f0=FX.length;hRun('ex',hOn()?B.sides.indexOf(E):-1,{u:s.id},()=>d.exf(E,s),{});s.cd=d.cd;if(!await seqHits(G,f0))await spShoot(G);await spLand(G);render();await sleep(500);if(checkEnd()){B.busy=false;return render()}}}
  endPhaseCleanup(E);render();await sleep(350);if(checkEnd()){B.busy=false;return render()}
  B.ep=false;startPhase(P);log('Your phase.');if(checkEnd()){B.busy=false;return render()}await phaseIntro(P,P.ph);B.busy=false;render();
 }
@@ -2720,12 +2741,12 @@ function renderSbx(){const S=SB||sbInit(),me=S.me,en=S.en;const mini=t=>`<div cl
   <div class="sbp" style="left:600px;width:580px"><h3>Enemy side</h3>
    <div class="seg"><button class="${en.kind==='enc'?'on':''}" data-act="sbkind" data-arg="enc">Encounter</button><button class="${en.kind==='team'?'on':''}" data-act="sbkind" data-arg="team">Custom team</button></div>
    ${en.kind==='enc'?`<div class="sbel" data-sk="sbel">${encL}</div>`:`${mini(en.team)}<div class="sbn">${en.team.cards.length} cards</div><button class="dkb2" data-act="sbedit" data-arg="1"><span>${ico('cards')}Edit enemy team and deck</span></button>`}
-   <h3 style="margin-top:14px">Controlled by</h3><div class="seg"><button class="${S.ctrl!=='you'?'on':''}" data-act="sbctrl" data-arg="ai">AI</button><button class="${S.ctrl==='you'?'on':''}" data-act="sbctrl" data-arg="you">You (play both sides)</button></div>${en.kind==='team'&&S.ctrl!=='you'?`<h3 style="margin-top:14px">AI level</h3><div class="seg">${BOT_LV.map(([k,n,x])=>`<button class="${(S.lv||'regular')===k?'on':''}" data-act="sblv" data-arg="${k}" title="${x}">${n}</button>`).join('')}</div>`:''}</div></div>`}
+   <h3 style="margin-top:14px">Controlled by</h3><div class="seg"><button class="${S.ctrl!=='you'?'on':''}" data-act="sbctrl" data-arg="ai">AI</button><button class="${S.ctrl==='you'?'on':''}" data-act="sbctrl" data-arg="you">You (play both sides)</button></div>${S.ctrl!=='you'?`<h3 style="margin-top:14px">AI level</h3><div class="seg">${BOT_LV.map(([k,n,x])=>`<button class="${(S.lv||diffLv())===k?'on':''}" data-act="sblv" data-arg="${k}" title="${x}">${n}</button>`).join('')}</div>`:''}</div></div>`}
 function sbStart(){const S=SB||sbInit();const me=S.me,en=S.en;if(!me.st.length)return toast('Add a striker to your side');saveMeta();closeModal();OV=null;MC=null;DV=null;DK=null;
  const you=en.kind==='team'||S.ctrl==='you';const teamAI=en.kind==='team'&&S.ctrl!=='you';
  if(!you){const x=SBENC[en.i];RUN={sb:true,st:me.st.map(id=>({id,hp:UN[id].hp,max:UN[id].hp})),sp:[...me.sp],deck:[...me.cards],fl:x.r,node:1,path:[],pam:0,perkOn:false,fight:{type:x.t,enc:x.e}};RUN.pre=JSON.stringify(RUN.st);beginRunBattle();return}
  RUN=null;const a=mkSide('You',true,me.st.map(i=>mkU(i)),me.sp,me.cards);let b;
- if(en.kind==='team'){b=mkSide(teamAI?'Enemy (AI)':'Enemy',true,en.team.st.map(i=>mkU(i)),en.team.sp,en.team.cards);if(teamAI){b.bot=true;b.lv=S.lv||'regular'}}
+ if(en.kind==='team'){b=mkSide(teamAI?'Enemy (AI)':'Enemy',true,en.team.st.map(i=>mkU(i)),en.team.sp,en.team.cards);if(teamAI){b.bot=true;b.lv=S.lv||diffLv()}}
  else{const e=SBENC[en.i].e;b=mkSide(e.n,true,e.u.map(x=>{if(typeof x==='string')return mkU(x);const u=mkU(x.id,{hp:x.hp,max:x.hp});if(x.p!=null)u.pow=x.p;return u}),e.sp||[],[],{fx:e.fx,slots:e.slots||4})}
  B={sides:[]};startBattle('duel',a,b,{sb:1});PASS=false;render()}
 
@@ -2942,7 +2963,7 @@ const sbSnap=()=>JSON.stringify(B,(k,v)=>v instanceof Set?{__set:[...v]}:v);
 function sbTrack(){if(SCREEN!=='battle'||!B||!B.sb||!B.sides)return;if(B!==SBH.b){SBH.past=[];SBH.fut=[];SBH.last=null;SBH.b=B}
  if(SBH.hold||B.busy||B.dealing||B.opening||B.pickFront||PASS||(!B.over&&!(B.sides[B.act]&&B.sides[B.act].human)))return;const s=sbSnap();if(s===SBH.last)return;if(SBH.last){SBH.past.push(SBH.last);if(SBH.past.length>80)SBH.past.shift();SBH.fut=[]}SBH.last=s}
 function sbRestore(s){B=JSON.parse(s,(k,v)=>v&&v.__set?new Set(v.__set):v);HS.clear();SBH.b=B;SBH.last=s;SEL=null;TGT=null;CUR=null;closeModal();render()}
-function render(){if(BOTSIM)return;
+function render(){if(BOTSIM)return;if(B&&SCREEN==='battle'&&B.sides.length<2)return;/* Retry: the VS intro is still covering a battle that is only half set up */
  sbTrack();histSync();
  sdLight();setTimeout(lrFlashApply,0);
  const bgk=SCREEN==='title'?'bg:title':SCREEN==='battle'?'bg:battle':'bg:map';const bg=ART[bgk]?`<div class="bgi" style="${artBg(bgk)}"></div>`:'';
@@ -3605,8 +3626,8 @@ const A={
  dldrawok:()=>duelFinish(-1),dldrawno:()=>{closeModal();toast('Draw declined.')},
  dlres:()=>{if(!B||B.mode!=='duel'||B.sb||B.over||!canAct())return;modal(`<div class="ttl">Resign?</div><p>${esc(me().name)} gives up and ${esc(foe(me()).name)} wins.</p><div class="row2">${bt('Resign','dlresok','','r')}${bt('Keep playing','close','','y')}</div>`)},
  dlresok:()=>{if(!B||B.over)return;duelFinish(1-B.sides.indexOf(me()))},
- duelcpu:()=>modal(`<div class="ttl">Choose the Computer</div><div class="dmode blv">${BOT_LV.map(([k,n,x])=>`<button data-act="duelgo" data-arg="${k}" class="${(META.botLv||'regular')===k?'last':''}"><b>${n}</b><small>${x}</small></button>`).join('')}</div>${bt('Back','duel','','y')}`),
- duelgo:k=>{META.botLv=k;saveMeta();closeModal();duelSetup(true,k)},duel2p:()=>{closeModal();duelSetup(false)},
+ duelcpu:()=>modal(`<div class="ttl">Choose the Computer</div><div class="dmode blv">${BOT_LV.map(([k,n,x])=>`<button data-act="duelgo" data-arg="${k}" class="${diffLv()===k?'last':''}"><b>${n}</b><small>${x}</small></button>`).join('')}</div>${bt('Back','duel','','y')}`),
+ duelgo:k=>{closeModal();duelSetup(true,k)},duel2p:()=>{closeModal();duelSetup(false)},
  rematch:()=>{closeModal();if(DUEL&&DUEL.p&&DUEL.p[0]&&DUEL.p[1])duelStart();else duelSetup()},
  sbopen:()=>{closeModal();sbInit();SCREEN='sbx';render()},sbsetup:()=>{closeModal();B=null;if(RUN&&RUN.sb)RUN=null;sbInit();SCREEN='sbx';render()},
  sbgo:()=>{closeModal();sbStart()},
@@ -3736,7 +3757,8 @@ const A={
   <div class="lst" style="margin:8px 0">${[['battle','Normal Battle','Win to pick up to 3 cards.'],['event','Event','A student may join your team.'],['rest','Rest','Recover HP, recall retreated students, or remove a card.'],['boss','Boss Battle','Stage 7. Clear it to reach the next round.']].map(([t,n,x])=>`<div class="li"><div class="mleg" style="position:static"><span><i class="${t}">${ico(MICON[t])}</i></span></div><div class="tx"><b>${n}</b><span class="note">${x}</span></div></div>`).join('')}</div>
   <p class="note">Pamphlets this run: ${RUN.pam}.</p>${bt('OK','close','','y')}`),
  perkpill:()=>toast(`Perks are ${RUN&&RUN.perkOn===false?'OFF':'ON'} for this run. Switch them in Perks before a new run.`),
- mapset:()=>modal(`<div class="ttl">Settings</div><div style="display:grid;gap:10px;margin-top:10px">${bt(`Battle speed: x${SPD}`,'spdm','','b')}${bt(`Graphics: ${GFXN[GFX]}`,'gfx')}${bt('How to play','help')}${bt('Card art','artgo')}${bt('Close','close','','y')}</div>`),
+ mapset:()=>modal(`<div class="ttl">Settings</div><div class="dfs"><b>Difficulty</b><div class="seg">${BOT_LV.map(([k,n])=>`<button class="${diffLv()===k?'on':''}" data-act="diff" data-arg="${k}" aria-pressed="${diffLv()===k}">${n}</button>`).join('')}</div><small>${DIFF_TX[diffLv()]}</small></div><div style="display:grid;gap:10px;margin-top:10px">${bt(`Battle speed: x${SPD}`,'spdm','','b')}${bt(`Graphics: ${GFXN[GFX]}`,'gfx')}${bt('How to play','help')}${bt('Card art','artgo')}${bt('Close','close','','y')}</div>`),
+ diff:k=>{META.diff=k;saveMeta();A.mapset()},
  gfx:()=>{try{localStorage.setItem('acnsv2_gfx2',{std:'soft',soft:'vivid',vivid:'std'}[GFX])}catch(e){return toast('Settings can\'t be saved in this browser')}location.reload()},spdm:()=>{A.spd();A.mapset()},
  artgo:()=>{closeModal();MAPPAN=null;SCREEN='art';render()},
  mapretry:()=>modal(`<div class="ttl">Start over?</div><p>Your run goes back to Exploration Round 1 with only Ichika and the starter deck. Pamphlets from this run are lost.</p><div class="row2">${bt('Start over','newRunGo','','r')}${bt('Cancel','close')}</div>`),
