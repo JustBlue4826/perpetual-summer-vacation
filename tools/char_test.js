@@ -8,10 +8,11 @@ window.__charTest = async function () {
   const hp = X => X.units.reduce((a, u) => a + u.hp, 0), D4 = ['tsurugi', 'ichika', 'hasumi', 'azusa'], quiet = ['ichika', 'hasumi', 'azusa', 'iori'];
 
   // 1 Nagisa
-  go(['ichika', 'nagisa'], ['koharu'], quiet); let f = O.units[0], h = f.hp; ex(); ok('Nagisa: ally EX, alone = 1 damage to the front', h - f.hp === 3 + 1, h - f.hp);
-  h = f.hp; await sp(0); ok('Nagisa: ally SP = 1', h - f.hp === 1, h - f.hp);
-  go(['ichika', 'nagisa', 'mika', 'seia'], [], quiet); f = O.units[0]; h = f.hp; ex(); ok('Nagisa: with Mika and Seia = 3', h - f.hp === 3 + 3, h - f.hp);
-  go(['nagisa', 'ichika'], [], quiet); f = O.units[0]; h = f.hp; ex(); ok('Nagisa: her own EX counts too', h - f.hp === 1, h - f.hp);
+  go(['ichika', 'nagisa'], ['koharu'], quiet); const N = i => S.units[i].naN = 1; let f = O.units[0], h = f.hp; ex(); ok('Nagisa: 1st ally EX = nothing extra', h - f.hp === 3, h - f.hp);
+  h = f.hp; await sp(0); ok('Nagisa: 2nd (an SP) = 1 to the front', h - f.hp === 1, h - f.hp);
+  go(['ichika', 'nagisa'], [], quiet); N(1); f = O.units[0]; h = f.hp; ex(); ok('Nagisa: 2nd as an EX = 1', h - f.hp === 3 + 1, h - f.hp);
+  go(['ichika', 'nagisa', 'mika', 'seia'], [], quiet); N(1); f = O.units[0]; h = f.hp; ex(); ok('Nagisa: with Mika and Seia = 3', h - f.hp === 3 + 3, h - f.hp);
+  go(['nagisa', 'ichika'], [], quiet); N(0); f = O.units[0]; h = f.hp; ex(); ok('Nagisa: her own EX counts too', h - f.hp === 1, h - f.hp);
   { let c = [0, 0, 0]; for (let i = 0; i < 2000; i++) { S.units[0].ctr = 0; E.endPhaseCleanup(S); c[Math.min(2, S.units[0].ctr)]++; } ok('Nagisa: Counter 25% of phases, I or II', c[1] + c[2] > 420 && c[1] + c[2] < 580 && c[1] > 170 && c[2] > 170, `none ${c[0]}, I ${c[1]}, II ${c[2]} of 2000`); }
 
   // 2-3 Ui
@@ -48,5 +49,24 @@ window.__charTest = async function () {
 
   // 12 Kisaki, through the real EX button code
   go(['kisaki_sw', 'ichika'], [], ['mika']); { const k = S.units[0], ph = S.ph; const L = []; for (let i = 0; i < 3; i++) { B.busy = false; await E.useEx(); await new Promise(r => setTimeout(r, 60)); L.push((k.form || 'normal') + ' cost ' + S.cost); } ok('Kisaki: EX three times in one phase', S.ph === ph && B.act === 0 && S.cost === 8 && !k.form, L.join(', ')); ok('Kisaki: +3 cost next phase', S.nx === 3, S.nx); await E.useSp; E.swapIdx(S, 1); B.busy = false; await E.useEx(); await new Promise(r => setTimeout(r, 900)); ok('Kisaki: another striker\'s EX still ends the phase', B.act === 1, B.act); }
+
+  // 13 Nanami
+  go(['nanami', 'ichika'], [], ['mika', 'hasumi', 'azusa']); { let fr = 0, bk = 0; for (let i = 0; i < 2000; i++) { O.units.forEach(u => { u.hp = 200; u.noSw = false; }); E.runEx(S, S.units[0]); O.units[0].hp === 197 ? fr++ : O.units[0].hp === 198 && O.units[1].hp + O.units[2].hp === 399 ? bk++ : 0; } ok('Nanami: the extra hit goes to the front half the time', fr + bk === 2000 && fr > 900 && fr < 1100, `front ${fr}, back ${bk}`); }
+
+  // 14 second player starts with 1 more card
+  go(quiet, [], quiet); ok('Duel: second side starts with 1 more card', O.hand.length === S.hand.length + 1, `${S.hand.length} and ${O.hand.length}`);
+
+  // 15 Standoff: every EX, SP, passive and card in the game, nobody enters or leaves the front row
+  { const bad = [], done = { ex: 0, sp: 0, card: 0, ph: 0 }, err = [];
+    const run = async (name, a, sa, f, reps = 6) => { for (let r = 0; r < reps; r++) { go(a, sa, ['hasumi', 'tsurugi', 'azusa', 'iori']); B.sides.forEach(X => X.units.forEach((u, i) => u.hp = 60 + (r % 2 ? i : -i) * 9)); B.standoff = 1; B.soStart = 0; const fr = B.sides.map(X => X.units[0].uid); try { await f(); } catch (e) { err.push(name + ': ' + e.message); } if (B.standoff) B.sides.forEach((X, k) => { if (X.units[0] && X.units[0].uid !== fr[k]) bad.push(name + (k ? ' (enemy side)' : '')); }); } };
+    const T3 = ['mika', 'ichika', 'koharu'], CD = __T.CD;
+    for (const id of Object.keys(UN)) { const d = UN[id]; if (d.sp) { done.sp++; await run('SP ' + id, T3, [id], async () => { S.cost = 10; await sp(0, S.units[1]); }); continue; }
+      const al = T3.filter(x => x !== id);
+      done.ex++; await run('EX ' + id, [id, ...al], [], () => E.runEx(S, S.units[0], S.units[1])); await run('EX ' + id + ' from the back', [...al, id], [], () => E.runEx(S, S.units[2], S.units[0]));
+      if (d.forms) for (const f of Object.keys(d.forms)) await run('EX ' + id + ' ' + f, [id, ...al], [], () => { S.units[0].form = f; E.runEx(S, S.units[0], S.units[1]); });
+      done.ph++; await run('phases ' + id, [...al, id], [], () => { for (let i = 0; i < 2; i++) { E.endPhaseCleanup(S); E.startPhase(O); E.endPhaseCleanup(O); E.startPhase(S); } }); }
+    for (const k of Object.keys(CD)) { if (['breakoff', 'limit', 'lastresort'].includes(k)) continue; done.card++; const t = CD[k].tg || ''; await run('card ' + k, T3, [], () => CD[k].p && CD[k].p(S, /enemy/i.test(t) ? O.units[1] : S.units[1], { k, id: 1, bonus: 0 })); }
+    ok('Standoff: nothing moves the front row', !bad.length, `${done.ex} EX, ${done.sp} SP, ${done.ph} passives, ${done.card} cards; moved: ${[...new Set(bad)].join(', ') || 'none'}`); ok('Standoff: no errors', !err.length, [...new Set(err)].slice(0, 8).join(' | ')); }
+  go(['seia', 'mika', 'ichika'], [], quiet); { const a = S.units[0], m = S.units[1]; B.standoff = 1; ex(S, m); ok('Standoff: Seia stays, Mika still gets +2', S.units[0] === a && m.pow === UN.mika.p + 2, m.pow); B.standoff = 0; ex(S, m); ok('Seia switches again once it is over', S.units[0] === m); }
   return R;
 };

@@ -1707,7 +1707,10 @@ const taken=S=>S.units.filter(u=>!u.xs).length;
 function summon(S,id,sup=true,xs=false){if(xs?S.units.filter(u=>u.xs).length>=2:taken(S)>=S.slots)return null;const u=mkU(id,{sup});if(xs){u.xs=1;let q=S.slots;while(S.units.some(x=>x.pos===q))q++;u.pos=q}else u.pos=freePos(S);
  if(B&&B.mode==='run'&&S===B.sides[1]&&foeLv()==='expert')tough(u);S.units.push(u);if(hOn())hAdd('new',B.sides.indexOf(S),{u:id});log(`${UN[id].n} joins!`);return u}
 function onFront(S,u){hFront(S);const d=UN[u.id];if(d.on&&d.on.toFront)psv(u,()=>d.on.toFront(S,u));psv(u,()=>eqHook(S,u,'toFront'))}
-function swapIdx(S,i,force){if(i<=0||i>=S.units.length)return;if(B&&B.standoff&&!force&&!(S.units[0]&&S.units[0].lrH)&&!(S.units[i]&&S.units[i].lrH)){log('Standoff! No switching.');return}[S.units[0],S.units[i]]=[S.units[i],S.units[0]];onFront(S,S.units[0])}
+/* every switch goes through soStop: during a Standoff nobody enters or leaves the front row (only a released Hina can) */
+const soStop=(S,a,b)=>{if(!(B&&B.standoff)||a===b||(a!==0&&b!==0))return false;if([a,b].some(i=>S.units[i]&&S.units[i].lrH))return false;log('Standoff! No switching.');return true};
+function trade(S,u,t){const i=S.units.indexOf(u),j=S.units.indexOf(t);if(i<0||j<0||i===j||soStop(S,i,j))return;[S.units[i],S.units[j]]=[S.units[j],S.units[i]];if(!i||!j)onFront(S,S.units[0])}
+function swapIdx(S,i,force){if(i<=0||i>=S.units.length)return;if(!force&&soStop(S,0,i))return;[S.units[0],S.units[i]]=[S.units[i],S.units[0]];onFront(S,S.units[0])}
 function switchRandom(S,u){const i=S.units.indexOf(u);if(i<0)return;if(B&&B.standoff&&i===0){log('Standoff! No switching.');return}const others=S.units.map((x,j)=>j).filter(j=>j!==i&&!(B&&B.standoff&&j===0));if(!others.length)return;const j=pick(others);
  [S.units[i],S.units[j]]=[S.units[j],S.units[i]];if(S.units[0]!==u||j===0)onFront(S,S.units[0])}
 let EQNO=false;
@@ -1749,12 +1752,12 @@ const UN={
  hasumi:{n:'Hasumi (Swimsuit)',s:'Hasumi',jp:'ハスミ（水着）',hp:11,c:3,p:5,tags:['Trinity','Justice'],ex:'Deal {p} to the front enemy.',exf:(S,u)=>hitFront(S,pw(u)),
   ps:'After you play an Equipment card: +1 EX power this phase.',on:{equipPlayed:(S,u)=>{u.powPh++;fx(u,'+1 PWR','blk')}}},
  nagisa:{n:'Nagisa (Swimsuit)',s:'Nagisa',jp:'ナギサ（水着）',hp:9,c:7,p:4,tags:['Trinity','TeaParty'],ex:'Deal {p} to every enemy in the back row, then switch with a random ally.',exf:(S,u)=>{hitBacks(S,pw(u));switchRandom(S,u)},
-  ps:"After every ally's EX or SP Skill: Deals 1 damage to the front-row enemy. (Repeats for the user and for every ally \"Mika (Swimsuit)\" and \"Seia (Swimsuit)\".) At the end of user's Phase: 25% chance to give the front-row ally Counter I or Counter II.",
-  on:{afterEx:S=>nagiHit(S),afterSp:S=>nagiHit(S),end:S=>{if(S.units[0]&&Math.random()<.25)giveSt(S.units[0],'counter',1+rnd(2))}}},
+  ps:"After every 2nd EX or SP Skill used by your side: Deals 1 damage to the front-row enemy. (Repeats for the user and for every ally \"Mika (Swimsuit)\" and \"Seia (Swimsuit)\".) At the end of user's Phase: 25% chance to give the front-row ally Counter I or Counter II.",
+  on:{afterEx:(S,u)=>nagiHit(S,u),afterSp:(S,u)=>nagiHit(S,u),end:S=>{if(S.units[0]&&Math.random()<.25)giveSt(S.units[0],'counter',1+rnd(2))}}},
  mika:{n:'Mika (Swimsuit)',s:'Mika',jp:'ミカ（水着）',hp:10,c:5,p:7,tags:['Trinity','TeaParty'],ex:'Deal {p} to the front enemy.',exf:(S,u)=>hitFront(S,pw(u)),
   ps:"When Swapping to the Front: Deals 2 damage to a random Rear enemy.",on:{toFront:(S,u)=>{const O=foe(S);const t=pick(backs(O));if(t)hit(O,t,2)}}},
  seia:{n:'Seia (Swimsuit)',s:'Seia',jp:'セイア（水着）',hp:11,c:1,p:0,tags:['Trinity','TeaParty'],tg:'allyOther',ex:'Give another ally +2 EX power and switch places with her.',
-  exf:(S,u,t)=>{if(!t)return;buff(t,2);const i=S.units.indexOf(u),j=S.units.indexOf(t);[S.units[i],S.units[j]]=[S.units[j],S.units[i]];onFront(S,S.units[0])},
+  exf:(S,u,t)=>{if(!t)return;buff(t,2);trade(S,u,t)},
   ps:"After another Tea Party Striker's EX Skill is activated: Increases Front ally Striker's EX Skill Power by 1. Immune to Flame. At the start of user's Phase: The front ally becomes immune to Flame for 1 turn and gains 1 shield if they have none.",
   on:{afterEx:(S,u,a)=>{if(a!==u&&has(a,'TeaParty')&&S.units[0])buff(S.units[0],1)},start:(S,u)=>{const f=S.units[0];if(!f)return;if(f!==u)f.fim=1;if(!(f.sh>0))shield(f,1)}}},
  azusa:{n:'Azusa (Swimsuit)',s:'Azusa',jp:'アズサ（水着）',hp:10,c:1,p:2,tags:['Trinity','MakeUpWork'],ex:'Deal {p} to the front enemy, then draw 1.',exf:(S,u)=>{hitFront(S,pw(u));draw(S,1)},
@@ -1892,7 +1895,7 @@ const UN={
   ps:"Every 3rd phase of yours: gain a Charge (max 1). If she has a Charge, her EX Skill uses it and doesn't end your phase.",on:{start:(S,u)=>{if(S.ph%3===0&&!u.chg){u.chg=1;fx(u,'CHARGE','blk')}}},badge:u=>u.chg?'CHARGE':''},
  kokoro:{n:'Kokoro',s:'Kokoro',jp:'ココロ',hp:12,c:4,p:0,tags:['Odyssey','DivingClub'],tg:'allyOther',tgOpt:1,
   ex:"A chosen ally gets +2 EX power for her next EX Skill, then Kokoro switches places with her and Submerges (back-row hits can't reach her). Her next EX Skill becomes Surfacing!. If she is the only one left, she doesn't switch.",
-  exf:(S,u,t)=>{if(t&&S.units.includes(t)&&t!==u){t.nx=(t.nx||0)+2;fx(t,'+2 NEXT EX','blk');const i=S.units.indexOf(u),j=S.units.indexOf(t);[S.units[i],S.units[j]]=[S.units[j],S.units[i]];onFront(S,S.units[0])}u.sub=1;u.form='surf';fx(u,'SUBMERGED','blk')},
+  exf:(S,u,t)=>{if(t&&S.units.includes(t)&&t!==u){t.nx=(t.nx||0)+2;fx(t,'+2 NEXT EX','blk');trade(S,u,t)}u.sub=1;u.form='surf';fx(u,'SUBMERGED','blk')},
   forms:{surf:{c:0,tg:null,exn:'Surfacing!',ex:'Deal 3 to the front enemy and 1 to a random back-row enemy, then she surfaces. Her next EX Skill becomes Diving, Start! again. Doesn\'t end your phase.',
    exf:(S,u)=>{const O=foe(S);hit(O,O.units[0],3+pw(u));const b=pick(backsT(O));if(b)hit(O,b,1);u.sub=0;u.form=null;u.keepPh=1}}},
   ps:"Start of each of her phases: recover 1 HP (up to max). Every 3rd phase of yours: deal 1 to a random enemy, and it gets -1 EX power.",on:{start:(S,u)=>{if(u.hp<u.max)heal(u,1);if(S.ph%3!==0)return;const O=foe(S),t=pick(O.units);if(!t)return;hit(O,t,1);if(O.units.includes(t)&&t.pow>0)buff(t,-1)}},badge:u=>u.sub?'SUBMERGED':''},
@@ -1900,8 +1903,8 @@ const UN={
   exf:(S,u)=>{heal(u,hv(u,3));const O=foe(S),f=O.units[0];hit(O,f,pw(u));if(f&&O.units.includes(f)&&Math.random()<.3)expose(f,S);u.nx=(u.nx||0)+1},
   ps:'When her EX Skill hits: 30% chance the target is Exposed (takes +1 damage from every hit) until your next phase.'},
  nanami:{n:'Nanami',s:'Nanami',jp:'ナナミ',hp:12,c:3,p:2,tags:['Odyssey','SevenPrisoners'],anim:'slash',
-  ex:"Deal {p} to the front enemy and 1 to a random back-row enemy (to the front enemy if there is no back row). The front enemy can't switch next phase. Then recover {h1}~{h2} HP.",
-  exf:(S,u)=>{const O=foe(S),f=O.units[0],loc=anyZone();hit(O,f,pw(u)+(loc?1:0));if(f&&O.units.includes(f))f.noSw=true;const b=pick(backsT(O));hit(O,b||O.units[0],1);heal(u,loc?hv(u,2):hv(u,1)+rnd(2))},
+  ex:"Deal {p} to the front enemy and 1 to a random back-row enemy (50% chance to hit the front enemy instead; always if there is no back row). The front enemy can't switch next phase. Then recover {h1}~{h2} HP.",
+  exf:(S,u)=>{const O=foe(S),f=O.units[0],loc=anyZone();hit(O,f,pw(u)+(loc?1:0));if(f&&O.units.includes(f))f.noSw=true;const b=Math.random()<.5?null:pick(backsT(O));hit(O,b||O.units[0],1);heal(u,loc?hv(u,2):hv(u,1)+rnd(2))},
   ps:'While any Location card is in play: her EX Skill deals 1 more damage and always recovers 2 HP.'},
  /* ---- new specials ---- */
  shiroko_sw:{n:'Shiroko (Swimsuit)',s:'Shiroko',jp:'シロコ（水着）',sp:1,c:3,cd:3,p:3,tags:['Abydos','Countermeasure'],tg:'enemyAny',ex:'Deal {p} to a chosen enemy. It is Exposed (takes +1 damage from every hit) until your next phase.',
@@ -1945,7 +1948,7 @@ const UN={
  spkasumi:{n:'Kasumi (Swimsuit)',tags:['Gehenna', 'HotSprings'],s:'Kasumi',sp:1,cd:3,p:1,ex:'Deal {p} to ALL strikers, friend and foe.',exf:(S,s)=>{hitAll(S,s.pow);[...S.units].forEach(x=>hit(S,x,s.pow));s.fired=1},
   ps:'End of a phase where she used her skill: puts a Pile of Explosives into an empty space on YOUR side.',on:{end:(S,s)=>{if(s.fired){s.fired=0;summon(foe(S),'pile',true)}}}},
 };
-const nagiHit=S=>{const n=1+cnt(S,x=>x.id==='mika'||x.id==='seia');for(let i=0;i<n;i++)hitFront(S,1)};
+const nagiHit=(S,u)=>{u.naN=(u.naN||0)+1;if(u.naN%2)return;const n=1+cnt(S,x=>x.id==='mika'||x.id==='seia');for(let i=0;i<n;i++)hitFront(S,1)};
 const uiEx=(S,u)=>{u.uiN=(u.uiN||0)+1;if(u.uiN%3===0)uiClue(S,u)};
 function uiClue(S,u){u.clue=(u.clue||0)+1;fx(u,'+CLUE','blk');if(u.clue>=3){u.clue=0;S.units.forEach(x=>buff(x,1))}}
 function kaiten(S,u){S.units.filter(x=>x!==u).forEach(x=>{heal(x,2);buff(x,1)});retreat(S,u,false)}
@@ -2556,7 +2559,7 @@ function foeFront(){const E=B.sides[1];if(E.units.length<2||B.standoff)return 0;
 async function enemyPhase(){const lv=foeLv();
  const P=B.sides[0],E=B.sides[1];B.busy=true;B.ep=true;render();await sleep(350);
  startPhase(E);log('Enemy phase.');render();banner('Enemy Phase','','en');await sleep(1250);if(checkEnd()){B.busy=false;return render()}
- {const f0=E.units[0];const d0=f0&&UN[f0.id];if(d0&&d0.lock&&d0.lock(E,f0)){const i=E.units.findIndex(x=>!(UN[x.id].lock&&UN[x.id].lock(E,x)));if(i>0){swapIdx(E,i,true);log(`${UN[E.units[0].id].s} steps up to the front.`);render();await sleep(400)}}}
+ {const f0=E.units[0];const d0=f0&&UN[f0.id];if(d0&&d0.lock&&d0.lock(E,f0)){const i=E.units.findIndex(x=>!(UN[x.id].lock&&UN[x.id].lock(E,x)));if(i>0&&!B.standoff){swapIdx(E,i);log(`${UN[E.units[0].id].s} steps up to the front.`);render();await sleep(400)}}}
  if(lv==='expert'){const i=foeFront();if(i){swapIdx(E,i);log(`${UN[E.units[0].id].s||UN[E.units[0].id].n} steps up to the front.`);render();await sleep(450)}}
  const f=E.units[0],idle=lv==='silly'&&Math.random()<.35;
  if(idle&&f&&!(f.bld>0)){fx(f,'Daydreaming...','buf');log(`${UN[f.id].s||UN[f.id].n} is daydreaming and does nothing.`);render();await sleep(700)}
@@ -2851,7 +2854,7 @@ function duelSetup(cpu,lv){DUEL={lv:lv||'regular',st:'ban',nb:banN(),bans:[[],[]
 function cpuBan(){if(!DUEL||!DUEL.cpu)return;setTimeout(()=>{if(!DUEL||SCREEN!=='duel')return;const t=banTurn();if(t===1){const ok=DUEL_ROSTER.filter(id=>!DUEL.bans.some(b=>b.includes(id)));if(DUEL.lv==='expert')ok.sort((a,b)=>xpU(b)-xpU(a)).splice(6);DUEL.bans[1].push(ok[Math.floor(Math.random()*ok.length)]);DUEL.ok=[false,true];render();cpuBan()}else if(t<0&&!DUEL.ok[1]){DUEL.ok[1]=true;render()}},D(700))}
 /* the Experienced bot knows which characters and cards win most (tools/run_sim.py, 40,000 Regular duels, Dec 26): it builds 10 legal teams and
    takes the best one, and looks at two cards for every slot */
-const XP_U={nagisa:62,malkuth:61,serika_sw:61,kotone:60,ohr:59,hina:58,mashiro:56,atsuko_sw:56,ui_sw:55,iori:54,tsurugi:54,shiroko_sw:53,mika:50,sayuri:50,ayane_sw:50,yukari_sw:50,nonomi_sw:50,hifumi:50,hanako:49,renge_sw:49,saori_sw:49,izuna:49,hasumi:48,misaki_sw:48,seia:48,nanami:47,azusa:47,hiyori_sw:47,nagusa_sw:46,ichika:45,koharu:45,hoshino_sw:44,sof:44,kokoro:43,ein:43,shizuko:41,kikyou_sw:40,kisaki_sw:39};
+const XP_U={serika_sw:62,kotone:61,malkuth:60,ohr:60,hina:60,mashiro:57,ui_sw:56,atsuko_sw:55,iori:55,shiroko_sw:54,nagisa:53,ayane_sw:52,tsurugi:51,yukari_sw:51,sayuri:50,nanami:50,hasumi:50,nonomi_sw:50,renge_sw:49,hanako:48,saori_sw:48,hiyori_sw:48,hifumi:48,mika:48,izuna:47,seia:47,kokoro:47,azusa:46,misaki_sw:46,koharu:45,nagusa_sw:45,ein:45,shizuko:44,ichika:44,sof:44,hoshino_sw:44,kisaki_sw:40,kikyou_sw:39};
 const XP_C={lastresort:60,mermaid:58,tube:57,steel:54,dive:54,endless:54,culture:53,aim:53,ramen:53,radio:53,castle:52,salvage:52,life:52,limit:52,treasure:52,heist:52,tiger:51,watch:51,lwg:51,confine:51,armband:51,minifan:51,dart:51,imp:51,lunch:51,sling:51,coco:51,cheer:51,cold:51,wish:51,laser:51,icebox:51,stroll:49,moto:49,leisure:49,tea:49,vanitas:49,emerg:49,momo:49,standoff:49,beach:49,subj:49,train:49,body:49,breakoff:49,yoga:49,pbeach:49,heated:49,squad:49,wide:48,crus:48,sweets:48,calc:47,sales:47,hundred:47,omikuji:46,slippers:44,uv:44,diva:44,bag:43,teapot:43,story:43,overdue:41,closed:41};
 const xpU=id=>XP_U[id]??50,xpC=k=>XP_C[baseK(k)]??50;
 function cpuDeck(){if(DUEL.lv!=='expert')return cpuDeck1();let b=null,bv=-1e9;for(let i=0;i<10;i++){const e=cpuDeck1(true),v=[...e.st,...e.sp].reduce((a,id)=>a+xpU(id),0);if(v>bv){bv=v;b=e}}return b}
