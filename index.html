@@ -1920,9 +1920,8 @@ const UN={
  pzs:{n:'Small Perorodzilla',s:'Small Perorodzilla',hp:3,p:1,ai:'all',ex:'Deal {p} to ALL enemies.',exf:(S,u)=>hitAll(S,pw(u)),ps:'Start of phase: in the front row it retreats; in the back row it deals 1 to a random enemy.',
   on:{start:(S,u)=>{if(S.units[0]===u&&S.units.length>1)retreat(S,u,false);else if(S.units[0]!==u)hitRnd(S,1)}}},
  pzl:{n:'Large Perorodzilla',s:'Large Perorodzilla',hp:20,p:3,ai:'front',ex:'Deal {p} to the front enemy, then damage every back-row enemy by the number of Small Perorodzillas.',exf:(S,u)=>{hitFront(S,pw(u));const n=cnt(S,x=>x.id==='pzs');if(n)hitBacks(S,n)},
-  ps:'End of phase: if not alone, gain 99 Barrier until its next phase. If alone, summon a Small Perorodzilla, then take 3 damage.',
-  /* the 99 has to go at its own next phase, like every Barrier in the original: here Barriers stay until broken, so it would pile up and never be beatable */
-  on:{start:(S,u)=>{if(u.pz99!=null){u.sh=Math.min(u.sh,u.pz99);u.pz99=null}},end:(S,u)=>{if(S.units.length>1){u.pz99=u.sh;shield(u,99)}else{summon(S,'pzs',false);hit(S,u,3,{ign:1})}}}},
+  ps:'Start of phase: lose all Barrier. End of phase: if not alone, gain 99 Barrier. If alone, summon a Small Perorodzilla, then take 3 damage.',
+  on:{start:(S,u)=>{u.sh=0},end:(S,u)=>{if(S.units.length>1)shield(u,99);else{summon(S,'pzs',false);hit(S,u,3,{ign:1})}}}},
  /* ---- new strikers (Dec 2026) ---- */
  hoshino_sw:{n:'Hoshino (Swimsuit)',s:'Hoshino',jp:'ホシノ（水着）',hp:12,c:3,p:0,tags:['Abydos','Countermeasure'],ex:'Give every other allied striker +1 EX power, then gain 2 Barrier.',
   exf:(S,u)=>{S.units.filter(x=>x!==u).forEach(x=>buff(x,1));shield(u,2)},
@@ -1942,11 +1941,11 @@ const UN={
   exf:(S,u)=>S.specials.forEach(x=>{x.cd=Math.max(0,x.cd-1);x.pow++}),
   ps:"At the start of user's Phase: deal 1 to the enemy with the highest max HP.",on:{start:(S,u)=>{const O=foe(S);const t=O.units.reduce((a,b)=>!a||b.max>a.max?b:a,null);if(t)hit(O,t,1)}}},
  kisaki_sw:{n:'Kisaki (Swimsuit)',s:'Kisaki',jp:'キサキ（水着）',hp:11,c:2,p:0,tags:['Shanhaijing','Genryumon'],
-  ex:"Your other strikers' next EX Skill costs 1 less, and your next phase starts with +1 cost. Her next 2 EX Skills become Practice: Banzai Calisthenics.",
-  exf:(S,u)=>{S.units.filter(x=>x!==u).forEach(x=>{x.exRed=(x.exRed||0)+1;fx(x,'-1 COST','blk')});nextCost(S,1);u.form='banzai';u.bz=2;u.keepPh=1},
-  forms:{banzai:{c:0,exn:'Practice: Banzai Calisthenics',ex:'Your next phase starts with +1 cost. After 2 uses, this changes back to Announcement: Closed Today.',
-   exf:(S,u)=>{nextCost(S,1);u.bz=(u.bz||1)-1;if(u.bz<=0)u.form=null;u.keepPh=1}}},
-  ps:'Her EX Skill does not end your phase. Every 8 hits your side deals: recover 2 HP.',on:{dealtHit:(S,u)=>{u.kzN=(u.kzN||0)+1;if(u.kzN%8===0)heal(u,2)}},badge:u=>u.form==='banzai'?`BANZAI ${u.bz}`:''},
+  ex:"All allied strikers, herself included, gain 2 Barrier. Your other strikers' next EX Skill costs 1 less, and your next phase starts with +1 cost. Her next 2 EX Skills become Practice: Banzai Calisthenics.",
+  exf:(S,u)=>{S.units.forEach(x=>shield(x,2));S.units.filter(x=>x!==u).forEach(x=>{x.exRed=(x.exRed||0)+1;fx(x,'-1 COST','blk')});nextCost(S,1);u.form='banzai';u.bz=2},
+  forms:{banzai:{c:0,exn:'Practice: Banzai Calisthenics',ex:'All allied strikers, herself included, gain 2 Barrier. Your next phase starts with +1 cost. After 2 uses, this changes back to Announcement: Closed Today.',
+   exf:(S,u)=>{S.units.forEach(x=>shield(x,2));nextCost(S,1);u.bz=(u.bz||1)-1;if(u.bz<=0)u.form=null}}},
+  ps:'Every 8 hits your side deals: recover 2 HP.',on:{dealtHit:(S,u)=>{u.kzN=(u.kzN||0)+1;if(u.kzN%8===0)heal(u,2)}},badge:u=>u.form==='banzai'?`BANZAI ${u.bz}`:''},
  saori_sw:{n:'Saori (Swimsuit)',s:'Saori',jp:'サオリ（水着）',hp:10,c:4,p:2,tags:['Arius','AriusSquad'],ex:'Deal {p} to the front enemy and Chill it (1 damage at the start of each of its phases and +1 EX cost, 3 times), then deal 1 to every back-row enemy.',
   exf:(S,u)=>{const O=foe(S),f=O.units[0];hit(O,f,pw(u));if(O.units.includes(f))chill(f,3);hitBacks(S,1)},
   ps:"Every 3rd phase of yours: +2 EX power this phase.",on:{start:(S,u)=>{if(S.ph%3===0){u.powPh+=2;fx(u,'+2 PWR','blk')}}}},
@@ -2926,7 +2925,7 @@ function duelSetup(cpu,lv){DUEL={lv:lv||'regular',st:'ban',nb:banN(),bans:[[],[]
 function cpuBan(){if(!DUEL||!DUEL.cpu)return;setTimeout(()=>{if(!DUEL||SCREEN!=='duel')return;const t=banTurn();if(t===1){const ok=DUEL_ROSTER.filter(id=>!DUEL.bans.some(b=>b.includes(id)));if(DUEL.lv==='expert')ok.sort((a,b)=>xpU(b)-xpU(a)).splice(6);DUEL.bans[1].push(ok[Math.floor(Math.random()*ok.length)]);DUEL.ok=[false,true];render();cpuBan()}else if(t<0&&!DUEL.ok[1]){DUEL.ok[1]=true;render()}},D(700))}
 /* the Experienced bot knows which characters and cards win most (tools/run_sim.py, 40,000 Regular duels, Dec 26): it builds 10 legal teams and
    takes the best one, and looks at two cards for every slot */
-const XP_U={serika_sw:62,kotone:61,malkuth:60,ohr:60,hina:59,mashiro:57,ui_sw:56,iori:56,atsuko_sw:55,nagisa:53,shiroko_sw:53,tsurugi:53,ayane_sw:51,yukari_sw:51,sayuri:51,hanako:50,saori_sw:50,nanami:49,nonomi_sw:49,hasumi:49,mika:49,hifumi:49,renge_sw:48,misaki_sw:48,izuna:47,azusa:47,seia:47,hiyori_sw:47,ichika:46,koharu:45,kokoro:45,nagusa_sw:45,sof:44,ein:44,hoshino_sw:43,shizuko:43,kisaki_sw:40,kikyou_sw:39};
+const XP_U={serika_sw:62,kotone:61,malkuth:60,ohr:60,hina:59,mashiro:57,ui_sw:56,iori:56,atsuko_sw:55,nagisa:53,shiroko_sw:53,tsurugi:53,ayane_sw:51,yukari_sw:51,sayuri:51,hanako:50,saori_sw:50,nanami:49,nonomi_sw:49,hasumi:49,mika:49,hifumi:49,renge_sw:48,misaki_sw:48,izuna:47,azusa:47,seia:47,hiyori_sw:47,ichika:46,koharu:45,kokoro:45,nagusa_sw:45,sof:44,ein:44,hoshino_sw:43,shizuko:43,kisaki_sw:49,kikyou_sw:39};
 const XP_C={lastresort:60,mermaid:58,tube:57,steel:54,dive:54,endless:54,culture:53,aim:53,ramen:53,radio:53,castle:52,salvage:52,life:52,limit:52,treasure:52,heist:52,tiger:51,watch:51,lwg:51,confine:51,armband:51,minifan:51,dart:51,imp:51,lunch:51,sling:51,coco:51,cheer:51,cold:51,wish:51,laser:51,icebox:51,stroll:49,moto:49,leisure:49,tea:49,vanitas:49,emerg:49,momo:49,standoff:49,beach:49,subj:49,train:49,body:49,breakoff:49,yoga:49,pbeach:49,heated:49,squad:49,wide:48,crus:48,sweets:48,calc:47,sales:47,hundred:47,omikuji:46,slippers:44,uv:44,diva:44,bag:43,teapot:43,story:43,overdue:41,closed:41};
 const xpU=id=>XP_U[id]??50,xpC=k=>XP_C[baseK(k)]??50;
 function cpuDeck(){if(DUEL.lv!=='expert')return cpuDeck1();let b=null,bv=-1e9;for(let i=0;i<10;i++){const e=cpuDeck1(true),v=[...e.st,...e.sp].reduce((a,id)=>a+xpU(id),0);if(v>bv){bv=v;b=e}}return b}
