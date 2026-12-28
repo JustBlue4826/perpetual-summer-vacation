@@ -1623,9 +1623,9 @@ let MC=null,DV=null;   /* My Cards panel and the big card detail view (both draw
 let RUN=null,B=null,DUEL=null,SCREEN='title',UID=0,FX=[],SEL=null,TGT=null,PASS=false,META={pam:0,perks:{}};
 const foe=S=>B.sides[0]===S?B.sides[1]:B.sides[0];
 const backs=S=>S.units.slice(1);
-/* +EX power counts half on these (Dec 27, Lily: every +1 went on all of their hits). i = which hit: an odd +1 lands on every 2nd hit, so it is exactly half.
-   Their own Limit Release power (lrA) and any -EX power count in full. */
-const HALF_EX={hina:1,ohr:1};
+/* +EX power counts half on Hina (Dec 27, Lily: every +1 went on all of her hits; Ohr was tried too and taken off again). i = which hit: an odd +1 lands on every 2nd hit, so it is exactly half.
+   Her own Limit Release power (lrA) and any -EX power count in full. */
+const HALF_EX={hina:1};
 const pw=(u,i=0)=>{const v=u.pow+u.powPh+(u.nxLive||0);if(HALF_EX[u.id]){const b=(UN[u.id].p||0)+(u.lrA||0),x=v-b;if(x>0)return b+Math.floor(x/2)+(x%2&&i%2===0?1:0)}return Math.max(0,v)};
 const pwRaw=u=>Math.max(0,u.pow+u.powPh+(u.nxLive||0));   /* the number itself, before halving (sandbox editor) */
 const pwT=u=>pw(u)===pw(u,1)?pw(u):pw(u,1)+'~'+pw(u);
@@ -1946,8 +1946,8 @@ const UN={
   ps:'At the end of her phase: allied Malkuth gains 1 shield.',on:{end:(S,u)=>S.units.filter(x=>x.id==='malkuth').forEach(x=>shield(x,1))}},
  sof:{n:'Sof',s:'Sof',jp:'ソフ',hp:8,c:3,p:3,ai:'front',tags:['Decagrammaton'],ex:'Deal {p} to the front enemy, then switch with a random ally.',exf:(S,u)=>{hitFront(S,pw(u));switchRandom(S,u)},
   ps:'At the start of her phase: if her HP is full, +1 EX power this phase.',on:{start:(S,u)=>{if(u.hp>=u.max){u.powPh++;fx(u,'+1 PWR','blk')}}}},
- ohr:{n:'Ohr',s:'Ohr',jp:'オウル',hp:9,c:2,p:1,ai:'back',tags:['Decagrammaton'],ex:'Deal {p} to every back-row enemy, then all allies gain 1 shield.',exf:(S,u)=>{const O=foe(S);shuffle([...backsT(O)]).forEach((t,i)=>hit(O,t,pw(u,i)));S.units.forEach(x=>shield(x,1))},
-  ps:'Battle start: all allies gain 2 shield. +EX power effectiveness is halved.',on:{gameStart:S=>S.units.forEach(x=>shield(x,2))}},
+ ohr:{n:'Ohr',s:'Ohr',jp:'オウル',hp:9,c:2,p:1,ai:'back',tags:['Decagrammaton'],ex:'Deal {p} to every back-row enemy, then all allies gain 1 shield.',exf:(S,u)=>{hitBacks(S,pw(u));S.units.forEach(x=>shield(x,1))},
+  ps:'Battle start: all allies gain 2 shield.',on:{gameStart:S=>S.units.forEach(x=>shield(x,2))}},
  /* enemy specials */
  spdsk:{n:'Delinquent Sukeban',tags:['Sukeban'],s:'Delinquent Sukeban',sp:1,cd:2,p:2,ex:'Deal {p} to the front enemy.',exf:(S,s)=>hitFront(S,s.pow),ps:'Wait and observe the battle.'},
  spturret:{n:'Water Gun Turret',s:'Water Gun Turret',sp:1,cd:3,p:1,ready:s=>s.reload,ex:'Hit the enemy with the most HP once per card in your hand. Needs a reload first.',
