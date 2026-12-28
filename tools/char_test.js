@@ -78,5 +78,33 @@ window.__charTest = async function () {
 
   // 17 Azusa: the cost comes back 2 times per phase, also for the player's button
   { go(['azusa', 'mika', 'ichika'], [], quiet); const A = __T.A, L = [], sw = () => { S.cost = 5; A.swap(S.units[1].uid); L.push(S.cost); }; S.human = true; S.bot = false; for (let i = 0; i < 4; i++) sw(); E.endPhaseCleanup(S); E.startPhase(S); sw(); ok('Azusa: free, free, 1, 1, next phase free', L.join() === '5,5,4,4,5', L.join()); }
+
+  // 18 Dec 28 sheet: cards, students, enemies
+  { const has = k => S.disc.some(c => c.k === k), play = async (k, t) => { S.cost = 10; S.disc = []; S.hand = [{ id: 9e5 + Math.random(), k, pm: 0, ph: 0, bonus: 0 }]; const c = S.hand[0]; B.act = 0; E.playCardNow(0, t); return c; };
+    for (const k of ['emerg', 'retri', 'tea']) { go(['ichika'], [], quiet); S.human = true; S.bot = false; await play(k); ok(`${k}: single use, not in the discard pile`, !has(k)); }
+    go(['ichika'], [], quiet); S.human = true; S.bot = false; await play('fsa'); ok('Full Speed Ahead still goes to the discard pile', has('fsa'));
+    go(['ichika'], ['koharu'], quiet); S.human = true; S.specials[0].cd = 3; await play('train'); ok('Training: cooldown -2', S.specials[0].cd === 1, S.specials[0].cd);
+    go(['ichika'], [], quiet); S.human = true; S.deck = [{ id: 1, k: 'heat', pm: 0, ph: 0 }]; await play('shootp'); ok('Shooting Preparations: 3 Rapid, draw 1', S.hand.filter(c => c.k === 'rapid').length === 1 && S.deck.filter(c => c.k === 'rapid').length === 2);
+    go(['ichika'], [], quiet); S.human = true; await play('uv', S.units[0]); ok('Perfect UV Protection: 4', S.units[0].sh === 4, S.units[0].sh); }
+  { go(['tpvet', 'ichika'], [], quiet); O.units.forEach((u, i) => { u.hp = 10 + i; u.sh = 5; }); const t = O.units[O.units.length - 1], h = t.hp; ex(); ok('Veteran Tea Party Officer: 1 true damage', h - t.hp === 1 && t.sh === 5, h - t.hp); }
+  { go(['ichika'], [], ['pzl', 'pzs']); const z = O.units[0]; O.effects = []; const end = () => E.endPhaseCleanup(O), st = () => E.startPhase(O); end(); ok('Perorodzilla: 99 Barrier while not alone', z.sh === 99, z.sh); st(); ok('... gone at its next phase', z.sh === 0, z.sh); O.units.length = 1; const h = z.hp; end(); ok('... alone: a small one comes, 3 damage', O.units.length === 2 && h - z.hp === 3, h - z.hp); }
+  { go(['ichika'], [], ['statue']); const z = O.units[0]; z.max = 10; z.hp = 10; E.runEx(O, z); ok('Statue: HP + Barrier = max HP', z.hp === 8 && z.sh === 2, `${z.hp}+${z.sh}`); z.sh = 1; E.runEx(O, z); ok('Statue: tops up what was broken', z.hp + z.sh === 10, `${z.hp}+${z.sh}`); }
+  { const e = __T.ENC, names = f => [...e[f].battle, ...e[f].boss].map(b => b.n), bs = f => e[f].boss.find(b => /Perorodzilla/.test(b.n)); ok('Perorodzilla: 1 small in Round 2, 3 small + effect in Round 3', bs(2).u.length === 2 && !bs(2).fx && bs(3).u.length === 4 && bs(3).fx[0] === 'oxygen');
+    ok('Every enemy exists', Object.values(e).every(r => [r.first, ...r.battle, ...r.boss].filter(Boolean).every(b => [...b.u, ...(b.sp || [])].every(x => UN[x.id || x])))); }
+
+  // 19 perks, in a real run battle
+  { const M = __T.META, keep = M.perks, run = async (pk, team = ['ichika'], hp = {}) => { M.perks = Object.fromEntries(pk.map(k => [k, 1])); __T.A.newRunGo(); const R = __T.RUN; R.st = team.map(id => ({ id, hp: hp[id] || UN[id].hp, max: UN[id].hp, pos: -1 })); R.fight = { type: 'battle', enc: { n: 'Test', u: ['drum'] } }; R.pre = JSON.stringify(R.st); __T.beginRunBattle(); await new Promise(r => setTimeout(r, 30)); B = __T.B; S = B.sides[0]; const c0 = S.hand.map(c => E.cc(S, c)); __T.A.ohStart(); await new Promise(r => setTimeout(r, 30)); return [S, c0, S.hand.map(c => E.cc(S, c))]; };
+    const sum = a => a.reduce((x, y) => x + y, 0), P = u => u.pow; let q;
+    const t2 = ['ichika', 'mika'];
+    [q] = await run([]); ok('No perks: 3 cost, no Barrier', q.cost === 3 && !q.units[0].sh, q.cost);
+    [q] = await run(['bi1'], ['ichika'], { ichika: 3 }); ok('Battle Intermission I alone: +1 HP', q.units[0].hp >= 4, q.units[0].hp); const solo = q.units[0].hp;
+    [q] = await run(['bi1'], t2, { ichika: 6, mika: 5 }); ok('Battle Intermission I with 2: nothing', q.units[0].hp === 6 && q.units[1].hp === 5);
+    [q] = await run(['bi2'], t2, { ichika: 6, mika: 5 }); ok('Battle Intermission II: one of them +1', q.units[0].hp + q.units[1].hp === 12);
+    [q] = await run(['bi3'], t2, { ichika: 6, mika: 5 }); ok('Battle Intermission III: all +1', q.units[0].hp === 7 && q.units[1].hp === 6);
+    [q] = await run(['sh1'], t2); ok('Sturdy Armor I: 1 on one ally', q.units[0].sh + q.units[1].sh === 1); [q] = await run(['sh2'], t2); ok('Sturdy Armor II: 1 on all', q.units.every(u => u.sh === 1)); [q] = await run(['sh3'], t2); ok('Sturdy Armor III: 2 on all', q.units.every(u => u.sh === 2));
+    [q] = await run(['dmg1'], t2); ok('Damage Boost I: not with 2', P(q.units[0]) === UN.ichika.p); [q] = await run(['dmg1']); ok('Damage Boost I: alone +1', P(q.units[0]) === UN.ichika.p + 1); [q] = await run(['dmg2'], t2); ok('Damage Boost II: only Ichika', P(q.units[0]) === UN.ichika.p + 1 && P(q.units[1]) === UN.mika.p); [q] = await run(['dmg3'], t2); ok('Damage Boost III: all', P(q.units[1]) === UN.mika.p + 1);
+    let a, b; [q, a, b] = await run(['sw1']); ok('Swift Action I: 1 card 1 less', sum(a) - sum(b) === 1, `${a} > ${b}`); [q, a, b] = await run(['sw2']); ok('Swift Action II: all 1 less', b.every((x, i) => x === Math.max(0, a[i] - 1)), `${a} > ${b}`); [q, a, b] = await run(['sw3']); ok('Swift Action III: all 2 less', b.every((x, i) => x === Math.max(0, a[i] - 2)), `${a} > ${b}`);
+    [q] = await run(['rein']); const c1 = q.cost; E.startPhase(q); ok('Reinforcements: +1 cost every phase', c1 === 4 && q.cost === 5, `${c1}, ${q.cost}`);
+    ok('Perk tree: 26 perks, all parents exist', __T.PERKS.length === 26 && __T.PERKS.every(p => p.pa.every(k => __T.PERKS.some(x => x.k === k))), __T.PERKS.length); M.perks = keep; }
   return R;
 };
