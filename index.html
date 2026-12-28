@@ -1686,8 +1686,8 @@ const hv=(u,b)=>Math.max(0,b+Math.trunc((pw(u)-((UN[u.id]&&UN[u.id].p)||0))*.25)
 const hT=(t,u)=>String(t).replace(/\{h(\d+)\}/g,(_,n)=>u?hv(u,+n):n);
 /* Malkuth's Overflow (Dec 14): +50% damage per full 100% max HP above 100% (200% HP = +50%, 300% = +100% ... capped at +200%) */
 const mkRecoil=(S,u)=>{if(u.hp>0&&S.units.includes(u))hit(S,u,Math.ceil(u.hp*.1),{ign:1,self:1})};
-/* Malkuth: 10% of her max HP + 10% of her current HP on top of her attack (rounded together, not multiplied by Overflow) */
-const mkHp=u=>Math.round(u.max*.1+u.hp*.1);
+/* Malkuth: 10% of her max HP or of her current HP, whichever is higher, on top of her attack (not multiplied by Overflow) */
+const mkHp=u=>Math.round(Math.max(u.max,u.hp)*.1);
 const mkMul=u=>1+Math.min(3,.5*Math.max(0,Math.floor(u.hp/u.max)-1));
 const has=(u,t)=>!!u&&(UN[u.id].tags||[]).includes(t);
 const cnt=(S,f)=>S.units.filter(f).length;
@@ -1992,7 +1992,7 @@ const UN={
  wcloud:{n:'Water Cloud',s:'Water Cloud',hp:4,c:1,p:2,tags:['Abydos'],ex:'Deal {p} to the front enemy.',exf:(S,u)=>hitFront(S,pw(u)),ps:"Ayane's tactical support drone."},
  hammock:{n:'Hammock',s:'Hammock',hp:5,c:0,p:0,tags:['Hyakkiyako'],lock:()=>true,ex:'Kikyou is napping. (No EX Skill.)',exf:()=>{},ps:'While it stands, your strikers get +1 EX power every phase.'},
  /* ---- Decagrammaton (run enemies, also playable in Duel) ---- */
- malkuth:{n:'Malkuth',s:'Malkuth',jp:'マルクト',hp:22,c:6,p:4,ai:'all',tags:['Decagrammaton'],ex:'Deal {p} to the front enemy and 1 to every other enemy. The front enemy also takes damage equal to 10% of her max HP plus 10% of her current HP.',
+ malkuth:{n:'Malkuth',s:'Malkuth',jp:'マルクト',hp:22,c:6,p:4,ai:'all',tags:['Decagrammaton'],ex:'Deal {p} to the front enemy and 1 to every other enemy. The front enemy also takes damage equal to 10% of her max HP (10% of her current HP instead if that is higher).',
   exf:(S,u)=>{const m=mkMul(u),x=mkHp(u),d=n=>Math.round(n*m);if(u.hp<11)hitFront(S,d(1)+x);else{hitFront(S,d(pw(u))+x);hitBacks(S,d(1))}mkRecoil(S,u)},
   intent:(S,u)=>{const m=mkMul(u),x=mkHp(u),d=n=>Math.round(n*m);return u.hp<11?['ATK '+(d(1)+x),'']:['ATK '+(d(pw(u))+x)+' +'+(d(1)),'']},
   ps:'Adaptation: while below 11 HP, her EX Skill only deals 1 (plus the damage from her HP) to the front enemy, and she recovers 6 HP at the start of each of her phases. Overflow: for every full 100% of max HP she has above 100%, she deals 50% more damage (up to +300%). Recoil: after her EX Skill, she takes damage equal to 10% of her current HP (rounded up, ignores Barrier).',on:{start:(S,u)=>{if(u.hp<11)heal(u,6)}}},
@@ -2927,7 +2927,7 @@ function duelSetup(cpu,lv){DUEL={lv:lv||'regular',st:'ban',nb:banN(),bans:[[],[]
 function cpuBan(){if(!DUEL||!DUEL.cpu)return;setTimeout(()=>{if(!DUEL||SCREEN!=='duel')return;const t=banTurn();if(t===1){const ok=DUEL_ROSTER.filter(id=>!DUEL.bans.some(b=>b.includes(id)));if(DUEL.lv==='expert')ok.sort((a,b)=>xpU(b)-xpU(a)).splice(6);DUEL.bans[1].push(ok[Math.floor(Math.random()*ok.length)]);DUEL.ok=[false,true];render();cpuBan()}else if(t<0&&!DUEL.ok[1]){DUEL.ok[1]=true;render()}},D(700))}
 /* the Experienced bot knows which characters and cards win most (tools/run_sim.py, 40,000 Regular duels, Dec 26): it builds 10 legal teams and
    takes the best one, and looks at two cards for every slot */
-const XP_U={serika_sw:62,kotone:61,malkuth:76,ohr:60,hina:59,mashiro:57,ui_sw:56,iori:56,atsuko_sw:55,nagisa:53,shiroko_sw:53,tsurugi:53,ayane_sw:51,yukari_sw:51,sayuri:51,hanako:50,saori_sw:50,nanami:49,nonomi_sw:49,hasumi:49,mika:49,hifumi:49,renge_sw:48,misaki_sw:48,izuna:47,azusa:47,seia:47,hiyori_sw:47,ichika:46,koharu:45,kokoro:45,nagusa_sw:45,sof:44,ein:44,hoshino_sw:43,shizuko:43,kisaki_sw:49,kikyou_sw:39};
+const XP_U={serika_sw:62,kotone:61,malkuth:69,ohr:60,hina:59,mashiro:57,ui_sw:56,iori:56,atsuko_sw:55,nagisa:53,shiroko_sw:53,tsurugi:53,ayane_sw:51,yukari_sw:51,sayuri:51,hanako:50,saori_sw:50,nanami:49,nonomi_sw:49,hasumi:49,mika:49,hifumi:49,renge_sw:48,misaki_sw:48,izuna:47,azusa:47,seia:47,hiyori_sw:47,ichika:46,koharu:45,kokoro:45,nagusa_sw:45,sof:44,ein:44,hoshino_sw:43,shizuko:43,kisaki_sw:49,kikyou_sw:39};
 const XP_C={lastresort:60,mermaid:58,tube:57,steel:54,dive:54,endless:54,culture:53,aim:53,ramen:53,radio:53,castle:52,salvage:52,life:52,limit:52,treasure:52,heist:52,tiger:51,watch:51,lwg:51,confine:51,armband:51,minifan:51,dart:51,imp:51,lunch:51,sling:51,coco:51,cheer:51,cold:51,wish:51,laser:51,icebox:51,stroll:49,moto:49,leisure:49,tea:49,vanitas:49,emerg:49,momo:49,standoff:49,beach:49,subj:49,train:49,body:49,breakoff:49,yoga:49,pbeach:49,heated:49,squad:49,wide:48,crus:48,sweets:48,calc:47,sales:47,hundred:47,omikuji:46,slippers:44,uv:44,diva:44,bag:43,teapot:43,story:43,overdue:41,closed:41};
 const xpU=id=>XP_U[id]??50,xpC=k=>XP_C[baseK(k)]??50;
 function cpuDeck(){if(DUEL.lv!=='expert')return cpuDeck1();let b=null,bv=-1e9;for(let i=0;i<10;i++){const e=cpuDeck1(true),v=[...e.st,...e.sp].reduce((a,id)=>a+xpU(id),0);if(v>bv){bv=v;b=e}}return b}
