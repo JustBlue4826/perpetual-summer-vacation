@@ -1622,19 +1622,31 @@ async function phaseIntro(S,turn){const nc=S.hand.filter(c=>!S.seen.has(c.id));n
  if(window.__FAST){nc.forEach(c=>HIDE.delete(c.id));render();return}
  B.busy=true;render();banner('My Phase','TURN '+turn);await sleep(1250);
  if(nc.length)await animDeal(nc,nc.length===1);B.busy=false;render()}
-/* VS screen lines, written by Lily (sheet "Card game text", tab Speech bubbles). [speaker, who she reacts to on the other team, line].
-   Who = list of ids, or null for anyone. Nobody has a line that fits = no bubbles */
+/* VS screen lines (sheet "Card game text", tab Speech bubbles: typed by Lily or read off her recordings of the original, none invented).
+   [speaker, who she reacts to on the other team, line]. Who = list of ids, or null for anyone. Same speaker + same who twice = said one after the other */
 const VSL=[
+['ichika',['ichika'],"An Impostor!? No way!"],
+['pzl',['azusa','hifumi'],"..."],
+['azusa',['pzl'],"The details are incredible, even down to the bits and pieces."],
+['hifumi',['pzl'],"That's fake... A fake peroro...! But, but...! Nghh..."],
+['spkasumi',['hina'],"Eeeek..!!"],
+['hina',['spkasumi'],"Scram, Kinugawa Kasumi."],
+['spturret',['hasumi'],"..."],
+['hasumi',['spturret'],"Kyah! Who would pull a prank like this... Good thing I was wearing a swimsuit."],
+['skrough',['mika'],"We're the notorious and infamous Thugs! And we're taking over!"],
+['mika',['skrough'],"Heh. I see."],
+['akemi',['izuna'],"Oh, cutie pie. You really think you stand a chance against me?"],
+['izuna',['akemi'],"Perhaps the president did... But Izuna is nowhere near her level."],
+['izuna',['akemi'],"However, Izuna won't back down! A true ninja's weapon is her unwavering heart!"]
 ];
-/* who says what: a line about someone on the other team comes before an "anyone" line. If the one she talks to (or else anybody
-   on that side) has a line back, it follows. a / b = [{id,q(selector),i}] of each side, only those still standing. Gives 0-2 of {en,w,x} */
+/* who says what, as in the original: one pair that has lines about each other talks, the other team first, then your side.
+   No such pair: an "anyone" line from each side that has one. Nobody has a line = no bubbles. a / b = [{id,q(selector),i}], only those still standing */
 function vsLines(a,b,pick=L=>L[Math.random()*L.length|0]){
- const fit=(me,en,from)=>me.flatMap(w=>VSL.filter(l=>l[0]===w.id).flatMap(l=>l[1]?from.filter(o=>l[1].includes(o.id)).slice(0,1).map(o=>({en,w,to:o,x:l[2]})):[{en,w,to:null,x:l[2]}]));
- const best=L=>{const m=L.filter(l=>l.to);return m.length?pick(m):L.length?pick(L):null};
- const first=best([...fit(b,1,a),...fit(a,0,b)]);if(!first)return[];
- const [me,ot]=first.en?[a,b]:[b,a],back=fit(me,first.en?0:1,ot),toMe=back.filter(l=>l.to&&l.to.id===first.w.id);
- const second=best(toMe.filter(l=>first.to&&l.w.id===first.to.id))||best(toMe)||best(back);
- return second?[first,second]:[first]}
+ const to=(w,o)=>VSL.filter(l=>l[0]===w.id&&l[1]&&l[1].includes(o.id)),out=(en,w,L)=>L.map(l=>({en,w,x:l[2]}));
+ const pairs=b.flatMap(e=>a.map(m=>({e,m}))).filter(({e,m})=>to(e,m).length||to(m,e).length);
+ if(pairs.length){const{e,m}=pick(pairs);return[...out(1,e,to(e,m)),...out(0,m,to(m,e))]}
+ const any=(en,T)=>{const L=T.flatMap(w=>VSL.filter(l=>l[0]===w.id&&!l[1]).map(l=>[w,l]));if(!L.length)return[];const[w,l]=pick(L);return out(en,w,[l])};
+ return[...any(1,b),...any(0,a)]}
 /* VS screen before a battle (matches the minigame's intro: teal band over the blurred board, enemy deck on top, yours below,
    name tags either side of the VS. Cards pop in one column at a time; retreated students show greyed out with a red "Retreated" bar) */
 function vsIntro(P,E,name,o={}){return new Promise(res=>{if(window.__FAST)return res();
@@ -1651,7 +1663,7 @@ function vsIntro(P,E,name,o={}){return new Promise(res=>{if(window.__FAST)return
  const say=({en,w,x:txt},at,len)=>setTimeout(()=>{if(done)return;const c=d.querySelectorAll(`.vtray.${en?'en':'me'} ${w.q} .vsl`)[w.i];if(!c)return;const a=st.getBoundingClientRect(),r=c.getBoundingClientRect(),k=a.width/1280,x=(r.left+r.width/2-a.left)/k;
    const b=document.createElement('div');b.className='vsay '+(en?'en':'me');b.textContent=txt;st.appendChild(b);const w2=b.offsetWidth,l=Math.max(30,Math.min(1250-w2,x-Math.min(w2/2,70)));b.style.left=l+'px';b.style.setProperty('--px',(x-l)+'px');
    setTimeout(()=>b.classList.add('out'),D(len))},D(at));
- const L=vsLines(who(P,o.roster),who(E));let at=760;L.forEach(l=>{const len=Math.min(3200,1300+l.x.length*22);say(l,at,len);at+=len+110});
+ const L=vsLines(who(P,o.roster),who(E));let at=760;L.forEach(l=>{const len=Math.min(3800,1400+l.x.length*28);say(l,at,len);at+=len+110});
  const fin=()=>{if(done)return;done=true;d.classList.add('out');setTimeout(()=>{d.remove();res()},D(220))};
  d.addEventListener('click',fin);setTimeout(fin,D(L.length?Math.max(3200,at+100):3200))})}
 

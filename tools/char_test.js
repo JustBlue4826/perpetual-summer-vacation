@@ -106,5 +106,11 @@ window.__charTest = async function () {
     let a, b; [q, a, b] = await run(['sw1']); ok('Swift Action I: 1 card 1 less', sum(a) - sum(b) === 1, `${a} > ${b}`); [q, a, b] = await run(['sw2']); ok('Swift Action II: all 1 less', b.every((x, i) => x === Math.max(0, a[i] - 1)), `${a} > ${b}`); [q, a, b] = await run(['sw3']); ok('Swift Action III: all 2 less', b.every((x, i) => x === Math.max(0, a[i] - 2)), `${a} > ${b}`);
     [q] = await run(['rein']); const c1 = q.cost; E.startPhase(q); ok('Reinforcements: +1 cost every phase', c1 === 4 && q.cost === 5, `${c1}, ${q.cost}`);
     ok('Perk tree: 26 perks, all parents exist', __T.PERKS.length === 26 && __T.PERKS.every(p => p.pa.every(k => __T.PERKS.some(x => x.k === k))), __T.PERKS.length); M.perks = keep; }
+  // 20. VS speech bubbles
+  { const A = ids => ids.map((id, i) => ({ id, i })), f = (a, b) => __T.vsLines(A(a), A(b)), s = r => r.map(l => (l.en ? 'E:' : 'P:') + l.w.id).join(' ');
+    ok('VS lines: every id is a real character', __T.VSL.every(l => __T.UN[l[0]] && (!l[1] || l[1].every(k => __T.UN[k])) && l[2]));
+    ok('VS lines: enemy first, then the one she talks to', s(f(['ichika', 'hina'], ['megu', 'spkasumi'])) === 'E:spkasumi P:hina', s(f(['ichika', 'hina'], ['megu', 'spkasumi'])));
+    ok('VS lines: two bubbles in a row', s(f(['izuna'], ['akemi'])) === 'E:akemi P:izuna P:izuna'); ok('VS lines: Hina without Kasumi is silent', f(['hina'], ['akemi']).length === 0);
+    ok('VS lines: Ichika meets Ichika', s(f(['ichika'], ['ichika'])) === 'E:ichika P:ichika'); }
   return R;
 };
