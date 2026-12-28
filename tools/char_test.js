@@ -107,6 +107,9 @@ window.__charTest = async function () {
     let a, b; [q, a, b] = await run(['sw1']); ok('Swift Action I: 1 card 1 less', sum(a) - sum(b) === 1, `${a} > ${b}`); [q, a, b] = await run(['sw2']); ok('Swift Action II: all 1 less', b.every((x, i) => x === Math.max(0, a[i] - 1)), `${a} > ${b}`); [q, a, b] = await run(['sw3']); ok('Swift Action III: all 2 less', b.every((x, i) => x === Math.max(0, a[i] - 2)), `${a} > ${b}`);
     [q] = await run(['rein']); const c1 = q.cost; E.startPhase(q); ok('Reinforcements: +1 cost every phase', c1 === 4 && q.cost === 5, `${c1}, ${q.cost}`);
     ok('Perk tree: 26 perks, all parents exist', __T.PERKS.length === 26 && __T.PERKS.every(p => p.pa.every(k => __T.PERKS.some(x => x.k === k))), __T.PERKS.length); M.perks = keep; }
+  // Malkuth: 10% of max HP + 10% of current HP on the front enemy
+  { const f = async (hp) => { go(['malkuth'], [], ['mika', 'hasumi']); const m = S.units[0]; m.max = 22; m.hp = hp; O.effects = []; O.units.forEach(u => { u.hp = u.max = 60; u.ctr = u.rbd = u.sh = 0; }); S.cost = 10; B.busy = false; await E.useEx(); const r = O.units.map(u => 60 - u.hp); await new Promise(x => setTimeout(x, 900)); return r.join('/'); };
+    const a = await f(22), b = await f(12), c = await f(10); ok('Malkuth: full HP 4+4 front, 1 back', a === '8/1', a); ok('Malkuth: 12 HP 4+3', b === '7/1', b); ok('Malkuth: below 11 HP 1+3, front only', c === '4/0', c); }
   // 20. VS speech bubbles
   { const A = ids => ids.map((id, i) => ({ id, i })), f = (a, b) => __T.vsLines(A(a), A(b)), s = r => r.map(l => (l.en ? 'E:' : 'P:') + l.w.id).join(' ');
     ok('VS lines: every id is a real character', __T.VSL.every(l => __T.UN[l[0]] && (!l[1] || l[1].every(k => __T.UN[k])) && l[2]));
